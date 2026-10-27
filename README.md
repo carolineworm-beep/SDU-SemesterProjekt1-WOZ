@@ -5,7 +5,7 @@ This repository contains the base engine for a World of Zuul implementation inte
 **Dette er oversigten over vores projekt:**
 Dette projekt er et læringsspil baseret på kildekode fra World Of Zuul.
 
-For at arbejde på dette projekt skal du:
+**For at arbejde på dette projekt skal du:**
 - acceptere invitation som collaborator
 - clone projektet ned på din computer med GIT
 - Oprette din egen personlige branch, som du kommer til at arbejde på (Ingen arbejder med nye ændringer direkte i main branch)
