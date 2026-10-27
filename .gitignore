@@ -1,0 +1,9 @@
+# Ignorer kompileret output (meget vigtigt for projektet)
+[Bb]in/
+[Oo]bj/
+
+# Ignorer editor indstillinger (så dit eget layout ikke driller andre)
+.vs/
+.vscode/
+.zed/
+.zed-settings.json
