@@ -11,6 +11,7 @@ Dette projekt er et læringsspil baseret på kildekode fra World Of Zuul.
 - Oprette din egen personlige branch, som du kommer til at arbejde på (Ingen arbejder med nye ændringer direkte i main branch)
 
 **Push og Pull**
+
 Når vi laver Push til projektet:
 - Du laver et git push, men du pusher din branch op til GitHub - ikke til main.
 - Herefter opretter du en pull request, hvor du beskriver hvad du har lavet og hvorfor, samt afventer ok fra andre medlemmer inden det bliver pushed til main branch.
