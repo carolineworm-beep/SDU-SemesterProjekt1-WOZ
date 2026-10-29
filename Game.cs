@@ -6,10 +6,12 @@ class Game {
   static Context  context  = new Context(world.GetEntry());
   
   static void Main (string[] args) {
-    Console.WriteLine("Welcome to the World of Zuul!");
+    Console.WriteLine("Velkommen til din helt egen chokolade fabrik");
     
     context.GetCurrent().Welcome(context);
     //Vælg navn og farve
+    Console.WriteLine("Hvad vil du kalde dit firma?");
+    context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; //standard name hvis folk ikke skrive noget den kan læse
     
     Console.WriteLine("Vælg en farve til dit firmanavn:");
     Console.WriteLine(string.Join(", ", Enum.GetNames<ConsoleColor>()));
