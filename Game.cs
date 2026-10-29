@@ -9,6 +9,7 @@ class Game {
     bool pickedPhone = false;
     Console.WriteLine("Welcome to Startup simulator! (DESCRIPTION!!!)");
     Console.WriteLine("The phone is ringing...\nPick up the phone? (Yes/No)");
+    //COMMENT TO TEST GIT ADD
     
     while (pickedPhone == false) {
         Console.Write("> ");
