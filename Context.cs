@@ -24,12 +24,14 @@ class Context {
     set => startupName = value ?? throw new ArgumentNullException(nameof(value));
     // ?? betyder at hvis venstre side er "null" så brug højre side i stedet for.
   }
-  
-  public string NameColor
-      {
-        get => nameColor;
-        set => nameColor = value ?? throw new ArgumentNullException(nameof(value)); 
-      }
+  //På denne her måde kan vi selv automatisk sætte ConsoleColor ud fra den farve gerne vil have
+  ConsoleColor nameColor = ConsoleColor.White;
+
+  public ConsoleColor NameColor
+  {
+    get => nameColor;
+    set => nameColor = value; // ?? droppet fordi en enum ikke kan være null
+  }
   //her nede kunne man gøre det samme med penge, men der er nogle regler vi gerne vil have ind på et tidspunkt så derfor ser det sådan her ud:
   public decimal GetMoney()
   {
