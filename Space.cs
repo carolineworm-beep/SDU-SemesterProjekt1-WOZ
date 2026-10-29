@@ -6,8 +6,13 @@ class Space : Node {
   {
   }
   
-  public void Welcome () {
-    Console.WriteLine("You are now at "+name);
+  public void Welcome (Context context) {
+    Console.WriteLine("----------------------------------------------------");
+    Console.WriteLine("| Company Name: "+context.StartupName);
+    Console.WriteLine("| Money: "+context.GetMoney()+" | Shadiness: "+ context.GetStat(Stat.Shadiness)+" |");
+    Console.WriteLine("| Morale: "+context.GetStat(Stat.Morale)+" | Sustainability: "+context.GetStat(Stat.Sustainability)+ " |");
+    Console.WriteLine("| Loyalty: "+context.GetStat(Stat.Loyalty)+" | Chance of Strike: "+context.GetStat(Stat.Strikechance)+ " |");
+    Console.WriteLine("----------------------------------------------------");
     HashSet<string> exits = edges.Keys.ToHashSet();
     Console.WriteLine("Current exits are:");
     foreach (String exit in exits) {
