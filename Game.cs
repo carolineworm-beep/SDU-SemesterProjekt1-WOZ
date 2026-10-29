@@ -11,7 +11,9 @@ class Game {
     context.GetCurrent().Welcome(context);
     //Vælg navn og farve
     Console.WriteLine("Hvad vil du kalde dit firma?");
-    context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; //standard name hvis folk ikke skrive noget den kan læse
+    context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; //standard name hvis folk ikke kan skrive noget den kan læse
+    // ?? siger at hvis venstre == "null" tag det på højre side
+    // Dette kan fjernes da jeg har en throw argument i selve dens property
     
     Console.WriteLine("Vælg en farve til dit firmanavn:");
     Console.WriteLine(string.Join(", ", Enum.GetNames<ConsoleColor>()));
@@ -23,6 +25,8 @@ class Game {
       string? input = Console.ReadLine();
 
       if (Enum.TryParse(input, true, out chosen))
+        //se om man kan forstå det er blevet skrevet selv hvis der er en lille stavefejl
+        //kunne egentligt være ideelt til go funktionen og andre da spillet crasher hvis man gør det forkert
         break;
 
       Console.WriteLine("Den farve kender jeg ikke, prøv igen.");
