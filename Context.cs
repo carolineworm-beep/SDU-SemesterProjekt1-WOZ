@@ -15,7 +15,7 @@ class Context {
   
   
   string startupName = "";
-  string nameColor = "";
+  ConsoleColor nameColor = ConsoleColor.White;
 
   //navn og color bliver bare sat, derfor er de properties
   public string StartupName
@@ -25,12 +25,11 @@ class Context {
     // ?? betyder at hvis venstre side er "null" så brug højre side i stedet for.
   }
   //På denne her måde kan vi selv automatisk sætte ConsoleColor ud fra den farve gerne vil have
-  ConsoleColor nameColor = ConsoleColor.White;
 
   public ConsoleColor NameColor
   {
     get => nameColor;
-    set => nameColor = value; // ?? droppet fordi en enum ikke kan være null
+    set => nameColor = value; // ?? droppet fordi en enum ikke kan være null (enum findes i game.cs)
   }
   //her nede kunne man gøre det samme med penge, men der er nogle regler vi gerne vil have ind på et tidspunkt så derfor ser det sådan her ud:
   public decimal GetMoney()
@@ -104,7 +103,7 @@ class Context {
     } else {
       current.Goodbye();
       current = next;
-      current.Welcome();
+      current.Welcome(this); //skal ændres til this for at sende sig selv videre. (fejl hvis ikke)
     }
   }
   
