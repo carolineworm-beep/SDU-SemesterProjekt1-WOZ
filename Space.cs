@@ -15,7 +15,11 @@ class Space : Node {
     Console.ResetColor();
     Console.WriteLine(" |");
 
-    Console.WriteLine($"| Money: {context.GetMoney(),-15:N0} | Shadiness: {context.GetStat(Stat.Shadiness),-12} |");
+    Console.Write("| ");
+    Console.ForegroundColor = ConsoleColor.DarkGreen;
+    Console.Write("[ O ]");
+    Console.ResetColor();
+    Console.WriteLine($" Money: {context.GetMoney(),-9:N0} | Shadiness: {context.GetStat(Stat.Shadiness),-12} |");
     Console.WriteLine($"| Morale: {context.GetStat(Stat.Morale),-14} | Sustainability: {context.GetStat(Stat.Sustainability),-7} |");
     Console.WriteLine($"| Loyalty: {context.GetStat(Stat.Loyalty),-13} | Strike%: {context.GetStat(Stat.Strikechance),-14} |");
 
