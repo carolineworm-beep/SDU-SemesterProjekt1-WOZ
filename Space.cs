@@ -8,7 +8,8 @@ class Space : Node {
   
   public void Welcome (Context context) {
     Console.WriteLine("----------------------------------------------------");
-    Console.WriteLine("| Company Name: "+context.StartupName);
+    Console.Write("| Company Name: ");
+    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine(context.StartupName); Console.ResetColor();
     Console.WriteLine("| Money: "+context.GetMoney()+" | Shadiness: "+ context.GetStat(Stat.Shadiness)+" |");
     Console.WriteLine("| Morale: "+context.GetStat(Stat.Morale)+" | Sustainability: "+context.GetStat(Stat.Sustainability)+ " |");
     Console.WriteLine("| Loyalty: "+context.GetStat(Stat.Loyalty)+" | Chance of Strike: "+context.GetStat(Stat.Strikechance)+ " |");
