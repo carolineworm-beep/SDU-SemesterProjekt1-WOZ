@@ -8,7 +8,24 @@ class Game {
   static void Main (string[] args) {
     Console.WriteLine("Welcome to the World of Zuul!");
     
-    context.GetCurrent().Welcome();
+    context.GetCurrent().Welcome(context);
+    //Vælg navn og farve
+    
+    Console.WriteLine("Vælg en farve til dit firmanavn:");
+    Console.WriteLine(string.Join(", ", Enum.GetNames<ConsoleColor>()));
+
+    ConsoleColor chosen;
+    while (true)
+    {
+      Console.Write("> ");
+      string? input = Console.ReadLine();
+
+      if (Enum.TryParse(input, true, out chosen))
+        break;
+
+      Console.WriteLine("Den farve kender jeg ikke, prøv igen.");
+    }
+    context.NameColor = chosen;
     
     while (context.IsDone()==false) {
       Console.Write("> ");
