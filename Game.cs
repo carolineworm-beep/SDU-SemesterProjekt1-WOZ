@@ -13,29 +13,37 @@ class Game {
     
     while (pickedPhone == false) {
         Console.Write("> ");
+
         string? phoneLine = (Console.ReadLine()).ToLower();
+        
         if (phoneLine==null) continue;
 
-        string[] elemTest = phoneLine.Split(" ");
-        string yesOrNo = elemTest[0];
-        // string[] paramTest = GetParameters(elements);
-        switch (yesOrNo) {
+        switch (phoneLine) {
             case "yes":
                 pickedPhone = true;
                 Console.WriteLine("world is a bad place grr, descsribe rpobelm and game to user");
                 Console.WriteLine("'Continue' to continue.");
-                string? tempAns = (Console.ReadLine()).ToLower();
-                if (tempAns == "continue") { // DO WHEN CONTINUE, MOVE ON!!!!
-                    Console.Clear();
-                    break;
+                Console.Write("> ");
+
+                string? continueStr = (Console.ReadLine()).ToLower();
+                // Multiple switch cases are not allowed,
+                // if statements cant do the job
+                // find another solution
+                switch (continueStr) {
+                    case "continue":
+                        Console.Clear();
+                        break;
+                    default:
+                        Console.WriteLine("I don't know what that means.");
+                        continue; // THIS NEEDS TO NOT CANCEL THE LOOP OMF
                 }
-                else {
-                    Console.WriteLine("How'd you get here?");
-                    break;
-                }
+                break; // idek atp im stopping fuck this
             case "no":
                 Console.WriteLine("You decline the call, but the phone rings again.");
                 continue;
+            default:
+                Console.WriteLine("You ignore the call, but the phone rings again");
+                break;
         }
     }
     
