@@ -6,7 +6,37 @@ class Game {
   static Context  context  = new Context(world.GetEntry());
   
   static void Main (string[] args) {
-    Console.WriteLine("Welcome to the World of Zuul!");
+    bool pickedPhone = false;
+    Console.WriteLine("Welcome to Startup simulator! (DESCRIPTION!!!)");
+    Console.WriteLine("The phone is ringing...\nPick up the phone? (Yes/No)");
+    
+    while (pickedPhone == false) {
+        Console.Write("> ");
+        string? phoneLine = (Console.ReadLine()).ToLower();
+        if (phoneLine==null) continue;
+
+        string[] elemTest = phoneLine.Split(" ");
+        string yesOrNo = elemTest[0];
+        // string[] paramTest = GetParameters(elements);
+        switch (yesOrNo) {
+            case "yes":
+                pickedPhone = true;
+                Console.WriteLine("world is a bad place grr, descsribe rpobelm and game to user");
+                Console.WriteLine("'Continue' to continue.");
+                string? tempAns = (Console.ReadLine()).ToLower();
+                if (tempAns == "continue") { // DO WHEN CONTINUE, MOVE ON!!!!
+                    Console.Clear();
+                    break;
+                }
+                else {
+                    Console.WriteLine("How'd you get here?");
+                    break;
+                }
+            case "no":
+                Console.WriteLine("You decline the call, but the phone rings again.");
+                continue;
+        }
+    }
     
     context.GetCurrent().Welcome();
     
