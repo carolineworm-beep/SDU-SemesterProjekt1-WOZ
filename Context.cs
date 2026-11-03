@@ -1,5 +1,8 @@
 /* Context class to hold all context relevant to a session.
  */
+
+using Classes;
+
 public enum Stat { Shadiness, Morale, Loyalty, Sustainability, Strikechance }
 class Context {
   Space current;
@@ -11,7 +14,7 @@ class Context {
   private int sustainability = 0;
   private int morale = 0;
   private int loyalty = 0;
-  
+  private List<Item> officeItems = new List<Item>();
   
   
   string startupName = "";
@@ -86,7 +89,17 @@ class Context {
         //  context.ChangeStat(Stat.Sustainability, 5);
       }
     }
-  
+
+  public void AddItem(Item item)
+  /* Valg tilføjer genstande til kontoret*/
+  {
+    officeItems.Add(item);
+  }
+
+  public List<Item> GetItems()
+  {
+    return officeItems;
+  }
 
   public Context (Space node) {
     current = node;
@@ -115,4 +128,3 @@ class Context {
     return done;
   }
 }
-

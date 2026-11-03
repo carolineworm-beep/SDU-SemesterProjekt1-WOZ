@@ -26,30 +26,11 @@ class Game {
         case "bye":
           context.MakeDone();
           break;
-        case "status":
-          context.GetCurrent().Welcome(context);
-          break;
-        case "goal":
-          //Info for call function for FN's verdensmål
-          break;
-        case "call":
-          callAmount++;
-          if (callAmount <= 3)
-          {
-            context.ChangeMoneyPercentage(20);
-          }
-          break;
-        case "intro":
-          
-          
-          break;
-        case "go":
-          Console.Clear();
-          if (parameters.Length!=1)
-          {
-            context.GetCurrent().Welcome(context);
-            Console.WriteLine("I don't seem to know where that is 🤔");
+        case "go": 
+          if (parameters.Length!=1) {
+            Console.WriteLine("Det er desværre ikke en mulighed 🤔");
             break;
+
           }
           context.Transition(parameters[0]);
           break;
@@ -62,7 +43,7 @@ class Game {
           Console.WriteLine(" - status  Display current context");
           break;
         default:
-          Console.WriteLine("Oh noo that command: '"+command+"' is not registered.");
+          Console.WriteLine("Woopsie, jeg forstår ikke '"+command+"'");
           break;
       }
     }

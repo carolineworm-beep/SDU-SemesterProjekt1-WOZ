@@ -46,4 +46,17 @@ namespace Classes
         public int HighScore { get; set; }
         public float Multiplier { get; set; }
     }
+
+    public class Item
+    {
+        // Item er genstande der placeres i kontoret som resultat af valg 
+            public string Name { get; }
+            public string Description { get; }
+    
+            public Item(string name, string description)
+            {
+                Name = name;
+                Description = description;
+            }
+        } 
 }
