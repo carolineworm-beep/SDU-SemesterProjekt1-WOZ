@@ -14,44 +14,43 @@ class Game {
     Console.WriteLine("The phone is ringing...\nPick up the phone? (Yes/No)");
     // Phone Loop
     while (pickedPhone == false) {
-        Console.Write("> ");
+      Console.Write("> ");
 
-        string? phoneLine = LowReader();
+      string? phoneLine = LowReader();
         
-        if (phoneLine==null) continue;
+      if (phoneLine==null) continue;
 
-        switch (phoneLine) {
-            case "yes":
-                pickedPhone = true;
-                Console.WriteLine("world is a bad place grr, descsribe rpobelm and game to user");
-                bool notContinue = true;
-                while (notContinue) {
-                    Console.WriteLine("'Continue' to continue.");
-                    Console.Write("> ");
+      switch (phoneLine) {
+        case "yes":
+          pickedPhone = true;
+          Console.WriteLine("world is a bad place grr, descsribe rpobelm and game to user");
+          bool notContinue = true;
+          while (notContinue) {
+            Console.WriteLine("'Continue' to continue.");
+            Console.Write("> ");
     
-                    string? continueStr = LowReader(); // make a function w this
+            string? continueStr = LowReader(); // make a function w this
     
-                    if (continueStr == "continue") {
-                        Console.WriteLine("Success");
-                        Console.Clear();
-                        notContinue = false;
-                    } else {
-                        Console.WriteLine("I don't know what that means");
-                    }
-                }
-                break;
+            if (continueStr == "continue") {
+              Console.WriteLine("Success");
+              Console.Clear();
+              notContinue = false;
+            } else {
+              Console.WriteLine("I don't know what that means");
+            }
+          }
+          break;
 
-            case "no":
-                Console.WriteLine("You decline the call, but the phone rings again.");
-                continue;
+        case "no":
+          Console.WriteLine("You decline the call, but the phone rings again.");
+          continue;
                 
-            default:
-                Console.WriteLine("You ignore the call, but the phone rings again");
-                break;
-        }
+        default:
+          Console.WriteLine("You ignore the call, but the phone rings again");
+          break;
+      }
     }
-    
-    context.GetCurrent().Welcome(context);
+
     //Vælg navn og farve
     Console.WriteLine("Hvad vil du kalde dit firma?");
     context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; //standard name hvis folk ikke kan skrive noget den kan læse
@@ -74,7 +73,9 @@ class Game {
 
       Console.WriteLine("Den farve kender jeg ikke, prøv igen.");
     }
+
     context.NameColor = chosen;
+    context.GetCurrent().Welcome(context);
     
     while (context.IsDone()==false) {
       Console.Write("> ");
@@ -92,10 +93,22 @@ class Game {
         case "bye":
           context.MakeDone();
           break;
+        case "status":
+          context.GetCurrent().Welcome(context);
+          break;
+        case "goal":
+          break;
+        case "call":
+          break;
+        case "intro":
+          
+          break;
         case "go":
-          if (parameters.Length!=1) {
+          Console.Clear();
+          if (parameters.Length!=1)
+          {
             Console.WriteLine("I don't seem to know where that is 🤔");
-            return;
+            break;
           }
           context.Transition(parameters[0]);
           break;
@@ -105,35 +118,36 @@ class Game {
           Console.WriteLine(" - bye   Exit the program");
           Console.WriteLine(" - go    Follow an exit");
           Console.WriteLine(" - help  Display a help message");
+          Console.WriteLine(" - status  Display current context");
           break;
         default:
-          Console.WriteLine("Woopsie, I don't understand '"+command+"' 😕");
+          Console.WriteLine("Oh noo that command: '"+command+"' is not registered.");
           break;
       }
     }
     Console.WriteLine("Game Over 😥");
   }
-
+  
   // Reads console, converts to lowercase so no case-sensitive issues occur
   private static string? LowReader() {
-      return (Console.ReadLine()).ToLower();
+    return (Console.ReadLine()).ToLower();
   }
 
   // reads txt file and prints
   private static void AsciiReader(string file, int maxLines) {
-      string txtLine;
-      int lineNum;
-      StreamReader sr = new StreamReader(file);
+    string txtLine;
+    int lineNum;
+    StreamReader sr = new StreamReader(file);
   
+    txtLine = sr.ReadLine();
+    lineNum = 1;
+  
+    while (txtLine != null && lineNum <= maxLines) {
+      lineNum += 1;
+      Console.WriteLine(txtLine);
       txtLine = sr.ReadLine();
-      lineNum = 1;
-  
-      while (txtLine != null && lineNum <= maxLines) {
-          lineNum += 1;
-          Console.WriteLine(txtLine);
-          txtLine = sr.ReadLine();
-      }
-      sr.Close();
+    }
+    sr.Close();
   }
   
   private static string[] GetParameters (string[] input) {
