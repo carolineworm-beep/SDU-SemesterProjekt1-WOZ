@@ -7,14 +7,16 @@ class Game {
   
   static void Main (string[] args) {
     bool pickedPhone = false;
+    // Making ASCII art from TXT file
+    AsciiReader("asciiart.txt", 6);
+    
     Console.WriteLine("Welcome to Startup simulator! (DESCRIPTION!!!)");
     Console.WriteLine("The phone is ringing...\nPick up the phone? (Yes/No)");
-    //COMMENT TO TEST GIT ADD
-    
+    // Phone Loop
     while (pickedPhone == false) {
         Console.Write("> ");
 
-        string? phoneLine = (Console.ReadLine()).ToLower();
+        string? phoneLine = LowReader();
         
         if (phoneLine==null) continue;
 
@@ -27,23 +29,22 @@ class Game {
                     Console.WriteLine("'Continue' to continue.");
                     Console.Write("> ");
     
-                    string? continueStr = (Console.ReadLine()).ToLower(); // make a function w this
-                    // Multiple switch cases are not allowed,
-                    // if statements cant do the job
-                    // find another solution
+                    string? continueStr = LowReader(); // make a function w this
     
                     if (continueStr == "continue") {
                         Console.WriteLine("Success");
+                        Console.Clear();
                         notContinue = false;
                     } else {
-                        Console.WriteLine("I dont know what that means");
+                        Console.WriteLine("I don't know what that means");
                     }
                 }
                 break;
-                
+
             case "no":
                 Console.WriteLine("You decline the call, but the phone rings again.");
                 continue;
+                
             default:
                 Console.WriteLine("You ignore the call, but the phone rings again");
                 break;
@@ -88,6 +89,28 @@ class Game {
       }
     }
     Console.WriteLine("Game Over 😥");
+  }
+
+  // Reads console, converts to lowercase so no case-sensitive issues occur
+  private static string? LowReader() {
+      return (Console.ReadLine()).ToLower();
+  }
+
+  // reads txt file and prints
+  private static void AsciiReader(string file, int maxLines) {
+      string txtLine;
+      int lineNum;
+      StreamReader sr = new StreamReader(file);
+  
+      txtLine = sr.ReadLine();
+      lineNum = 1;
+  
+      while (txtLine != null && lineNum <= maxLines) {
+          lineNum += 1;
+          Console.WriteLine(txtLine);
+          txtLine = sr.ReadLine();
+      }
+      sr.Close();
   }
   
   private static string[] GetParameters (string[] input) {
