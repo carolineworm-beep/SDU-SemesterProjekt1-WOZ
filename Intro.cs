@@ -1,4 +1,4 @@
-﻿class Intro()
+﻿class Intro
 {
   private int executions;
   
