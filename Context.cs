@@ -1,5 +1,8 @@
 /* Context class to hold all context relevant to a session.
  */
+
+using Classes;
+
 public enum Stat { Shadiness, Morale, Loyalty, Sustainability, Strikechance }
 class Context {
   Space current;
