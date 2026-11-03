@@ -54,6 +54,11 @@ class Game {
           break;
         case "goal":
           break;
+        case "call":
+          break;
+        case "intro":
+          
+          break;
         case "go":
           Console.Clear();
           if (parameters.Length!=1)
@@ -69,9 +74,10 @@ class Game {
           Console.WriteLine(" - bye   Exit the program");
           Console.WriteLine(" - go    Follow an exit");
           Console.WriteLine(" - help  Display a help message");
+          Console.WriteLine(" - status  Display current context");
           break;
         default:
-          Console.WriteLine("Woopsie, I don't understand '"+command+"' 😕");
+          Console.WriteLine("Oh noo that command: '"+command+"' is not registered.");
           break;
       }
     }
