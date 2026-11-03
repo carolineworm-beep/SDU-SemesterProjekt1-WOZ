@@ -51,8 +51,8 @@ class Game {
           break;
         case "go":
           if (parameters.Length!=1) {
-            Console.WriteLine("I don't seem to know where that is 🤔");
-            return;
+            Console.WriteLine("Det er desværre ikke en mulighed 🤔");
+            break;
           }
           context.Transition(parameters[0]);
           break;
