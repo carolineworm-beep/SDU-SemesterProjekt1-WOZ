@@ -49,7 +49,7 @@ class Game {
         case "bye":
           context.MakeDone();
           break;
-        case "go":
+        case "go": 
           if (parameters.Length!=1) {
             Console.WriteLine("Det er desværre ikke en mulighed 🤔");
             break;
@@ -64,7 +64,7 @@ class Game {
           Console.WriteLine(" - help  Display a help message");
           break;
         default:
-          Console.WriteLine("Woopsie, I don't understand '"+command+"' 😕");
+          Console.WriteLine("Woopsie, jeg forstår ikke '"+command+"' 😕");
           break;
       }
     }

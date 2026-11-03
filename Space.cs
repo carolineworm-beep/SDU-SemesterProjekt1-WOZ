@@ -1,10 +1,9 @@
 /* Space class for modeling spaces (rooms, caves, ...)
  */
 
-class Space : Node {
-  public Space (String name) : base(name)
-  {
-  }
+public class Space : Node
+{
+  public Space(String name) : base(name);
   
   public void Welcome (Context context) {
     Console.WriteLine(new string('-', 52));
