@@ -89,7 +89,17 @@ class Context {
         //  context.ChangeStat(Stat.Sustainability, 5);
       }
     }
-  
+
+  public void AddItem(Item item)
+  /* Valg tilføjer genstande til kontoret*/
+  {
+    officeItems.Add(item);
+  }
+
+  public List<Item> GetItems()
+  {
+    return officeItems;
+  }
 
   public Context (Space node) {
     current = node;
