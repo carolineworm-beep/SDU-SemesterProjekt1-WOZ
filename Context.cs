@@ -7,7 +7,7 @@ public enum Stat { Shadiness, Morale, Loyalty, Sustainability, Strikechance }
 class Context {
   Space current;
   bool done = false;
-  private decimal money = 0;
+  private decimal money = 100;
   //Reputation based:
   private int shadiness = 0;
   private int strikechance = 0;

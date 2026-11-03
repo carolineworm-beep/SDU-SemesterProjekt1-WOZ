@@ -3,36 +3,13 @@
 
 class Game {
   static World    world    = new World();
-  static Context  context  = new Context(world.GetEntry());
+  public static Context  context  = new Context(world.GetEntry());
   
   static void Main (string[] args) {
-    Console.WriteLine("Velkommen til din helt egen chokolade fabrik");
-    
+    //Call intro
+    Intro.intro();
     context.GetCurrent().Welcome(context);
-    //Vælg navn og farve
-    Console.WriteLine("Hvad vil du kalde dit firma?");
-    context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; //standard name hvis folk ikke kan skrive noget den kan læse
-    // ?? siger at hvis venstre == "null" tag det på højre side
-    // Dette kan fjernes da jeg har en throw argument i selve dens property
-    
-    Console.WriteLine("Vælg en farve til dit firmanavn:");
-    Console.WriteLine(string.Join(", ", Enum.GetNames<ConsoleColor>()));
-
-    ConsoleColor chosen;
-    while (true)
-    {
-      Console.Write("> ");
-      string? input = Console.ReadLine();
-
-      if (Enum.TryParse(input, true, out chosen))
-        //se om man kan forstå det er blevet skrevet selv hvis der er en lille stavefejl
-        //kunne egentligt være ideelt til go funktionen og andre da spillet crasher hvis man gør det forkert
-        break;
-
-      Console.WriteLine("Den farve kender jeg ikke, prøv igen.");
-    }
-    context.NameColor = chosen;
-    
+    int callAmount = 0;
     while (context.IsDone()==false) {
       Console.Write("> ");
       string? line = Console.ReadLine();
@@ -53,6 +30,7 @@ class Game {
           if (parameters.Length!=1) {
             Console.WriteLine("Det er desværre ikke en mulighed 🤔");
             break;
+
           }
           context.Transition(parameters[0]);
           break;
@@ -62,9 +40,10 @@ class Game {
           Console.WriteLine(" - bye   Exit the program");
           Console.WriteLine(" - go    Follow an exit");
           Console.WriteLine(" - help  Display a help message");
+          Console.WriteLine(" - status  Display current context");
           break;
         default:
-          Console.WriteLine("Woopsie, jeg forstår ikke '"+command+"' 😕");
+          Console.WriteLine("Woopsie, jeg forstår ikke '"+command+"'");
           break;
       }
     }
