@@ -22,22 +22,25 @@ class Game {
             case "yes":
                 pickedPhone = true;
                 Console.WriteLine("world is a bad place grr, descsribe rpobelm and game to user");
-                Console.WriteLine("'Continue' to continue.");
-                Console.Write("> ");
-
-                string? continueStr = (Console.ReadLine()).ToLower();
-                // Multiple switch cases are not allowed,
-                // if statements cant do the job
-                // find another solution
-                switch (continueStr) {
-                    case "continue":
-                        Console.Clear();
-                        break;
-                    default:
-                        Console.WriteLine("I don't know what that means.");
-                        continue; // THIS NEEDS TO NOT CANCEL THE LOOP OMF
+                bool notContinue = true;
+                while (notContinue) {
+                    Console.WriteLine("'Continue' to continue.");
+                    Console.Write("> ");
+    
+                    string? continueStr = (Console.ReadLine()).ToLower(); // make a function w this
+                    // Multiple switch cases are not allowed,
+                    // if statements cant do the job
+                    // find another solution
+    
+                    if (continueStr == "continue") {
+                        Console.WriteLine("Success");
+                        notContinue = false;
+                    } else {
+                        Console.WriteLine("I dont know what that means");
+                    }
                 }
-                break; // idek atp im stopping fuck this
+                break;
+                
             case "no":
                 Console.WriteLine("You decline the call, but the phone rings again.");
                 continue;
