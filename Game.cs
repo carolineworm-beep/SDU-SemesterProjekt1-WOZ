@@ -7,8 +7,6 @@ class Game {
   
   static void Main (string[] args) {
     Console.WriteLine("Velkommen til din helt egen chokolade fabrik");
-    
-    context.GetCurrent().Welcome(context);
     //Vælg navn og farve
     Console.WriteLine("Hvad vil du kalde dit firma?");
     context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; //standard name hvis folk ikke kan skrive noget den kan læse
@@ -31,7 +29,9 @@ class Game {
 
       Console.WriteLine("Den farve kender jeg ikke, prøv igen.");
     }
+
     context.NameColor = chosen;
+    context.GetCurrent().Welcome(context);
     
     while (context.IsDone()==false) {
       Console.Write("> ");
@@ -49,10 +49,17 @@ class Game {
         case "bye":
           context.MakeDone();
           break;
+        case "status":
+          context.GetCurrent().Welcome(context);
+          break;
+        case "goal":
+          break;
         case "go":
-          if (parameters.Length!=1) {
+          Console.Clear();
+          if (parameters.Length!=1)
+          {
             Console.WriteLine("I don't seem to know where that is 🤔");
-            return;
+            break;
           }
           context.Transition(parameters[0]);
           break;
