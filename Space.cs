@@ -3,12 +3,12 @@
 
 public class Space : Node
 {
-  public Space(String name) : base(name);
-  
+  public Space(String name) : base(name) { }
+
   public void Welcome (Context context) {
     Console.WriteLine(new string('-', 52));
 
-    Console.Write("| Company Name: ");
+    Console.Write("| Startup navn: ");
     Console.ForegroundColor = context.NameColor;
     Console.Write(context.StartupName.PadRight(34));
     Console.ResetColor();

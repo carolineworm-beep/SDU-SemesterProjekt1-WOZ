@@ -9,8 +9,8 @@
     // Making ASCII art from TXT file
     Reader.AsciiReader("asciiart.txt", 6);
 
-    Console.WriteLine("Welcome to Startup simulator! (DESCRIPTION!!!)");
-    Console.WriteLine("The phone is ringing...\nPick up the phone? (Yes/No)");
+    Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
+    Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (Ja/Nej)");
     // Phone Loop
     while (pickedPhone == false)
     {
@@ -22,18 +22,18 @@
 
       switch (phoneLine)
       {
-        case "yes":
+        case "ja":
           pickedPhone = true;
-          Console.WriteLine("world is a bad place grr, descsribe rpobelm and game to user");
+          Console.WriteLine("world is a bad place grr, describe problem and game to user");
           bool notContinue = true;
           while (notContinue)
           {
-            Console.WriteLine("'Continue' to continue.");
+            Console.WriteLine("'gå' for at grundlægge din virksomhed.");
             Console.Write("> ");
 
             string? continueStr = Reader.LowReader(); // make a function w this
 
-            if (continueStr == "continue")
+            if (continueStr == "gå")
             {
               Console.WriteLine("Success");
               Console.Clear();
@@ -47,7 +47,7 @@
 
           break;
 
-        case "no":
+        case "Nej":
           Console.WriteLine("You decline the call, but the phone rings again.");
           continue;
 
