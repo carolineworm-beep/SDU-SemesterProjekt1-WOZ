@@ -1,8 +1,6 @@
 /* World class for modeling the entire in-game world
  */
 
-using Classes;
-
 class World {
   Space start;
   

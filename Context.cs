@@ -28,10 +28,10 @@ public class Context {
   public ConsoleColor NameColor
   {
     get => nameColor;
-    set => nameColor = value; // ?? droppet fordi en enum ikke kan være null (enum findes i game.cs)
+    set => nameColor = value; // Vai: ?? droppet fordi en enum ikke kan være null (enum findes i game.cs)
   }
   
-  /*
+  /* Caro:
    public class PointScore
    {
        public int HighScore { get; set; }
@@ -115,6 +115,29 @@ public class Context {
       current.Welcome(this); //skal ændres til this for at sende sig selv videre. (fejl hvis ikke)
     }
   }
+  */
+  
+  /*
+   // KUN ATTRIBUTTER OG DATA
+   public class Player
+  {
+    public string PlayerName { get; set; }
+    public Room CurrentRoom { get; set; }
+    public PointScore Score { get; set; }
+
+    // METODE: Spilleren flytter sig selv ved at kigge på rummets rå data
+    public void Move(string direction)
+    {
+      if (CurrentRoom != null && CurrentRoom.Exits.ContainsKey(direction.ToLower()))
+      {
+        CurrentRoom = CurrentRoom.Exits[direction.ToLower()];
+        Console.WriteLine($"Du gik mod {direction}.");
+      }
+      else
+      {
+        Console.WriteLine("Der er ingen dør i den retning!");
+      }
+    } */
   
   public void MakeDone () {
     done = true;
@@ -124,3 +147,10 @@ public class Context {
     return done;
   }
 }
+
+/*
+    public class SpecialRoom : Room
+    {
+        public string EventType { get; set; }
+    }
+    */

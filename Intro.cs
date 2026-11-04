@@ -51,11 +51,11 @@
           break;
 
         case "Nej":
-          Console.WriteLine("You decline the call, but the phone rings again.");
+          Console.WriteLine("Du afviser opkaldet, men telefonen ringer igen.");
           continue;
 
         default:
-          Console.WriteLine("You ignore the call, but the phone rings again");
+          Console.WriteLine("Du afviser opkaldet, men telefonen ringer igen.");
           break;
       }
     }
