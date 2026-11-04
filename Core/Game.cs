@@ -1,5 +1,11 @@
 /* Main class for launching the game
  */
+using Wozcs.Entities;
+using Wozcs.Enviroment;
+
+
+namespace Wozcs.Core;
+
 
 class Game {
   static World    world    = new World();

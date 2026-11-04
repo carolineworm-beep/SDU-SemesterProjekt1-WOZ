@@ -1,16 +1,32 @@
-﻿class Intro
+﻿using System;
+using Wozcs.Utils;
+using Wozcs.Core;
+
+
+namespace Wozcs.Enviroment;
+
+
+class Intro
 {
-  private int executions;
-  
   public static void intro()
   {
     bool pickedPhone = false;
 
-    // Making ASCII art from TXT file
-    Reader.AsciiReader("asciiart.txt", 6);
+    // Kombinerer stien så den peger på "Utils/asciiart.txt" uanset hvor spillet startes fra
+    string asciiPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils", "asciiart.txt");
+    
+    // Hvis den ikke ligger der, prøver vi den direkte relative sti
+    if (!File.Exists(asciiPath))
+    {
+        asciiPath = Path.Combine("Utils", "asciiart.txt");
+    }
+
+    // Sender den korrekte sti videre til jeres Reader
+    Reader.AsciiReader(asciiPath, 6);
 
     Console.WriteLine("Welcome to Startup simulator! (DESCRIPTION!!!)");
     Console.WriteLine("The phone is ringing...\nPick up the phone? (Yes/No)");
+    
     // Phone Loop
     while (pickedPhone == false)
     {
@@ -31,7 +47,7 @@
             Console.WriteLine("'Continue' to continue.");
             Console.Write("> ");
 
-            string? continueStr = Reader.LowReader(); // make a function w this
+            string? continueStr = Reader.LowReader(); 
 
             if (continueStr == "continue")
             {
@@ -44,7 +60,6 @@
               Console.WriteLine("I don't know what that means");
             }
           }
-
           break;
 
         case "no":
@@ -57,11 +72,9 @@
       }
     }
 
-    //Vælg navn og farve
+    // Vælg navn og farve
     Console.WriteLine("Hvad vil du kalde dit firma?");
-    Game.context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; //standard name hvis folk ikke kan skrive noget den kan læse
-    // ?? siger at hvis venstre == "null" tag det på højre side
-    // Dette kan fjernes da jeg har en throw argument i selve dens property
+    Game.context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; 
 
     Console.WriteLine("Vælg en farve til dit firmanavn:");
     Console.WriteLine(string.Join(", ", Enum.GetNames<ConsoleColor>()));
@@ -73,8 +86,6 @@
       string? input = Console.ReadLine();
 
       if (Enum.TryParse(input, true, out chosen))
-        //se om man kan forstå det er blevet skrevet selv hvis der er en lille stavefejl
-        //kunne egentligt være ideelt til go funktionen og andre da spillet crasher hvis man gør det forkert
         break;
 
       Console.WriteLine("Den farve kender jeg ikke, prøv igen.");
