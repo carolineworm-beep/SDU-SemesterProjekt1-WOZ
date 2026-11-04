@@ -32,7 +32,7 @@ class Game {
             break;
 
           }
-          context.Transition(parameters[0]);
+          // JKP: Hvor bruger vi den?? context.Transition(parameters[0]);
           break;
         case "help":
           Console.WriteLine(" - exit  Exit the program");

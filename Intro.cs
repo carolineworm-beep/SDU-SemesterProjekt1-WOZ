@@ -6,12 +6,12 @@
   {
     bool pickedPhone = false;
 
-    // Making ASCII art from TXT file
+    // Vai: Making ASCII art from TXT file
     Reader.AsciiReader("asciiart.txt", 6);
 
     Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
     Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (Ja/Nej)");
-    // Phone Loop
+    // Vai: Phone Loop
     while (pickedPhone == false)
     {
       Console.Write("> ");
@@ -28,20 +28,23 @@
           bool notContinue = true;
           while (notContinue)
           {
-            Console.WriteLine("'gå' for at grundlægge din virksomhed.");
+            Console.WriteLine("Få en 'ide' for at starte din startup.");
+            // JKP: Forslag(?): Console.WriteLine("'ide' for at fortsætte.");
             Console.Write("> ");
 
             string? continueStr = Reader.LowReader(); // make a function w this
 
-            if (continueStr == "gå")
+            if (continueStr == "ide")
             {
+              // JKP: er denne ikke ligegyldig, når vi kører Console.Clear lige efter?
               Console.WriteLine("Success");
               Console.Clear();
               notContinue = false;
             }
             else
             {
-              Console.WriteLine("I don't know what that means");
+              // JKP: Vil vi ikke kun skrive denne linje, hvis man skriver forkert? I stedet for begge?
+              Console.WriteLine("En startup kræver en 'ide'. Prøv igen.");
             }
           }
 
@@ -57,13 +60,14 @@
       }
     }
 
-    //Vælg navn og farve
+    //Vai: Vælg navn og farve
     Console.WriteLine("Hvad vil du kalde dit firma?");
+    Console.Write("> ");
     Game.context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; //standard name hvis folk ikke kan skrive noget den kan læse
-    // ?? siger at hvis venstre == "null" tag det på højre side
-    // Dette kan fjernes da jeg har en throw argument i selve dens property
+    //Vai: ?? siger at hvis venstre == "null" tag det på højre side
+    //Vai: Dette kan fjernes da jeg har en throw argument i selve dens property
 
-    Console.WriteLine("Vælg en farve til dit firmanavn:");
+    Console.WriteLine("Vælg en farve til din startup:");
     Console.WriteLine(string.Join(", ", Enum.GetNames<ConsoleColor>()));
 
     ConsoleColor chosen;
@@ -73,8 +77,8 @@
       string? input = Console.ReadLine();
 
       if (Enum.TryParse(input, true, out chosen))
-        //se om man kan forstå det er blevet skrevet selv hvis der er en lille stavefejl
-        //kunne egentligt være ideelt til go funktionen og andre da spillet crasher hvis man gør det forkert
+        //Vai: se om man kan forstå det er blevet skrevet selv hvis der er en lille stavefejl
+        //Vai: kunne egentligt være ideelt til go funktionen og andre da spillet crasher hvis man gør det forkert
         break;
 
       Console.WriteLine("Den farve kender jeg ikke, prøv igen.");
