@@ -13,18 +13,11 @@ public class Space : Node
     Console.Write(context.StartupName.PadRight(34));
     Console.ResetColor();
     Console.WriteLine(" |");
-
-    Console.Write("| ");
-    Console.ForegroundColor = ConsoleColor.DarkGreen;
-    Console.Write("[ O ]");
-    Console.ResetColor();
-    Console.WriteLine($" Money: {context.GetMoney(),-9:N0} | Shadiness: {context.GetStat(Stat.Shadiness),-12} |");
-    Console.WriteLine($"| Morale: {context.GetStat(Stat.Morale),-14} | Sustainability: {context.GetStat(Stat.Sustainability),-7} |");
-    Console.WriteLine($"| Loyalty: {context.GetStat(Stat.Loyalty),-13} | Strike%: {context.GetStat(Stat.Strikechance),-14} |");
-
+    Console.WriteLine($"| Kapital: {context.GetStat(Stat.Kapital),-39} |");
+    Console.WriteLine($"| Omdømme: {context.GetStat(Stat.Omdømme),-18}  Ansvarlighed: {context.GetStat(Stat.Ansvarlighed),-5} |");
     Console.WriteLine(new string('-', 52));
     HashSet<string> exits = edges.Keys.ToHashSet();
-    Console.WriteLine("Current exits are:");
+    Console.WriteLine("Du har mulighed for at vælge:");
     foreach (String exit in exits) {
       Console.WriteLine(" - "+exit);
     }

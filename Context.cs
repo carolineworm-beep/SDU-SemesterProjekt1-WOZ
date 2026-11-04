@@ -1,19 +1,16 @@
 /* Context class to hold all context relevant to a session.
  */
 
-using Classes;
+public enum Stat { Kapital, Omdømme, Ansvarlighed }
 
-public enum Stat { Shadiness, Morale, Loyalty, Sustainability, Strikechance }
-class Context {
+public class Context {
   Space current;
   bool done = false;
-  private decimal money = 100;
+  private int kapital = 100;
   //Reputation based:
-  private int shadiness = 0;
-  private int strikechance = 0;
-  private int sustainability = 0;
-  private int morale = 0;
-  private int loyalty = 0;
+  private int omdømme = 0;
+  private int ansvarlighed = 0;
+  //Item
   private List<Item> officeItems = new List<Item>();
   
   
@@ -34,29 +31,34 @@ class Context {
     get => nameColor;
     set => nameColor = value; // ?? droppet fordi en enum ikke kan være null (enum findes i game.cs)
   }
+  
+  /*
+   public class PointScore
+   {
+       public int HighScore { get; set; }
+       public float Multiplier { get; set; }
+   }
+   */
   //her nede kunne man gøre det samme med penge, men der er nogle regler vi gerne vil have ind på et tidspunkt så derfor ser det sådan her ud:
-  public decimal GetMoney()
-  {
-    return money;
+  public decimal GetMoney() {
+    return kapital;
   }
 
-  public void ChangeMoney(decimal amount)
+  public void ChangeMoney(int amount)
   {
-      money += amount;
+      kapital += amount;
   }
   public void ChangeMoneyPercentage(int percentage)
   {
-    money += (money * percentage)/100;
+    kapital += (kapital * percentage)/100;
   }
   public int GetStat(Stat stat)
   {
     switch (stat)
     {
-      case Stat.Shadiness:      return shadiness;
-      case Stat.Morale:         return morale;
-      case Stat.Loyalty:        return loyalty;
-      case Stat.Sustainability: return sustainability;
-      case Stat.Strikechance:   return strikechance;
+      case Stat.Kapital:      return kapital;
+      case Stat.Omdømme:         return omdømme;
+      case Stat.Ansvarlighed:        return ansvarlighed;
       default:
         throw new ArgumentException("Ukendt stat: " + stat);
     }
@@ -68,25 +70,19 @@ class Context {
     {
       switch (stat)
       {
-        case Stat.Shadiness:
-          shadiness = Math.Clamp(shadiness + amount, 0, 100); 
+        case Stat.Kapital:
+          kapital = Math.Clamp(kapital + amount, 0, 100); 
           //Math.Clamp(x, 0, 100) returnerer x, men aldrig under 0 og aldrig over 100. Det klarer grænserne på én linje.
           break;
-        case Stat.Morale:
-          morale = Math.Clamp(morale + amount, 0, 100);
+        case Stat.Omdømme:
+          omdømme = Math.Clamp(omdømme + amount, 0, 100);
           break;
-        case Stat.Loyalty:
-          loyalty = Math.Clamp(loyalty + amount, 0, 100);
-          break;
-        case Stat.Sustainability:
-          sustainability = Math.Clamp(sustainability + amount, 0, 100);
-          break;
-        case Stat.Strikechance:
-          strikechance = Math.Clamp(strikechance + amount, 0, 100);
+        case Stat.Ansvarlighed:
+          ansvarlighed = Math.Clamp(ansvarlighed + amount, 0, 100);
           break;
         //Use case: 
-        //  context.ChangeStat(Stat.Morale, -10);
-        //  context.ChangeStat(Stat.Sustainability, 5);
+        //  context.ChangeStat(Stat.ansvarlighed, -10);
+        //  context.ChangeStat(Stat.omdømme, 5);
       }
     }
 
