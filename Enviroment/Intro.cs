@@ -23,11 +23,12 @@ class Intro
 
     // Sender den korrekte sti videre til jeres Reader
     Reader.AsciiReader(asciiPath, 6);
+    // Vai: Making ASCII art from TXT file
+    Reader.AsciiReader("asciiart.txt", 6);
 
-    Console.WriteLine("Welcome to Startup simulator! (DESCRIPTION!!!)");
-    Console.WriteLine("The phone is ringing...\nPick up the phone? (Yes/No)");
-    
-    // Phone Loop
+    Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
+    Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (Ja/Nej)");
+    // Vai: Phone Loop
     while (pickedPhone == false)
     {
       Console.Write("> ");
@@ -38,31 +39,34 @@ class Intro
 
       switch (phoneLine)
       {
-        case "yes":
+        case "ja":
           pickedPhone = true;
-          Console.WriteLine("world is a bad place grr, descsribe rpobelm and game to user");
+          Console.WriteLine("world is a bad place grr, describe problem and game to user");
           bool notContinue = true;
           while (notContinue)
           {
-            Console.WriteLine("'Continue' to continue.");
+            Console.WriteLine("Få en 'ide' for at starte din startup.");
+            // JKP: Forslag(?): Console.WriteLine("'ide' for at fortsætte.");
             Console.Write("> ");
 
             string? continueStr = Reader.LowReader(); 
 
-            if (continueStr == "continue")
+            if (continueStr == "ide")
             {
+              // JKP: er denne ikke ligegyldig, når vi kører Console.Clear lige efter?
               Console.WriteLine("Success");
               Console.Clear();
               notContinue = false;
             }
             else
             {
-              Console.WriteLine("I don't know what that means");
+              // JKP: Vil vi ikke kun skrive denne linje, hvis man skriver forkert? I stedet for begge?
+              Console.WriteLine("En startup kræver en 'ide'. Prøv igen.");
             }
           }
           break;
 
-        case "no":
+        case "Nej":
           Console.WriteLine("You decline the call, but the phone rings again.");
           continue;
 
@@ -72,11 +76,14 @@ class Intro
       }
     }
 
-    // Vælg navn og farve
+    //Vai: Vælg navn og farve
     Console.WriteLine("Hvad vil du kalde dit firma?");
-    Game.context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; 
+    Console.Write("> ");
+    Game.context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; //standard name hvis folk ikke kan skrive noget den kan læse
+    //Vai: ?? siger at hvis venstre == "null" tag det på højre side
+    //Vai: Dette kan fjernes da jeg har en throw argument i selve dens property
 
-    Console.WriteLine("Vælg en farve til dit firmanavn:");
+    Console.WriteLine("Vælg en farve til din startup:");
     Console.WriteLine(string.Join(", ", Enum.GetNames<ConsoleColor>()));
 
     ConsoleColor chosen;
@@ -86,6 +93,8 @@ class Intro
       string? input = Console.ReadLine();
 
       if (Enum.TryParse(input, true, out chosen))
+        //Vai: se om man kan forstå det er blevet skrevet selv hvis der er en lille stavefejl
+        //Vai: kunne egentligt være ideelt til go funktionen og andre da spillet crasher hvis man gør det forkert
         break;
 
       Console.WriteLine("Den farve kender jeg ikke, prøv igen.");

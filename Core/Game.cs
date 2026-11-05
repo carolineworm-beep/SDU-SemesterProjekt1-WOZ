@@ -32,19 +32,19 @@ class Game {
         case "bye":
           context.MakeDone();
           break;
-        case "go": 
+        case "vælg": 
           if (parameters.Length!=1) {
-            Console.WriteLine("Det er desværre ikke en mulighed 🤔");
+            Console.WriteLine("Det er desværre ikke en mulighed");
             break;
 
           }
-          context.Transition(parameters[0]);
+          // JKP: Hvor bruger vi den?? context.Transition(parameters[0]);
           break;
         case "help":
           Console.WriteLine(" - exit  Exit the program");
           Console.WriteLine(" - quit  Exit the program");
           Console.WriteLine(" - bye   Exit the program");
-          Console.WriteLine(" - go    Follow an exit");
+          Console.WriteLine(" - vælg    Follow an exit");
           Console.WriteLine(" - help  Display a help message");
           Console.WriteLine(" - status  Display current context");
           break;
@@ -53,7 +53,7 @@ class Game {
           break;
       }
     }
-    Console.WriteLine("Game Over 😥");
+  Console.WriteLine("Game Over... for kloden 👋");
   }
   
   private static string[] GetParameters (string[] input) {
