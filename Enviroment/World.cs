@@ -1,7 +1,8 @@
 /* World class for modeling the entire in-game world
  */
+ using Wozcs.Entities;
 
-using Classes;
+ namespace Wozcs.Enviroment;
 
 class World {
   Space start;

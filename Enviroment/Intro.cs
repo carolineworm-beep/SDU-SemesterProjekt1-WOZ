@@ -1,11 +1,28 @@
-﻿class Intro
+﻿using System;
+using Wozcs.Utils;
+using Wozcs.Core;
+
+
+namespace Wozcs.Enviroment;
+
+
+class Intro
 {
-  private int executions;
-  
   public static void intro()
   {
     bool pickedPhone = false;
 
+    // Kombinerer stien så den peger på "Utils/asciiart.txt" uanset hvor spillet startes fra
+    string asciiPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils", "asciiart.txt");
+    
+    // Hvis den ikke ligger der, prøver vi den direkte relative sti
+    if (!File.Exists(asciiPath))
+    {
+        asciiPath = Path.Combine("Utils", "asciiart.txt");
+    }
+
+    // Sender den korrekte sti videre til jeres Reader
+    Reader.AsciiReader(asciiPath, 6);
     // Vai: Making ASCII art from TXT file
     Reader.AsciiReader("asciiart.txt", 6);
 
@@ -32,7 +49,7 @@
             // JKP: Forslag(?): Console.WriteLine("'ide' for at fortsætte.");
             Console.Write("> ");
 
-            string? continueStr = Reader.LowReader(); // make a function w this
+            string? continueStr = Reader.LowReader(); 
 
             if (continueStr == "ide")
             {
@@ -47,7 +64,6 @@
               Console.WriteLine("En startup kræver en 'ide'. Prøv igen.");
             }
           }
-
           break;
 
         case "Nej":

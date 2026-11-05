@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Classes
 {
-    // KUN ATTRIBUTTER OG DATA
+    // KUN ATTRIBUTTER OG DATA 
     public class Player
     {
         public string PlayerName { get; set; }
