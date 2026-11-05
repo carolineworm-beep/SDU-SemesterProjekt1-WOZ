@@ -11,6 +11,7 @@
 class Context {
   Space current;
   bool done = false;
+  public long RunId { get; set; }
   
   // Håndterer alle stats i den nye klasse fra Stat.cs
   private StatHandler stats = new StatHandler();
