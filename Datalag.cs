@@ -50,9 +50,9 @@ class Datalag
         UPDATE runs SET
         ended_at = $endedAt,
         ending = $ending,
-        final_money = $kapital,
-        shadiness = $ansvarlighed,
-        morale = $omdømme,
+        kapital = $kapital,
+        ansvarlighed = $ansvarlighed,
+        omdømme = $omdømme
         WHERE id = $id;";
 
         command.Parameters.AddWithValue("$endedAt", DateTime.Now.ToString("s"));

@@ -43,8 +43,8 @@ namespace Wozcs.Entities;
                 ansvarlighed = Math.Clamp(ansvarlighed + amount, 0, 100);
                 break;
               //Vai: Use case: 
-              //  context.ChangeStat(Stat.ansvarlighed, -10);
-              //  context.ChangeStat(Stat.omdømme, 5);
+              //  Stat.ChangeStat(Stat.ansvarlighed, -10);
+              //  Stat.ChangeStat(Stat.omdømme, 5);
             }
         }
         // 4. En ekstra hjælpemetode, hvis vi vil trække det præcise decimal-beløb (med øre) direkte ud af StatHandler
