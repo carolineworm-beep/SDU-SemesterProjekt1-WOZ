@@ -1,20 +1,24 @@
 /* Main class for launching the game
  */
 using Wozcs.Entities;
+using Wozcs.Core;
 using Wozcs.Enviroment;
-
-
-namespace Wozcs.Core;
-
+using Wozcs.Utils;
 
 class Game {
   static World    world    = new World();
   public static Context  context  = new Context(world.GetEntry());
+  public static Datalag datalag = new Datalag();
   
   static void Main (string[] args) {
     //Call intro
     Intro.intro();
+    context.RunId = datalag.StartRun(context.StartupName);        // run gemmes i databasen
+    Console.WriteLine("RunId: " + context.RunId);
     context.GetCurrent().Welcome(context);
+    string ending = "quit";
+    try
+    {
     int callAmount = 0;
     while (context.IsDone()==false) {
       Console.Write("> ");
@@ -32,13 +36,32 @@ class Game {
         case "bye":
           context.MakeDone();
           break;
-        case "vælg": 
-          if (parameters.Length!=1) {
-            Console.WriteLine("Det er desværre ikke en mulighed");
-            break;
-
+        case "status":
+          Console.Clear();
+          context.GetCurrent().Welcome(context);
+          break;
+        case "goal":
+          //Info for call function for FN's verdensmål
+          break;
+        case "call":
+          callAmount++;
+          if (callAmount <= 3)
+          {
+            context.ChangeMoneyPercentage(20);
           }
-          // JKP: Hvor bruger vi den?? Vi bruger den til fx valg, når man vælger. 
+          break;
+        case "intro":
+          Intro.intro();
+          
+          break;
+        case "vælg":
+          Console.Clear();
+          if (parameters.Length!=1)
+          {
+            context.GetCurrent().Welcome(context);
+            Console.WriteLine("I don't seem to know where that is 🤔");
+            break;
+          }
           context.Transition(parameters[0]);
           break;
         case "help":
@@ -50,11 +73,20 @@ class Game {
           Console.WriteLine(" - status  Display current context");
           break;
         default:
-          Console.WriteLine("Woopsie, jeg forstår ikke '"+command+"'");
+          Console.WriteLine("Oh noo that command: '"+command+"' is not registered.");
           break;
       }
     }
-  Console.WriteLine("Game Over... for kloden 👋");
+    } catch (Exception)
+    {
+      ending = "crash";
+      throw;
+    }
+    finally
+    {
+      datalag.EndRun(context, ending);
+    }
+    Console.WriteLine("Game Over... for kloden 👋");
   }
   
   private static string[] GetParameters (string[] input) {

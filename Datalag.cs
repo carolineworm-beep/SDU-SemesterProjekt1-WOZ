@@ -1,0 +1,68 @@
+﻿using Microsoft.Data.Sqlite;
+using Wozcs.Core;
+using Wozcs.Entities; // write in terminal: dotnet add package Microsoft.Data.Sqlite
+
+class Datalag
+{
+    private string connectionString = "Data Source=database.db";
+
+    public Datalag()
+    {
+        using var connection = new SqliteConnection(connectionString);
+        connection.Open();
+        
+        var command = connection.CreateCommand();
+        command.CommandText = @"
+        CREATE TABLE IF NOT EXISTS runs (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          startup_name TEXT,
+          started_at TEXT,
+          ended_at TEXT,
+          ending TEXT,
+          kapital REAL,
+          ansvarlighed INTEGER,
+          omdømme INTEGER
+        );";
+        command.ExecuteNonQuery();
+    }
+
+    public long StartRun(string startupName)
+    {
+        using var connection = new SqliteConnection(connectionString);
+        connection.Open();
+        
+        var command = connection.CreateCommand();
+        command.CommandText = @"
+        INSERT INTO runs (startup_name, started_at) VALUES ($name, $time);
+        SELECT last_insert_rowid();";
+        command.Parameters.AddWithValue("$name", startupName); //undgå sql-injection ved brug af $
+        command.Parameters.AddWithValue("$time", DateTime.Now.ToString("s"));
+
+        return (long)command.ExecuteScalar()!;
+    }
+    public void EndRun(Context context, string ending)
+    {
+        using var connection = new SqliteConnection(connectionString);
+        connection.Open();
+
+        var command = connection.CreateCommand();
+        command.CommandText = @"
+        UPDATE runs SET
+        ended_at = $endedAt,
+        ending = $ending,
+        kapital = $kapital,
+        ansvarlighed = $ansvarlighed,
+        omdømme = $omdømme
+        WHERE id = $id;";
+
+        command.Parameters.AddWithValue("$endedAt", DateTime.Now.ToString("s"));
+        command.Parameters.AddWithValue("$ending", ending);
+        command.Parameters.AddWithValue("kapital", context.GetStat(Stat.Kapital));
+        command.Parameters.AddWithValue("ansvarlighed", context.GetStat(Stat.Ansvarlighed));
+        command.Parameters.AddWithValue("omdømme", context.GetStat(Stat.Omdømme));
+        command.Parameters.AddWithValue("$id", context.RunId);
+
+        command.ExecuteNonQuery();
+    }
+    
+}
