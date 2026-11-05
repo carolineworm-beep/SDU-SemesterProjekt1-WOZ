@@ -70,10 +70,11 @@ public class Space : Node
     Console.WriteLine($"| Kapital: {context.GetStat(Stat.Kapital),-39} |");
     Console.WriteLine($"| Omdømme: {context.GetStat(Stat.Omdømme),-18}  Ansvarlighed: {context.GetStat(Stat.Ansvarlighed),-5} |");
     Console.WriteLine(new string('-', 52));
-    HashSet<string> exits = edges.Keys.ToHashSet();
+    
+    List<string> exits = GetExits();
     Console.WriteLine("Du har mulighed for at vælge:");
-    foreach (String exit in exits) {
-      Console.WriteLine(" - "+exit);
+    for (int i = 0; i < exits.Count; i++) {
+        Console.WriteLine(" " + (i + 1) + ". " + exits[i]);
     }
   }
   
@@ -82,6 +83,9 @@ public class Space : Node
   
   public override Space FollowEdge (string direction) {
     return (Space) (base.FollowEdge(direction));
+  }
+  public List<string> GetExits() {
+      return edges.Keys.ToList();
   }
 }
 

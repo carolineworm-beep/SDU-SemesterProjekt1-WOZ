@@ -47,6 +47,10 @@ namespace Wozcs.Entities;
               //  context.ChangeStat(Stat.omdømme, 5);
             }
         }
+        public void SetStat(Stat stat, int value)
+        {
+            ChangeStat(stat, value - GetStat(stat));
+        }
         //En ekstra hjælpemetode, hvis vi vil trække det præcise decimal-beløb (med øre) direkte ud af StatHandler
            public decimal GetPreciseCapital()
            {

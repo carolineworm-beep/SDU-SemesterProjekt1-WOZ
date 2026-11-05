@@ -87,18 +87,30 @@ class Game {
           }
           break;
         case "intro":
-          Intro.intro();
+          Intro.GetIntro();
+          context.GetCurrent().Welcome(context);
           
           break;
         case "vælg":
           Console.Clear();
-          if (parameters.Length!=1)
+          if (parameters.Length != 1 || !int.TryParse(parameters[0], out int number))
           {
             context.GetCurrent().Welcome(context);
-            Console.WriteLine("I don't seem to know where that is 🤔");
+            Console.WriteLine("Skriv fx 'vælg 1'.");
             break;
           }
-          context.Transition(parameters[0]);
+
+          List<string> exits = context.GetCurrent().GetExits();
+          if (number >= 1 && number <= exits.Count)
+          {
+            context.AddToRoute(number);
+            context.Transition(exits[number - 1]);
+          }
+          else
+          {
+            context.GetCurrent().Welcome(context);
+            Console.WriteLine("Det valg findes ikke.");
+          }
           break;
         case "help":
           Console.WriteLine(" - exit  Exit the program");

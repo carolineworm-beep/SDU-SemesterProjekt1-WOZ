@@ -96,9 +96,9 @@ class Datalag
 
         context.RunId = id;
         context.StartupName = (string)reader["startup_name"];
-        context.ChangeStat(Stat.Kapital, Convert.ToInt32(reader["kapital"]));
-        context.ChangeStat(Stat.Ansvarlighed, Convert.ToInt32(reader["ansvarlighed"]));
-        context.ChangeStat(Stat.Omdømme, Convert.ToInt32(reader["omdoemme"]));
+        context.SetStat(Stat.Kapital, Convert.ToInt32(reader["kapital"]));
+        context.SetStat(Stat.Ansvarlighed, Convert.ToInt32(reader["ansvarlighed"]));
+        context.SetStat(Stat.Omdømme, Convert.ToInt32(reader["omdoemme"]));
         context.LoadPosition(world.GetSpace((string)reader["current_room"]), (string)reader["route"]);
     }
     
