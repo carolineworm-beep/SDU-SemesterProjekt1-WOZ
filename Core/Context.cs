@@ -12,6 +12,7 @@ class Context {
   Space current;
   bool done = false;
   public long RunId { get; set; }
+  public string Route { get; private set; } = "";
   
   // Håndterer alle stats i den nye klasse fra Stat.cs
   private StatHandler stats = new StatHandler();
@@ -76,6 +77,12 @@ class Context {
   {
     return officeItems;
   }
+  
+  public void LoadPosition(Space room, string route)
+  {
+    current = room;
+    Route = route;
+  }
 
   public Context (Space node) {
     current = node;
@@ -90,8 +97,10 @@ class Context {
     if (next==null) {
       Console.WriteLine("You are confused, and walk in a circle looking for '"+direction+"'. In the end you give up 😩");
     } else {
+      Route += direction;
       current.Goodbye();
       current = next;
+      Game.datalag.SaveRun(this);
       current.Welcome(this); // Ændret til this for at sende sig selv videre. (fejl hvis ikke)
     }
   }

@@ -8,44 +8,44 @@ class World {
   Space start;
   
   public World () {
-    Space start                     = new Space("Start");
+    Space start                     = AddSpace("Start");
 
-    Space bankInvestor              = new Space("Investor");
-    Space bankMorOgFar              = new Space("Mor og Far");
-    Space bankCrowdfunding          = new Space("Crowdfunding");
-    Space kontorSlidt               = new Space("Slidt kontor");
-    Space kontorGarage              = new Space("Mors garage");
-    Space kontorFancy = new Space("Fancy kontor");
-    new Item("Espressomaskine", "skinner i hjørnet");
-    Space kontor2                   = new Space("Kontor (dag 2)"); 
+    Space bankInvestor              = AddSpace("Investor");
+    Space bankMorOgFar              = AddSpace("Mor og Far");
+    Space bankCrowdfunding          = AddSpace("Crowdfunding");
+    Space kontorSlidt               = AddSpace("Slidt kontor");
+    Space kontorGarage              = AddSpace("Mors garage");
+    Space kontorFancy               = AddSpace("Fancy kontor");
+    new Item("Espressomaskine", "skinner i hjørnet"); // bliver ikke gemt nogen steder, se tidligere
+    Space kontor2                   = AddSpace("Kontor (dag 2)");
 
-    Space leverandørCertificeret    = new Space("Certificeret kakao"); 
-    Space leverandørProducent       = new Space("Direkte handel med producent"); 
-    Space leverandørMultinational   = new Space("Multinational leverandør"); 
-    Space produktIngenPalmeolie     = new Space("Fri for palmeolie"); 
-    Space produktCertificeret       = new Space("Certificeret palmeolie"); 
-    Space produktPalmeolie          = new Space("Palmeolie"); 
-    Space emballagePlastik          = new Space("Plastik emballage"); 
-    Space emballagePapir            = new Space("Papir emballage"); 
-    Space emballageKomposterbar     = new Space("Komposterbar emballage"); 
-    Space kontor3                   = new Space("Kontor (dag 3)"); 
+    Space leverandørCertificeret    = AddSpace("Certificeret kakao");
+    Space leverandørProducent       = AddSpace("Direkte handel med producent");
+    Space leverandørMultinational   = AddSpace("Multinational leverandør");
+    Space produktIngenPalmeolie     = AddSpace("Fri for palmeolie");
+    Space produktCertificeret       = AddSpace("Certificeret palmeolie");
+    Space produktPalmeolie          = AddSpace("Palmeolie");
+    Space emballagePlastik          = AddSpace("Plastik emballage");
+    Space emballagePapir            = AddSpace("Papir emballage");
+    Space emballageKomposterbar     = AddSpace("Komposterbar emballage");
+    Space kontor3                   = AddSpace("Kontor (dag 3)");
 
-    Space salgskanalSupermarked     = new Space("Supermarkedskæde"); 
-    Space salgskanalWebshop         = new Space("Webshop"); 
-    Space salgskanalSpecialbutik    = new Space("Specialbutik"); 
-    Space marketingSoMe             = new Space("Sociale medier"); 
-    Space marketingStoryKakao       = new Space("Storytelling om kakaobønderne"); 
-    Space marketingStoryHandel      = new Space("Storytelling om ansvarlig handel"); 
-    Space kontor4                   = new Space("Kontor (dag 4)"); 
+    Space salgskanalSupermarked     = AddSpace("Supermarkedskæde");
+    Space salgskanalWebshop         = AddSpace("Webshop");
+    Space salgskanalSpecialbutik    = AddSpace("Specialbutik");
+    Space marketingSoMe             = AddSpace("Sociale medier");
+    Space marketingStoryKakao       = AddSpace("Storytelling om kakaobønderne");
+    Space marketingStoryHandel      = AddSpace("Storytelling om ansvarlig handel");
+    Space kontor4                   = AddSpace("Kontor (dag 4)");
 
-    Space nyInvestorJa              = new Space("Ny investor (multinational koncern): ja"); 
-    Space nyInvestorNej             = new Space("Ny investor (multinational koncern): nej"); 
-    Space bestyrelseMarkedsføring   = new Space("Investér i markedsføring"); 
-    Space bestyrelseInvestorer      = new Space("Giv tilbage til dine investorer"); 
-    Space bestyrelseleverandører    = new Space("Giv tilbage til dine leverandører"); 
-    Space kontor5                   = new Space("Kontor (dag 5)"); 
+    Space nyInvestorJa              = AddSpace("Ny investor (multinational koncern): ja");
+    Space nyInvestorNej             = AddSpace("Ny investor (multinational koncern): nej");
+    Space bestyrelseMarkedsføring   = AddSpace("Investér i markedsføring");
+    Space bestyrelseInvestorer      = AddSpace("Giv tilbage til dine investorer");
+    Space bestyrelseleverandører    = AddSpace("Giv tilbage til dine leverandører");
+    Space kontor5                   = AddSpace("Kontor (dag 5)");
 
-    Space end                       = new Space("End"); 
+    Space end                       = AddSpace("End");
     
 
     start.AddEdge("investor", bankInvestor);
@@ -120,5 +120,16 @@ class World {
   
   public Space GetEntry () {
     return start;
+  }
+  Dictionary<string, Space> space = new Dictionary<string, Space>();
+
+  Space AddSpace(string name) {
+    Space room = new Space(name);
+    space.Add(name, room);
+    return room;
+  }
+
+  public Space GetSpace(string name) {
+    return space[name];
   }
 }

@@ -11,12 +11,48 @@ class Game {
   public static Datalag datalag = new Datalag();
   
   static void Main (string[] args) {
-    //Call intro
-    Intro.intro();
-    context.RunId = datalag.StartRun(context.StartupName);        // run gemmes i databasen
-    Console.WriteLine("RunId: " + context.RunId);
-    context.GetCurrent().Welcome(context);
-    string ending = "quit";
+    //choice for load game or new game
+    Console.WriteLine("Skriv '1' for et nyt spil.");
+    Console.WriteLine("Skriv '2' for at loade et eksisterende spil.");
+    string? valg = Console.ReadLine();
+
+    var saves = datalag.GetUnfinishedRuns();
+
+    if (valg == "2" && saves.Count > 0)
+    {
+      // Vis alle saves
+      foreach (var save in saves)
+        Console.WriteLine(save.Id + ". " + save.Name + " (" + save.StartedAt + ")");
+
+      // Bliv ved med at spørge, indtil der vælges et gyldigt id
+      long id;
+      while (true)
+      {
+        Console.Write("Vælg id: ");
+        string? input = Console.ReadLine();
+
+        if (long.TryParse(input, out id) && saves.Any(s => s.Id == id))
+          break;
+
+        Console.WriteLine("Det id findes ikke, prøv igen.");
+      }
+
+      datalag.LoadRun(id, context, world);
+    }
+    else
+    {
+      if (valg == "2")
+        Console.WriteLine("Der er ingen gemte spil. Starter et nyt.");
+      
+      //Intro calling:
+      Intro.intro();
+      context.RunId = datalag.StartRun(context.StartupName);
+      datalag.SaveRun(context);
+      Console.WriteLine("RunId: " + context.RunId);
+    }
+    
+    context.GetCurrent().Welcome(context); //indhent context
+    string ending = "quit"; //opsætning af crash report
     try
     {
     int callAmount = 0;
