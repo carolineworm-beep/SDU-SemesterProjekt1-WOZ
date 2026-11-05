@@ -8,10 +8,10 @@ class Game {
   static void Main (string[] args) {
     bool pickedPhone = false;
     // Making ASCII art from TXT file
-    AsciiReader("asciiart.txt", 6);
+    AsciiReader("asciiart.txt", 2, 7);
     
-    Console.WriteLine("Welcome to Startup simulator! (DESCRIPTION!!!)");
-    Console.WriteLine("The phone is ringing...\nPick up the phone? (Yes/No)");
+    Console.WriteLine("Velkommen til Startup Simulator!(DESCRIPTION!!!)");
+    Console.WriteLine("Telefonen ringer...\nVil du tage telefonen? (Yes/No)");
     // Phone Loop
     while (pickedPhone == false) {
         Console.Write("> ");
@@ -23,16 +23,15 @@ class Game {
         switch (phoneLine) {
             case "yes":
                 pickedPhone = true;
-                Console.WriteLine("world is a bad place grr, descsribe rpobelm and game to user");
+                Console.WriteLine("world is a bad place grr, descsribe rpobelm and game to user PLACEHOLDER");
                 bool notContinue = true;
                 while (notContinue) {
-                    Console.WriteLine("'Continue' to continue.");
+                    Console.WriteLine("'Continue' for at fortsætte.");
                     Console.Write("> ");
     
                     string? continueStr = LowReader(); // make a function w this
     
                     if (continueStr == "continue") {
-                        Console.WriteLine("Success");
                         Console.Clear();
                         notContinue = false;
                     } else {
@@ -42,11 +41,11 @@ class Game {
                 break;
 
             case "no":
-                Console.WriteLine("You decline the call, but the phone rings again.");
+                Console.WriteLine("Du afviser opkaldet, men telefonen ringer igen.");
                 continue;
                 
             default:
-                Console.WriteLine("You ignore the call, but the phone rings again");
+                Console.WriteLine("Du ignorerer opkaldet, men telefonen ringer igen.");
                 break;
         }
     }
@@ -120,7 +119,7 @@ class Game {
   }
 
   // reads txt file and prints
-  private static void AsciiReader(string file, int maxLines) {
+  private static void AsciiReader(string file, int firstLine, int lastLine) {
       string txtLine;
       int lineNum;
       StreamReader sr = new StreamReader(file);
@@ -128,9 +127,13 @@ class Game {
       txtLine = sr.ReadLine();
       lineNum = 1;
   
-      while (txtLine != null && lineNum <= maxLines) {
-          lineNum += 1;
-          Console.WriteLine(txtLine);
+      while (txtLine != null) {
+          if (lineNum >= firstLine) {
+              if (lineNum <= lastLine) {
+                  Console.WriteLine(txtLine);
+              }
+          }
+          lineNum++;
           txtLine = sr.ReadLine();
       }
       sr.Close();
