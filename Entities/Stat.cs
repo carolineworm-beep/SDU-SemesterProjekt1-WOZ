@@ -3,31 +3,28 @@ using System;
 namespace Wozcs.Entities;
 
 
-    public enum Stat { Shadiness, Morale, Loyalty, Sustainability, Strikechance }
+    public enum Stat { Kapital, Omdømme, Ansvarlighed }
 
     public class StatHandler
     {
         //Reputation based:
-        private int shadiness = 0;
-        private int strikechance = 0;
-        private int sustainability = 0;
-        private int morale = 0;
-        private int loyalty = 0;
+        private int kapital = 100;
+        //Reputation based:
+        private int omdømme = 0;
+        private int ansvarlighed = 0;
 
         public int GetStat(Stat stat)
         {
             switch (stat)
             {
-                case Stat.Shadiness:      return shadiness;
-                case Stat.Morale:         return morale;
-                case Stat.Loyalty:        return loyalty;
-                case Stat.Sustainability: return sustainability;
-                case Stat.Strikechance:   return strikechance;
-                default:
-                    throw new ArgumentException("Ukendt stat: " + stat);
+              case Stat.Kapital:      return kapital;
+              case Stat.Omdømme:         return omdømme;
+              case Stat.Ansvarlighed:        return ansvarlighed;
+              default:
+                throw new ArgumentException("Ukendt stat: " + stat);
             }
-            //Use case:
-            // if (context.GetStat(Stat.Morale) < 20) {
+            //Vai: Use case:
+            // if (context.GetStat(Stat.Ansvarlighed) < 20) {
             // udløs strejke}
         }
 
@@ -35,25 +32,19 @@ namespace Wozcs.Entities;
         {
             switch (stat)
             {
-                case Stat.Shadiness:
-                    shadiness = Math.Clamp(shadiness + amount, 0, 100); 
-                    //Math.Clamp(x, 0, 100) returnerer x, men aldrig under 0 og aldrig over 100. Det klarer grænserne på én linje.
-                    break;
-                case Stat.Morale:
-                    morale = Math.Clamp(morale + amount, 0, 100);
-                    break;
-                case Stat.Loyalty:
-                    loyalty = Math.Clamp(loyalty + amount, 0, 100);
-                    break;
-                case Stat.Sustainability:
-                    sustainability = Math.Clamp(sustainability + amount, 0, 100);
-                    break;
-                case Stat.Strikechance:
-                    strikechance = Math.Clamp(strikechance + amount, 0, 100);
-                    break;
-                //Use case: 
-                //  context.ChangeStat(Stat.Morale, -10);
-                //  context.ChangeStat(Stat.Sustainability, 5);
+              case Stat.Kapital:
+                kapital = Math.Clamp(kapital + amount, 0, 100); 
+                //Vai: Math.Clamp(x, 0, 100) returnerer x, men aldrig under 0 og aldrig over 100. Det klarer grænserne på én linje.
+                break;
+              case Stat.Omdømme:
+                omdømme = Math.Clamp(omdømme + amount, 0, 100);
+                break;
+              case Stat.Ansvarlighed:
+                ansvarlighed = Math.Clamp(ansvarlighed + amount, 0, 100);
+                break;
+              //Vai: Use case: 
+              //  context.ChangeStat(Stat.ansvarlighed, -10);
+              //  context.ChangeStat(Stat.omdømme, 5);
             }
         }
     }
