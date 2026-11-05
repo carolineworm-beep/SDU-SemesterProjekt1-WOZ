@@ -84,7 +84,7 @@ class Intro
 
     // JKP: Dictionary slår danske farvenavne op og giver den tilsvarende ConsoleColor OBS! Vi har nu 6 farver i stedet for 15 
     Console.WriteLine("Vælg en farve til din startup:");
-    Console.WriteLine(string.Join(", ", ColorNames.Danish.Keys));
+    Console.WriteLine(string.Join(", ", ColorName.Danish.Keys));
 
     ConsoleColor chosen;
     while (true)
@@ -92,7 +92,7 @@ class Intro
       Console.Write("> ");
       string input = (Console.ReadLine() ?? "").Trim().ToLower();
 
-      if (ColorNames.Danish.TryGetValue(input, out chosen))
+      if (ColorName.Danish.TryGetValue(input, out chosen))
         break;
       //Vai: se om man kan forstå det er blevet skrevet selv hvis der er en lille stavefejl
       //Vai: kunne egentligt være ideelt til go funktionen og andre da spillet crasher hvis man gør det forkert

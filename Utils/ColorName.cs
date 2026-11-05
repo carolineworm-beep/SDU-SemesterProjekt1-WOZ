@@ -4,8 +4,7 @@
  Værdierne og reglerne for Color ligger i Intro.cs
 */
 
-//DELETE
-public static class ColorNames
+public static class ColorName
 { 
  public static readonly Dictionary<string, ConsoleColor> Danish = new() 
  { 
