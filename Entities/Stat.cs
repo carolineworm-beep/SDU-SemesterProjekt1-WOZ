@@ -47,13 +47,17 @@ namespace Wozcs.Entities;
               //  Stat.ChangeStat(Stat.omdømme, 5);
             }
         }
-        // 4. En ekstra hjælpemetode, hvis vi vil trække det præcise decimal-beløb (med øre) direkte ud af StatHandler
+        public void SetStat(Stat stat, int value)
+        {
+            ChangeStat(stat, value - GetStat(stat));
+        }
+        //En ekstra hjælpemetode, hvis vi vil trække det præcise decimal-beløb (med øre) direkte ud af StatHandler
            public decimal GetPreciseCapital()
            {
                return wallet.GetMoney();
            }
            
-           // 5. En ekstra hjælpemetode til at bruge procent-funktionen fra Wallet
+           //En ekstra hjælpemetode til at bruge procent-funktionen fra Wallet
            public void ChangeCapitalPercentage(decimal percentage)
            {
                wallet.ChangeMoneyPercentage(percentage);
