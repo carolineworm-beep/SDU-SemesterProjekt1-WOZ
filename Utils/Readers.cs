@@ -1,4 +1,6 @@
-﻿class Reader
+﻿namespace Wozcs.Utils;
+
+class Reader
 {
     
 // Reads console, converts to lowercase so no case-sensitive issues occur
