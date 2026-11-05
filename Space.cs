@@ -30,15 +30,3 @@ public class Space : Node
     return (Space) (base.FollowEdge(direction));
   }
 }
-
-/*    public class Room
-    {
-        public int RoomId { get; set; }
-        public string DifficultyLevel { get; set; }
-        public string DescriptionText { get; set; }
-        public bool IsLocked { get; set; }
-        public int RewardPoints { get; set; }
-        // Udgange gemmes bare som rå data, som logikken kan læse
-        public Dictionary<string, Room> Exits { get; set; } = new Dictionary<string, Room>();
-    }
-    */
