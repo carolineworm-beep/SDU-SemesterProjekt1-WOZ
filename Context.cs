@@ -11,6 +11,7 @@ class Context {
   private int sustainability = 0;
   private int morale = 0;
   private int loyalty = 0;
+  public long RunId { get; set; }
   
   
   
