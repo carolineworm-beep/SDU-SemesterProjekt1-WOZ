@@ -1,5 +1,8 @@
 /* Space class for modeling spaces (rooms, caves, ...)
  */
+ using System;
+ using System.Collections.Generic;
+ using System.Linq;
  using Wozcs.Core;
  using Wozcs.Entities;
 
@@ -11,7 +14,51 @@ public class Space : Node
     public Space(String name) : base(name){
         
     }
-  
+    // En struct til at kunne hente vores stats, så vi kan ændre dem
+        private struct EdgeEffect
+        {
+            public int KapitalÆndring;
+            public int OmdømmeÆndring;
+            public int AnsvarlighedÆndring;
+        }
+    
+        // Et Dictionary der gemmer vores ændringer i stats i en ny dictionary
+        private Dictionary<string, EdgeEffect> edgeEffects = new Dictionary<string, EdgeEffect>();
+
+        // 2. Metoden tager nu imod alle tre værdier som ints
+           public void AddEdgeWithEffect(string direction, Space neighbor, int kapital, int omdømme, int ansvarlighed)
+           {
+               AddEdge(direction, neighbor);
+       
+               edgeEffects[direction] = new EdgeEffect 
+               { 
+                   KapitalÆndring = kapital, 
+                   OmdømmeÆndring = omdømme, 
+                   AnsvarlighedÆndring = ansvarlighed 
+               };
+           }
+    
+           // 3. Når spilleren går igennem, opdateres alle tre parametre i jeres originale Stat.cs
+              public void ApplyEdgeEffect(string direction, Context context)
+              {
+                  if (edgeEffects.ContainsKey(direction))
+                  {
+                      var effect = edgeEffects[direction];
+                      
+                      // Opdaterer Kapital, Omdømme og Ansvarlighed på én gang
+                      if (effect.KapitalÆndring != 0) context.ChangeStat(Stat.Kapital, effect.KapitalÆndring);
+                      if (effect.OmdømmeÆndring != 0) context.ChangeStat(Stat.Omdømme, effect.OmdømmeÆndring);
+                      if (effect.AnsvarlighedÆndring != 0) context.ChangeStat(Stat.Ansvarlighed, effect.AnsvarlighedÆndring);
+          
+                      // Valgfri: Giv feedback hvis der skete noget
+                      if (effect.KapitalÆndring != 0 || effect.OmdømmeÆndring != 0 || effect.AnsvarlighedÆndring != 0)
+                      {
+                          Console.WriteLine($"\n[Konsekvens] Dine stats blev opdateret af valget!");
+                      }
+                  }
+              }
+    
+        // 4. Herunder kommer alle dine metoder (AddEdgeWithEffect, Welcome, osv.)
   internal void Welcome (Context context) {
     Console.WriteLine(new string('-', 52));
 
