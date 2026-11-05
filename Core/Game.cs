@@ -38,7 +38,8 @@ class Game {
             break;
 
           }
-          // JKP: Hvor bruger vi den?? context.Transition(parameters[0]);
+          // JKP: Hvor bruger vi den?? Vi bruger den til fx valg, når man vælger. 
+          context.Transition(parameters[0]);
           break;
         case "help":
           Console.WriteLine(" - exit  Exit the program");
