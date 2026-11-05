@@ -8,7 +8,7 @@
  
  namespace Wozcs.Core;
 
-class Context {
+public class Context {
   Space current;
   bool done = false;
   public long RunId { get; set; }
@@ -90,6 +90,9 @@ class Context {
     if (next==null) {
       Console.WriteLine("You are confused, and walk in a circle looking for '"+direction+"'. In the end you give up 😩");
     } else {
+   
+      current.ApplyEdgeEffect(direction, this);
+      
       current.Goodbye();
       current = next;
       current.Welcome(this); // Ændret til this for at sende sig selv videre. (fejl hvis ikke)

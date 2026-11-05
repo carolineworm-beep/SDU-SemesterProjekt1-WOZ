@@ -48,12 +48,12 @@ class World {
     Space end                       = new Space("End"); 
     
 
-    start.AddEdge("investor", bankInvestor);
-    start.AddEdge("mor-og-far", bankMorOgFar);
-    start.AddEdge("crowdfunding", bankCrowdfunding);
-    bankInvestor.AddEdge("slidt-kontor", kontorSlidt);
-    bankInvestor.AddEdge("mors-garage", kontorGarage);
-    bankInvestor.AddEdge("fancy-kontor", kontorFancy);
+    start.AddEdgeWithEffect("investor", bankInvestor,50,0,0);
+    start.AddEdgeWithEffect("mor-og-far", bankMorOgFar,15,10,0);
+    start.AddEdgeWithEffect("crowdfunding", bankCrowdfunding,30,30,0);
+    bankInvestor.AddEdgeWithEffect("slidt-kontor", kontorSlidt,-15,0,5);
+    bankInvestor.AddEdgeWithEffect("mors-garage", kontorGarage,-7,0,1);
+    bankInvestor.AddEdgeWithEffect("fancy-kontor", kontorFancy,-35,7,0);
     bankMorOgFar.AddEdge("slidt-kontor", kontorSlidt);
     bankMorOgFar.AddEdge("mors-garage", kontorGarage);
     bankCrowdfunding.AddEdge("slidt-kontor", kontorSlidt);
@@ -63,15 +63,15 @@ class World {
     kontorGarage.AddEdge("kontor", kontor2);
     kontorFancy.AddEdge("kontor", kontor2);
     
-    kontor2.AddEdge("certificeret-kakao", leverandørCertificeret);
-    kontor2.AddEdge("producent", leverandørProducent);
-    kontor2.AddEdge("multinational-leverandør", leverandørMultinational);
-    leverandørCertificeret.AddEdge("ingen-palmeolie", produktIngenPalmeolie);
-    leverandørCertificeret.AddEdge("certificeret-palmeolie", produktCertificeret);
-    leverandørProducent.AddEdge("ingen-palmeolie", produktIngenPalmeolie);
-    leverandørProducent.AddEdge("certificeret-palmeolie", produktCertificeret);
-    leverandørProducent.AddEdge("palmeolie", produktPalmeolie);
-    leverandørMultinational.AddEdge("certificeret-palmeolie", produktCertificeret);
+    kontor2.AddEdgeWithEffect("certificeret-kakao", leverandørCertificeret,-20,20,40);
+    kontor2.AddEdgeWithEffect("producent", leverandørProducent,-10,12,20);
+    kontor2.AddEdgeWithEffect("multinational-leverandør", leverandørMultinational,17,-10,-15);
+    leverandørCertificeret.AddEdgeWithEffect("ingen-palmeolie", produktIngenPalmeolie,-10,20,25);
+    leverandørCertificeret.AddEdgeWithEffect("certificeret-palmeolie", produktCertificeret,-7,15,15);
+    leverandørProducent.AddEdgeWithEffect("ingen-palmeolie", produktIngenPalmeolie,10,-10,10);
+    leverandørProducent.AddEdgeWithEffect("certificeret-palmeolie", produktCertificeret,15,-10,-15);
+    leverandørProducent.AddEdgeWithEffect("palmeolie", produktPalmeolie,-5,10,10);
+    leverandørMultinational.AddEdgeWithEffect("certificeret-palmeolie", produktCertificeret,-7,5,5);
     leverandørMultinational.AddEdge("palmeolie", produktPalmeolie);
     produktIngenPalmeolie.AddEdge("emballage-papir", emballagePapir);
     produktIngenPalmeolie.AddEdge("emballage-komposterbar", emballageKomposterbar);
