@@ -27,7 +27,7 @@ class Intro
     Reader.AsciiReader("asciiart.txt", 6);
 
     Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
-    Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (Ja/Nej)");
+    Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
     // Vai: Phone Loop
     while (pickedPhone == false)
     {
@@ -66,12 +66,12 @@ class Intro
           }
           break;
 
-        case "Nej":
-          Console.WriteLine("You decline the call, but the phone rings again.");
+        case "nej":
+          Console.WriteLine("Du afviser opkaldet, men telefonen ringer igen.");
           continue;
 
         default:
-          Console.WriteLine("You ignore the call, but the phone rings again");
+          Console.WriteLine("Du afviser opkaldet, men telefonen ringer igen.");
           break;
       }
     }
@@ -83,20 +83,22 @@ class Intro
     //Vai: ?? siger at hvis venstre == "null" tag det på højre side
     //Vai: Dette kan fjernes da jeg har en throw argument i selve dens property
 
+    // JKP: Dictionary slår danske farvenavne op og giver den tilsvarende ConsoleColor OBS! Vi har nu 6 farver i stedet for 15 
     Console.WriteLine("Vælg en farve til din startup:");
-    Console.WriteLine(string.Join(", ", Enum.GetNames<ConsoleColor>()));
+    Console.WriteLine(string.Join(", ", ColorNames.Danish.Keys));
 
     ConsoleColor chosen;
     while (true)
     {
       Console.Write("> ");
-      string? input = Console.ReadLine();
+      string input = (Console.ReadLine() ?? "").Trim().ToLower();
 
-      if (Enum.TryParse(input, true, out chosen))
-        //Vai: se om man kan forstå det er blevet skrevet selv hvis der er en lille stavefejl
-        //Vai: kunne egentligt være ideelt til go funktionen og andre da spillet crasher hvis man gør det forkert
+      if (ColorNames.Danish.TryGetValue(input, out chosen))
         break;
-
+      //Vai: se om man kan forstå det er blevet skrevet selv hvis der er en lille stavefejl
+      //Vai: kunne egentligt være ideelt til go funktionen og andre da spillet crasher hvis man gør det forkert
+      //JKP: Note til mig selv: Forklar
+      
       Console.WriteLine("Den farve kender jeg ikke, prøv igen.");
     }
 
