@@ -19,12 +19,9 @@ class Datalag
           started_at TEXT,
           ended_at TEXT,
           ending TEXT,
-          final_money REAL,
-          shadiness INTEGER,
-          morale INTEGER,
-          loyalty INTEGER,
-          sustainability INTEGER,
-          strikechance INTEGER
+          kapital REAL,
+          ansvarlighed INTEGER,
+          omdømme INTEGER
         );";
         command.ExecuteNonQuery();
     }
@@ -53,12 +50,9 @@ class Datalag
         UPDATE runs SET
         ended_at = $endedAt,
         ending = $ending,
-        final_money = $money,
-        shadiness = $shadiness,
-        morale = $morale,
-        loyalty = $loyalty,
-        sustainability = $sustainability,
-        strikechance = $strikechance
+        final_money = $kapital,
+        shadiness = $ansvarlighed,
+        morale = $omdømme,
         WHERE id = $id;";
 
         command.Parameters.AddWithValue("$endedAt", DateTime.Now.ToString("s"));
