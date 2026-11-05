@@ -11,7 +11,7 @@
 class Context {
   Space current;
   bool done = false;
-  
+
   // Håndterer spillets økonomi i den nye Wallet-klasse
   private Wallet wallet = new Wallet();
   
