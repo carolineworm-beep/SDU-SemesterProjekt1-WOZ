@@ -57,9 +57,9 @@ class Datalag
 
         command.Parameters.AddWithValue("$endedAt", DateTime.Now.ToString("s"));
         command.Parameters.AddWithValue("$ending", ending);
-        command.Parameters.AddWithValue("kapital", Stat.Kapital);
-        command.Parameters.AddWithValue("ansvarlighed", Stat.Ansvarlighed);
-        command.Parameters.AddWithValue("omdømme", Stat.Omdømme);
+        command.Parameters.AddWithValue("kapital", context.GetStat(Stat.Kapital));
+        command.Parameters.AddWithValue("ansvarlighed", context.GetStat(Stat.Ansvarlighed));
+        command.Parameters.AddWithValue("omdømme", context.GetStat(Stat.Omdømme));
         command.Parameters.AddWithValue("$id", context.RunId);
 
         command.ExecuteNonQuery();
