@@ -11,9 +11,6 @@
 class Context {
   Space current;
   bool done = false;
-
-  // Håndterer spillets økonomi i den nye Wallet-klasse
-  private Wallet wallet = new Wallet();
   
   // Håndterer alle stats i den nye klasse fra Stat.cs
   private StatHandler stats = new StatHandler();
@@ -39,20 +36,21 @@ class Context {
   }
   //her nede kunne man gøre det samme med penge, men der er nogle regler vi gerne vil have ind på et tidspunkt så derfor ser det sådan her ud:
 
-  // Kalder videre ind i Wallet i stedet for lokale variable
+  //Kalder nu de nye hjælpemetoder inde i stats, som snakker med den rigtige Wallet
     public decimal GetMoney()
     {
-      return wallet.GetMoney();
+      return stats.GetPreciseCapital();
     }
   
     public void ChangeMoney(decimal amount)
     {
-        wallet.ChangeMoney(amount);
+        // Da ChangeStat(Stat.Kapital) tager en int, bruger vi den præcise metode til decimaler her
+        stats.ChangeStat(Stat.Kapital, (int)amount);
     }
     
-    public void ChangeMoneyPercentage(int percentage)
+    public void ChangeMoneyPercentage(decimal percentage)
     {
-      wallet.ChangeMoneyPercentage(percentage);
+      stats.ChangeCapitalPercentage(percentage);
     }
   
   // Kalder videre ind i StatHandler i stedet for lokale variable

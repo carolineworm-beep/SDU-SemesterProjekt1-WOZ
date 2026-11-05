@@ -3,7 +3,8 @@ namespace Wozcs.Entities;
 
 public class Wallet
 {
-    private decimal money = 100;
+    // Starter på 100 kr./dollars. 'm' fortæller C# det er en decimal.
+    private decimal money = 100m;
 
     public decimal GetMoney()
     {
@@ -15,8 +16,8 @@ public class Wallet
         money += amount;
     }
 
-    public void ChangeMoneyPercentage(int percentage)
+    public void ChangeMoneyPercentage(decimal percentage)
     {
-        money += (money * percentage) / 100;
+        money += (money * percentage) / 100m;
     }
 }
