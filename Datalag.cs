@@ -19,12 +19,9 @@ class Datalag
           started_at TEXT,
           ended_at TEXT,
           ending TEXT,
-          final_money REAL,
-          shadiness INTEGER,
-          morale INTEGER,
-          loyalty INTEGER,
-          sustainability INTEGER,
-          strikechance INTEGER
+          kapital REAL,
+          ansvarlighed INTEGER,
+          omdømme INTEGER
         );";
         command.ExecuteNonQuery();
     }
@@ -53,16 +50,16 @@ class Datalag
         UPDATE runs SET
         ended_at = $endedAt,
         ending = $ending,
-        kapital = $money,
-        ansvarlighed = $shadiness,
-        omdømme = $morale
+        kapital = $kapital,
+        ansvarlighed = $ansvarlighed,
+        omdømme = $omdømme
         WHERE id = $id;";
 
         command.Parameters.AddWithValue("$endedAt", DateTime.Now.ToString("s"));
         command.Parameters.AddWithValue("$ending", ending);
-        command.Parameters.AddWithValue("kapital", Stat.Kapital);
-        command.Parameters.AddWithValue("ansvarlighed", Stat.Ansvarlighed);
-        command.Parameters.AddWithValue("omdømme", Stat.Omdømme);
+        command.Parameters.AddWithValue("kapital", context.GetStat(Stat.Kapital));
+        command.Parameters.AddWithValue("ansvarlighed", context.GetStat(Stat.Ansvarlighed));
+        command.Parameters.AddWithValue("omdømme", context.GetStat(Stat.Omdømme));
         command.Parameters.AddWithValue("$id", context.RunId);
 
         command.ExecuteNonQuery();
