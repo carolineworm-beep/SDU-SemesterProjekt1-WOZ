@@ -23,8 +23,7 @@ class Intro
 
     // Sender den korrekte sti videre til jeres Reader
     Reader.AsciiReader(asciiPath, 6);
-    // Vai: Making ASCII art from TXT file
-    Reader.AsciiReader("asciiart.txt", 6);
+
 
     Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
     Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
