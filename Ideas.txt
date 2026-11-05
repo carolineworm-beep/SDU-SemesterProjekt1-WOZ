@@ -1,0 +1,41 @@
+Fra classes skal skrives, så de kan bruges og ikke overlapper
+
+/* Caro:
+   public class PointScore
+   {
+       public int HighScore { get; set; }
+       public float Multiplier { get; set; }
+   }
+   */
+  //her nede kunne man gøre det samme med penge, men der er nogen regler,
+  //vi gerne vil have ind på et tidspunkt så derfor ser det sådan her ud:
+  
+   /*
+     // KUN ATTRIBUTTER OG DATA
+     public class Player
+    {
+      public string PlayerName { get; set; }
+      public Room CurrentRoom { get; set; }
+      public PointScore Score { get; set; }
+  
+      // METODE: Spilleren flytter sig selv ved at kigge på rummets rå data
+      public void Move(string direction)
+      {
+        if (CurrentRoom != null && CurrentRoom.Exits.ContainsKey(direction.ToLower()))
+        {
+          CurrentRoom = CurrentRoom.Exits[direction.ToLower()];
+          Console.WriteLine($"Du gik mod {direction}.");
+        }
+        else
+        {
+          Console.WriteLine("Der er ingen dør i den retning!");
+        }
+      } */
+      
+      
+/*
+    public class SpecialRoom : Room
+    {
+        public string EventType { get; set; }
+    }
+    */

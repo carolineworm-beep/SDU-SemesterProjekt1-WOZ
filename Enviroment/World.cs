@@ -1,5 +1,8 @@
 /* World class for modeling the entire in-game world
  */
+ using Wozcs.Entities;
+
+ namespace Wozcs.Enviroment;
 
 class World {
   Space start;
@@ -12,7 +15,8 @@ class World {
     Space bankCrowdfunding          = new Space("Crowdfunding");
     Space kontorSlidt               = new Space("Slidt kontor");
     Space kontorGarage              = new Space("Mors garage");
-    Space kontorFancy               = new Space("Fancy kontor");
+    Space kontorFancy = new Space("Fancy kontor");
+    new Item("Espressomaskine", "skinner i hjørnet");
     Space kontor2                   = new Space("Kontor (dag 2)"); 
 
     Space leverandørCertificeret    = new Space("Certificeret kakao"); 

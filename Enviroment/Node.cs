@@ -1,7 +1,10 @@
 /* Node class for modeling graphs
  */
 
-class Node {
+ namespace Wozcs.Enviroment;
+
+ 
+public class Node {
   protected string name;
   protected Dictionary<string, Node> edges = new Dictionary<string, Node>();
   
