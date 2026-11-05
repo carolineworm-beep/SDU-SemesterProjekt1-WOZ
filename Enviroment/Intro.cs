@@ -22,8 +22,8 @@ class Intro
     }
 
     // Sender den korrekte sti videre til jeres Reader
-    Reader.AsciiReader(asciiPath, 6);
-
+    Reader.AsciiReader(asciiPath, 2, 7);
+    // helo
 
     Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
     Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
