@@ -25,7 +25,7 @@ public class Space : Node
         // Et Dictionary der gemmer vores ændringer i stats i en ny dictionary
         private Dictionary<string, EdgeEffect> edgeEffects = new Dictionary<string, EdgeEffect>();
 
-        // 2. Metoden tager nu imod alle tre værdier som ints
+        // Metode der tager imod alle tre stat værdier som ints
            public void AddEdgeWithEffect(string direction, Space neighbor, int kapital, int omdømme, int ansvarlighed)
            {
                AddEdge(direction, neighbor);
@@ -38,7 +38,7 @@ public class Space : Node
                };
            }
     
-           // 3. Når spilleren går igennem, opdateres alle tre parametre i jeres originale Stat.cs
+           // Når der vælges en edge, opdateres alle tre parametre i jeres originale Stat.cs
               public void ApplyEdgeEffect(string direction, Context context)
               {
                   if (edgeEffects.ContainsKey(direction))
@@ -58,7 +58,7 @@ public class Space : Node
                   }
               }
     
-        // 4. Herunder kommer alle dine metoder (AddEdgeWithEffect, Welcome, osv.)
+    
   internal void Welcome (Context context) {
     Console.WriteLine(new string('-', 52));
 
