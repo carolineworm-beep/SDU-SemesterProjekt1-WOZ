@@ -1,4 +1,6 @@
-﻿using Microsoft.Data.Sqlite; // write in terminal: dotnet add package Microsoft.Data.Sqlite
+﻿using Microsoft.Data.Sqlite;
+using Wozcs.Core;
+using Wozcs.Entities; // write in terminal: dotnet add package Microsoft.Data.Sqlite
 
 class Datalag
 {
@@ -61,12 +63,9 @@ class Datalag
 
         command.Parameters.AddWithValue("$endedAt", DateTime.Now.ToString("s"));
         command.Parameters.AddWithValue("$ending", ending);
-        command.Parameters.AddWithValue("$money", context.GetMoney());
-        command.Parameters.AddWithValue("$shadiness", context.GetStat(Stat.Shadiness));
-        command.Parameters.AddWithValue("$morale", context.GetStat(Stat.Morale));
-        command.Parameters.AddWithValue("$loyalty", context.GetStat(Stat.Loyalty));
-        command.Parameters.AddWithValue("$sustainability", context.GetStat(Stat.Sustainability));
-        command.Parameters.AddWithValue("$strikechance", context.GetStat(Stat.Strikechance));
+        command.Parameters.AddWithValue("kapital", Stat.Kapital);
+        command.Parameters.AddWithValue("ansvarlighed", Stat.Ansvarlighed);
+        command.Parameters.AddWithValue("omdømme", Stat.Omdømme);
         command.Parameters.AddWithValue("$id", context.RunId);
 
         command.ExecuteNonQuery();
