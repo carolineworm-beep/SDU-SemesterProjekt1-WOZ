@@ -11,6 +11,7 @@ class Game {
   public static Datalag datalag = new Datalag();
   
   static void Main (string[] args) {
+    Console.InputEncoding = new System.Text.UTF8Encoding();
     //choice for load game or new game
     Console.WriteLine("Skriv '1' for et nyt spil.");
     Console.WriteLine("Skriv '2' for at loade et eksisterende spil.");
