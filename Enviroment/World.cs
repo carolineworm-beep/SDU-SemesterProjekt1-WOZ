@@ -11,7 +11,6 @@ class World {
     Space start                     = AddSpace("Start");
 
     Space bankInvestor              = AddSpace("Investor");
-    
     Space bankMorOgFar              = AddSpace("Mor og Far");
     Space bankCrowdfunding          = AddSpace("Crowdfunding");
     Space kontorSlidt               = AddSpace("Slidt kontor");
