@@ -13,13 +13,14 @@ public class Context {
   bool done = false;
   public long RunId { get; set; }
   public string Route { get; private set; } = "";
+  public int callAmount = 0;
   
   // Håndterer alle stats i den nye klasse fra Stat.cs
   private StatHandler stats = new StatHandler();
   
   private List<Item> officeItems = new List<Item>();
   
-  string startupName = "";
+  string startupName;
   ConsoleColor nameColor = ConsoleColor.White;
 
   //navn og color bliver bare sat, derfor er de properties
@@ -27,6 +28,8 @@ public class Context {
   {
     get => startupName;
     set => startupName = value ?? throw new ArgumentNullException(nameof(value));
+    // “Når nogen sætter StartupName: gem den nye værdi i feltet startupName.
+    // Er den nye værdi null, så crash i stedet med en fejl, der siger, at value var null.”
     // ?? betyder at hvis venstre side er "null" så brug højre side i stedet for.
   }
   //På denne her måde kan vi selv automatisk sætte ConsoleColor ud fra den farve gerne vil have
