@@ -14,6 +14,7 @@ class Game {
     Console.InputEncoding = new System.Text.UTF8Encoding();
     
     //choice for load game or new game
+    Console.Clear();
     Console.WriteLine("Skriv '1' for et nyt spil.");
     Console.WriteLine("Skriv '2' for at loade et eksisterende spil.");
     string? valg = Console.ReadLine();

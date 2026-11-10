@@ -22,7 +22,8 @@ class Intro
     }
 
     // Sender den korrekte sti videre til jeres Reader
-    Reader.AsciiReader(asciiPath, 2, 7);
+    //Reader.AsciiReader(asciiPath, 9, 42);
+    Reader.SlowAscii(asciiPath, 9, 42, 150);
     // helo
 
     Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
@@ -85,7 +86,7 @@ class Intro
           break;
 
         default:
-          Console.WriteLine("Du afviser opkaldet, men telefonen ringer igen.");
+          Console.WriteLine("Du ignorerer opkaldet, men telefonen ringer igen.");
           break;
       }
     }
