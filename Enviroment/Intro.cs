@@ -49,7 +49,6 @@ class Intro
             Console.Write("> ");
 
             string? continueStr = Reader.LowReader(); 
-
             if (continueStr == "ide")
             {
               // JKP: er denne ikke ligegyldig, når vi kører Console.Clear lige efter?
@@ -68,6 +67,22 @@ class Intro
         case "nej":
           Console.WriteLine("Du afviser opkaldet, men telefonen ringer igen.");
           continue;
+        
+        case "quit":
+        case "exit":
+        case "bye":
+        case "luk":  
+          Console.WriteLine("Du valgte at begå selvmord.");
+          Game.context.MakeDone();
+          return; //break virker ikke da det er i et serperat loop.
+        
+        case "help":
+        case "hjælp":
+          Console.WriteLine(" - exit/quit/bye/luk  Exit the program");
+          Console.WriteLine(" - vælg 'Index'    Follow that exit");
+          Console.WriteLine(" - help/hjælp  Display a help message");
+          Console.WriteLine(" - status  Display current context");
+          break;
 
         default:
           Console.WriteLine("Du afviser opkaldet, men telefonen ringer igen.");
@@ -79,6 +94,10 @@ class Intro
     Console.WriteLine("Hvad vil du kalde dit firma?");
     Console.Write("> ");
     Game.context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; //standard name hvis folk ikke kan skrive noget den kan læse
+    if (Game.context.StartupName == "".Trim())
+    {
+      Game.context.StartupName = "Goated ChocoMaker3000";
+    }
     //Vai: ?? siger at hvis venstre == "null" tag det på højre side
     //Vai: Dette kan fjernes da jeg har en throw argument i selve dens property
 

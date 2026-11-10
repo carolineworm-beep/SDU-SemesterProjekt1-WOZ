@@ -58,7 +58,6 @@ class Game {
     string ending = "quit"; //opsætning af crash report
     try
     {
-    int callAmount = 0;
     while (context.IsDone()==false) {
       Console.Write("> ");
       string? line = Console.ReadLine();
