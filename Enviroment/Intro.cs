@@ -94,7 +94,7 @@ class Intro
     Console.WriteLine("Hvad vil du kalde dit firma?");
     Console.Write("> ");
     Game.context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; //standard name hvis folk ikke kan skrive noget den kan læse
-    if (Game.context.StartupName == "")
+    if (Game.context.StartupName == "".Trim())
     {
       Game.context.StartupName = "Goated ChocoMaker3000";
     }
