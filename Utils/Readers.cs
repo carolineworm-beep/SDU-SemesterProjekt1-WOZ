@@ -29,4 +29,24 @@ class Reader
         }
         sr.Close();
     }
+    public static void SlowAscii(string file, int firstLine, int lastLine, int delay) {
+        string txtLine;
+        int lineNum;
+        StreamReader sr = new StreamReader(file);
+    
+        txtLine = sr.ReadLine();
+        lineNum = 1;
+    
+        while (txtLine != null) {
+            if (lineNum >= firstLine) {
+                if (lineNum <= lastLine) {
+                    Console.WriteLine(txtLine);
+                    Thread.Sleep(delay);
+                }
+            }
+            lineNum++;
+            txtLine = sr.ReadLine();
+        }
+        sr.Close();
+    }
 }

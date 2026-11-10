@@ -1,6 +1,7 @@
 ﻿using System;
 using Wozcs.Utils;
 using Wozcs.Core;
+using Wozcs.Entities;
 
 
 namespace Wozcs.Enviroment;
@@ -22,10 +23,12 @@ class Intro
     }
 
     // Sender den korrekte sti videre til jeres Reader
-    Reader.AsciiReader(asciiPath, 2, 7);
+    //Reader.AsciiReader(asciiPath, 9, 42);
+    Reader.SlowAscii(asciiPath, 9, 42, 150);
     // helo
 
-    Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
+    //Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
+    Lore.PrintText("Intro.txt");
     Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
     // Vai: Phone Loop
     while (pickedPhone == false)
@@ -49,7 +52,6 @@ class Intro
             Console.Write("> ");
 
             string? continueStr = Reader.LowReader(); 
-
             if (continueStr == "ide")
             {
               // JKP: er denne ikke ligegyldig, når vi kører Console.Clear lige efter?
@@ -68,9 +70,25 @@ class Intro
         case "nej":
           Console.WriteLine("Du afviser opkaldet, men telefonen ringer igen.");
           continue;
+        
+        case "quit":
+        case "exit":
+        case "bye":
+        case "luk":  
+          Console.WriteLine("Du valgte at begå selvmord.");
+          Game.context.MakeDone();
+          return; //break virker ikke da det er i et serperat loop.
+        
+        case "help":
+        case "hjælp":
+          Console.WriteLine(" - exit/quit/bye/luk  Exit the program");
+          Console.WriteLine(" - vælg 'Index'    Follow that exit");
+          Console.WriteLine(" - help/hjælp  Display a help message");
+          Console.WriteLine(" - status  Display current context");
+          break;
 
         default:
-          Console.WriteLine("Du afviser opkaldet, men telefonen ringer igen.");
+          Console.WriteLine("Du ignorerer opkaldet, men telefonen ringer igen.");
           break;
       }
     }
@@ -79,6 +97,10 @@ class Intro
     Console.WriteLine("Hvad vil du kalde dit firma?");
     Console.Write("> ");
     Game.context.StartupName = Console.ReadLine() ?? "Goated ChocoMaker3000"; //standard name hvis folk ikke kan skrive noget den kan læse
+    if (Game.context.StartupName == "".Trim())
+    {
+      Game.context.StartupName = "Goated ChocoMaker3000";
+    }
     //Vai: ?? siger at hvis venstre == "null" tag det på højre side
     //Vai: Dette kan fjernes da jeg har en throw argument i selve dens property
 
@@ -122,6 +144,7 @@ class Intro
     // helo
 
     Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
+    
     Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
     // Vai: Phone Loop
     while (pickedPhone == false)
@@ -137,6 +160,7 @@ class Intro
         case "ja":
           pickedPhone = true;
           Console.WriteLine("world is a bad place grr, describe problem and game to user");
+          //Lore.PrintText("Intro.txt");
           bool notContinue = true;
           while (notContinue)
           {
