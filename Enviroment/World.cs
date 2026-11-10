@@ -8,52 +8,56 @@ class World {
   Space start;
   
   public World () {
-    Space start                     = new Space("Start");
+    Space start                     = AddSpace("Start");
 
-    Space bankInvestor              = new Space("Investor");
-    Space bankMorOgFar              = new Space("Mor og Far");
-    Space bankCrowdfunding          = new Space("Crowdfunding");
-    Space kontorSlidt               = new Space("Slidt kontor");
-    Space kontorGarage              = new Space("Mors garage");
-    Space kontorFancy = new Space("Fancy kontor");
-    new Item("Espressomaskine", "skinner i hjørnet");
-    Space kontor2                   = new Space("Kontor (dag 2)"); 
+    Space bankInvestor              = AddSpace("Investor");
+    Space bankMorOgFar              = AddSpace("Mor og Far");
+    Space bankCrowdfunding          = AddSpace("Crowdfunding");
+    Space kontorSlidt               = AddSpace("Slidt kontor");
+    Space kontorGarage              = AddSpace("Mors garage");
+    Space kontorFancy               = AddSpace("Fancy kontor");
+    new Item("Espressomaskine", "skinner i hjørnet"); // bliver ikke gemt nogen steder, se tidligere
+    Space kontor2                   = AddSpace("Kontor (dag 2)");
 
     Space leverandørCertificeret    = new Space("Certificeret kakao"); 
     Space leverandørProducent       = new Space("Direkte handel med producent"); 
     Space leverandørMultinational   = new Space("Multinational leverandør"); 
     Space produktIngenPalmeolie     = new Space("Fri for palmeolie"); 
-    Space produktCertificeret       = new Space("Certificeret palmeolie"); 
-    Space produktPalmeolie          = new Space("Palmeolie"); 
+    Space produktCertificeret1      = new Space("Certificeret palmeolie"); 
+    Space produktCertificeret2      = new Space("Certificeret palmeolie"); 
+    Space produktCertificeret3      = new Space("Certificeret palmeolie"); 
+    Space produktPalmeolie1         = new Space("Palmeolie"); 
+    Space produktPalmeolie2         = new Space("Palmeolie"); 
+
     Space emballagePlastik          = new Space("Plastik emballage"); 
     Space emballagePapir            = new Space("Papir emballage"); 
     Space emballageKomposterbar     = new Space("Komposterbar emballage"); 
     Space kontor3                   = new Space("Kontor (dag 3)"); 
 
-    Space salgskanalSupermarked     = new Space("Supermarkedskæde"); 
-    Space salgskanalWebshop         = new Space("Webshop"); 
-    Space salgskanalSpecialbutik    = new Space("Specialbutik"); 
-    Space marketingSoMe             = new Space("Sociale medier"); 
-    Space marketingStoryKakao       = new Space("Storytelling om kakaobønderne"); 
-    Space marketingStoryHandel      = new Space("Storytelling om ansvarlig handel"); 
-    Space kontor4                   = new Space("Kontor (dag 4)"); 
+    Space salgskanalSupermarked     = AddSpace("Supermarkedskæde");
+    Space salgskanalWebshop         = AddSpace("Webshop");
+    Space salgskanalSpecialbutik    = AddSpace("Specialbutik");
+    Space marketingSoMe             = AddSpace("Sociale medier");
+    Space marketingStoryKakao       = AddSpace("Storytelling om kakaobønderne");
+    Space marketingStoryHandel      = AddSpace("Storytelling om ansvarlig handel");
+    Space kontor4                   = AddSpace("Kontor (dag 4)");
 
-    Space nyInvestorJa              = new Space("Ny investor (multinational koncern): ja"); 
-    Space nyInvestorNej             = new Space("Ny investor (multinational koncern): nej"); 
-    Space bestyrelseMarkedsføring   = new Space("Investér i markedsføring"); 
-    Space bestyrelseInvestorer      = new Space("Giv tilbage til dine investorer"); 
-    Space bestyrelseleverandører    = new Space("Giv tilbage til dine leverandører"); 
-    Space kontor5                   = new Space("Kontor (dag 5)"); 
+    Space nyInvestorJa              = AddSpace("Ny investor (multinational koncern): ja");
+    Space nyInvestorNej             = AddSpace("Ny investor (multinational koncern): nej");
+    Space bestyrelseMarkedsføring   = AddSpace("Investér i markedsføring");
+    Space bestyrelseInvestorer      = AddSpace("Giv tilbage til dine investorer");
+    Space bestyrelseleverandører    = AddSpace("Giv tilbage til dine leverandører");
+    Space kontor5                   = AddSpace("Kontor (dag 5)");
 
-    Space end                       = new Space("End"); 
+    Space end                       = AddSpace("End");
     
 
-    start.AddEdge("investor", bankInvestor);
-    start.AddEdge("mor-og-far", bankMorOgFar);
-    start.AddEdge("crowdfunding", bankCrowdfunding);
-    bankInvestor.AddEdge("slidt-kontor", kontorSlidt);
-    bankInvestor.AddEdge("mors-garage", kontorGarage);
-    bankInvestor.AddEdge("fancy-kontor", kontorFancy);
+    start.AddEdgeWithEffect("investor", bankInvestor,50,0,0);
+    start.AddEdgeWithEffect("mor-og-far", bankMorOgFar,15,10,0);
+    start.AddEdgeWithEffect("crowdfunding", bankCrowdfunding,30,30,0);
+    bankInvestor.AddEdgeWithEffect("slidt-kontor", kontorSlidt,-15,0,5);
+    bankInvestor.AddEdgeWithEffect("mors-garage", kontorGarage,-7,0,1);
+    bankInvestor.AddEdgeWithEffect("fancy-kontor", kontorFancy,-35,7,0);
     bankMorOgFar.AddEdge("slidt-kontor", kontorSlidt);
     bankMorOgFar.AddEdge("mors-garage", kontorGarage);
     bankCrowdfunding.AddEdge("slidt-kontor", kontorSlidt);
@@ -67,19 +71,24 @@ class World {
     kontor2.AddEdge("producent", leverandørProducent);
     kontor2.AddEdge("multinational-leverandør", leverandørMultinational);
     leverandørCertificeret.AddEdge("ingen-palmeolie", produktIngenPalmeolie);
-    leverandørCertificeret.AddEdge("certificeret-palmeolie", produktCertificeret);
+    leverandørCertificeret.AddEdge("certificeret-palmeolie", produktCertificeret1);
     leverandørProducent.AddEdge("ingen-palmeolie", produktIngenPalmeolie);
-    leverandørProducent.AddEdge("certificeret-palmeolie", produktCertificeret);
-    leverandørProducent.AddEdge("palmeolie", produktPalmeolie);
-    leverandørMultinational.AddEdge("certificeret-palmeolie", produktCertificeret);
-    leverandørMultinational.AddEdge("palmeolie", produktPalmeolie);
+    leverandørProducent.AddEdge("certificeret-palmeolie", produktCertificeret2);
+    leverandørProducent.AddEdge("palmeolie", produktPalmeolie2);
+    leverandørMultinational.AddEdge("certificeret-palmeolie", produktCertificeret3);
+    leverandørMultinational.AddEdge("palmeolie", produktPalmeolie1);
     produktIngenPalmeolie.AddEdge("emballage-papir", emballagePapir);
     produktIngenPalmeolie.AddEdge("emballage-komposterbar", emballageKomposterbar);
-    produktCertificeret.AddEdge("emballage-plastik", emballagePlastik);
-    produktCertificeret.AddEdge("emballage-papir", emballagePapir);
-    produktCertificeret.AddEdge("emballage-komposterbar", emballageKomposterbar);
-    produktPalmeolie.AddEdge("emballage-plastik", emballagePlastik);
-    produktPalmeolie.AddEdge("emballage-papir", emballagePapir);
+    produktCertificeret1.AddEdge("emballage-papir", emballagePapir);
+    produktCertificeret1.AddEdge("emballage-komposterbar", emballageKomposterbar);
+    produktCertificeret2.AddEdge("emballage-plastik", emballagePlastik);
+    produktCertificeret2.AddEdge("emballage-papir", emballagePapir);
+    produktCertificeret2.AddEdge("emballage-komposterbar", emballageKomposterbar);
+    produktCertificeret3.AddEdge("emballage-plastik", emballagePlastik);
+    produktCertificeret3.AddEdge("emballage-papir", emballagePapir);
+    produktPalmeolie1.AddEdge("emballage-plastik", emballagePlastik);
+    produktPalmeolie2.AddEdge("emballage-plastik", emballagePlastik);
+    produktPalmeolie2.AddEdge("emballage-papir", emballagePapir);
     emballagePlastik.AddEdge("kontor", kontor3);
     emballagePapir.AddEdge("kontor", kontor3);
     emballageKomposterbar.AddEdge("kontor", kontor3);
@@ -120,5 +129,16 @@ class World {
   
   public Space GetEntry () {
     return start;
+  }
+  Dictionary<string, Space> space = new Dictionary<string, Space>();
+
+  Space AddSpace(string name) {
+    Space room = new Space(name);
+    space.Add(name, room);
+    return room;
+  }
+
+  public Space GetSpace(string name) {
+    return space[name];
   }
 }

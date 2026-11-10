@@ -3,6 +3,7 @@
 using Wozcs.Entities;
 using Wozcs.Core;
 using Wozcs.Enviroment;
+using Wozcs.Utils;
 
 class Game {
   static World    world    = new World();
@@ -10,12 +11,49 @@ class Game {
   public static Datalag datalag = new Datalag();
   
   static void Main (string[] args) {
-    //Call intro
-    Intro.intro();
-    context.RunId = datalag.StartRun(context.StartupName);        // run gemmes i databasen
-    Console.WriteLine("RunId: " + context.RunId);
-    context.GetCurrent().Welcome(context);
-    string ending = "quit";
+    Console.InputEncoding = new System.Text.UTF8Encoding();
+    //choice for load game or new game
+    Console.WriteLine("Skriv '1' for et nyt spil.");
+    Console.WriteLine("Skriv '2' for at loade et eksisterende spil.");
+    string? valg = Console.ReadLine();
+
+    var saves = datalag.GetUnfinishedRuns();
+
+    if (valg == "2" && saves.Count > 0)
+    {
+      // Vis alle saves
+      foreach (var save in saves)
+        Console.WriteLine(save.Id + ". " + save.Name + " (" + save.StartedAt + ")");
+
+      // Bliv ved med at spørge, indtil der vælges et gyldigt id
+      long id;
+      while (true)
+      {
+        Console.Write("Vælg id: ");
+        string? input = Console.ReadLine();
+
+        if (long.TryParse(input, out id) && saves.Any(s => s.Id == id))
+          break;
+
+        Console.WriteLine("Det id findes ikke, prøv igen.");
+      }
+
+      datalag.LoadRun(id, context, world);
+    }
+    else
+    {
+      if (valg == "2")
+        Console.WriteLine("Der er ingen gemte spil. Starter et nyt.");
+      
+      //Intro calling:
+      Intro.intro();
+      context.RunId = datalag.StartRun(context.StartupName);
+      datalag.SaveRun(context);
+      Console.WriteLine("RunId: " + context.RunId);
+    }
+    
+    context.GetCurrent().Welcome(context); //indhent context
+    string ending = "quit"; //opsætning af crash report
     try
     {
     int callAmount = 0;
@@ -50,18 +88,30 @@ class Game {
           }
           break;
         case "intro":
-          Intro.intro();
+          Intro.GetIntro();
+          context.GetCurrent().Welcome(context);
           
           break;
         case "vælg":
           Console.Clear();
-          if (parameters.Length!=1)
+          if (parameters.Length != 1 || !int.TryParse(parameters[0], out int number))
           {
             context.GetCurrent().Welcome(context);
-            Console.WriteLine("I don't seem to know where that is 🤔");
+            Console.WriteLine("Skriv fx 'vælg 1'.");
             break;
           }
-          context.Transition(parameters[0]);
+
+          List<string> exits = context.GetCurrent().GetExits();
+          if (number >= 1 && number <= exits.Count)
+          {
+            context.AddToRoute(number);
+            context.Transition(exits[number - 1]);
+          }
+          else
+          {
+            context.GetCurrent().Welcome(context);
+            Console.WriteLine("Det valg findes ikke.");
+          }
           break;
         case "help":
           Console.WriteLine(" - exit  Exit the program");
