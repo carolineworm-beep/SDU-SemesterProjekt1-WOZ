@@ -72,6 +72,10 @@ public class Space : Node
     Console.WriteLine(new string('-', 52));
     
     List<string> exits = GetExits();
+
+    ShowLore();
+    Console.WriteLine();
+
     Console.WriteLine("Du har mulighed for at vælge:");
     for (int i = 0; i < exits.Count; i++) {
         Console.WriteLine(" " + (i + 1) + ". " + exits[i]);
