@@ -56,7 +56,6 @@ class Game {
     string ending = "quit"; //opsætning af crash report
     try
     {
-    int callAmount = 0;
     while (context.IsDone()==false) {
       Console.Write("> ");
       string? line = Console.ReadLine();
@@ -81,8 +80,12 @@ class Game {
           //Info for call function for FN's verdensmål
           break;
         case "call":
-          callAmount++;
-          if (callAmount <= 3)
+          if (context.Route == "")
+          {
+            Console.WriteLine("Du skal vælge en investor først");
+          }
+          context.callAmount++;
+          if (context.callAmount <= 3)
           {
             context.ChangeMoneyPercentage(20);
           }
@@ -114,11 +117,9 @@ class Game {
           }
           break;
         case "help":
-          Console.WriteLine(" - exit  Exit the program");
-          Console.WriteLine(" - quit  Exit the program");
-          Console.WriteLine(" - bye   Exit the program");
-          Console.WriteLine(" - vælg    Follow an exit");
-          Console.WriteLine(" - help  Display a help message");
+          Console.WriteLine(" - exit/quit/bye/luk  Exit the program");
+          Console.WriteLine(" - vælg 'Index'    Follow that exit");
+          Console.WriteLine(" - help/hjælp  Display a help message");
           Console.WriteLine(" - status  Display current context");
           break;
         default:
