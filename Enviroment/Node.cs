@@ -1,10 +1,11 @@
 /* Node class for modeling graphs
  */
+using Wozcs.Entities;
 
  namespace Wozcs.Enviroment;
 
  
-public class Node {
+public class Node : Lore {
   protected string name;
   protected Dictionary<string, Node> edges = new Dictionary<string, Node>();
   
@@ -18,6 +19,7 @@ public class Node {
   
   public void AddEdge (string name, Node node) {
     edges.Add(name, node);
+    
   }
   
   public virtual Node FollowEdge (string direction) {

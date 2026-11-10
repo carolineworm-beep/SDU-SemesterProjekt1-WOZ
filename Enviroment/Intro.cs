@@ -1,6 +1,7 @@
 ﻿using System;
 using Wozcs.Utils;
 using Wozcs.Core;
+using Wozcs.Entities;
 
 
 namespace Wozcs.Enviroment;
@@ -25,7 +26,8 @@ class Intro
     Reader.AsciiReader(asciiPath, 2, 7);
     // helo
 
-    Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
+    //Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
+    Lore.PrintText("Intro.txt");
     Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
     // Vai: Phone Loop
     while (pickedPhone == false)
@@ -122,6 +124,7 @@ class Intro
     // helo
 
     Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
+    
     Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
     // Vai: Phone Loop
     while (pickedPhone == false)
@@ -137,6 +140,7 @@ class Intro
         case "ja":
           pickedPhone = true;
           Console.WriteLine("world is a bad place grr, describe problem and game to user");
+          //Lore.PrintText("Intro.txt");
           bool notContinue = true;
           while (notContinue)
           {

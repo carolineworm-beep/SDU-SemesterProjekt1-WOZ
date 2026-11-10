@@ -1,30 +1,23 @@
 using System;
 using System.IO;
 
+namespace Wozcs.Entities; 
+
+// Gør klassen statisk
 public class Lore {
-    string fileName;
     
-    public void PrintText(string filNavn) {
-        fileName = filNavn;
-    // Stien til den tekstfil, du vil indlæse (læg den i samme mappe som din .exe fil)
-            string filSti = "App.minsti.tekst";
+    // Gør metoden statisk og flyt fileName ind i metoden
+    public static void PrintText(string filNavn) {
+        string fileName = filNavn;
+        string filSti = Path.Combine("Lore", filNavn);
     
-            // 1. Tjek altid om filen rent faktisk findes, så programmet ikke crasher
-            if (File.Exists(filSti))
-            {
-                // 2. Åbn filen med en StreamReader
-                using (StreamReader reader = new StreamReader(filSti))
-                {
-                    // 3. Læs alt indholdet fra filen
-                    string indhold = reader.ReadToEnd();
-    
-                    // 4. Skriv dataene ud i konsollen det bestemte sted
-                    Console.WriteLine("--- Data indlæst fra fil start ---");
-                    Console.WriteLine(indhold);
-                    Console.WriteLine("--- Data indlæst fra fil slut ---");
-                }
+        if (File.Exists(filSti)) {
+            using (StreamReader reader = new StreamReader(filSti)) {
+                string indhold = reader.ReadToEnd();
+                Console.WriteLine(indhold);
             }
-            else
-            {
-                Console.WriteLine($"Fejl: Kunne ikke finde filen på stien: {Path.GetFullPath(filSti)}");
-            }
+        } else {
+            Console.WriteLine($"Fejl: Kunne ikke finde filen: {filSti}");
+        }
+    }
+}

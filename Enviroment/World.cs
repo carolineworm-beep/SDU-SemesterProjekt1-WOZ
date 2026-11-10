@@ -47,7 +47,7 @@ class World {
 
     Space end                       = AddSpace("End");
     
-
+   
     start.AddEdgeWithEffect("investor", bankInvestor,50,0,0);
     start.AddEdgeWithEffect("mor-og-far", bankMorOgFar,15,10,0);
     start.AddEdgeWithEffect("crowdfunding", bankCrowdfunding,30,30,0);
