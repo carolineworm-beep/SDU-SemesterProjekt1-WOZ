@@ -12,6 +12,7 @@ class Game {
   
   static void Main (string[] args) {
     Console.InputEncoding = new System.Text.UTF8Encoding();
+    
     //choice for load game or new game
     Console.WriteLine("Skriv '1' for et nyt spil.");
     Console.WriteLine("Skriv '2' for at loade et eksisterende spil.");
@@ -51,6 +52,7 @@ class Game {
       datalag.SaveRun(context);
       Console.WriteLine("RunId: " + context.RunId);
     }
+    //Intro.SetIntroIsDone();
     
     context.GetCurrent().Welcome(context); //indhent context
     string ending = "quit"; //opsætning af crash report
@@ -70,6 +72,7 @@ class Game {
         case "exit":
         case "quit":
         case "bye":
+        case "luk":
           context.MakeDone();
           break;
         case "status":
@@ -79,15 +82,14 @@ class Game {
         case "goal":
           //Info for call function for FN's verdensmål
           break;
-        case "call":
-          if (context.Route == "")
-          {
-            Console.WriteLine("Du skal vælge en investor først");
-          }
-          context.callAmount++;
-          if (context.callAmount <= 3)
+        case "ring":
+        // if welcome done, else break
+          callAmount++;
+          if (callAmount <= 3)
           {
             context.ChangeMoneyPercentage(20);
+          } else {
+              Console.WriteLine("Du har ikke mulighed for at ringe din investor længere");
           }
           break;
         case "intro":
@@ -96,6 +98,9 @@ class Game {
           
           break;
         case "vælg":
+          //if (Intro.GetIntroIsDone()) {
+             // break;
+             //}
           Console.Clear();
           if (parameters.Length != 1 || !int.TryParse(parameters[0], out int number))
           {
@@ -116,14 +121,15 @@ class Game {
             Console.WriteLine("Det valg findes ikke.");
           }
           break;
+        case "hjælp":
         case "help":
-          Console.WriteLine(" - exit/quit/bye/luk  Exit the program");
-          Console.WriteLine(" - vælg 'Index'    Follow that exit");
-          Console.WriteLine(" - help/hjælp  Display a help message");
-          Console.WriteLine(" - status  Display current context");
+          Console.WriteLine(" - exit/quit/bye/luk   Luk programmet");
+          Console.WriteLine(" - vælg                Følg et valg");
+          Console.WriteLine(" - help/hjælp          Vis commands");
+          Console.WriteLine(" - status              Vis nuværende kontekst");
           break;
         default:
-          Console.WriteLine("Oh noo that command: '"+command+"' is not registered.");
+          Console.WriteLine("Oh nej, den command: '"+command+"' er ikke registreret. skriv help/hjælp for flere detaljer.");
           break;
       }
     }
