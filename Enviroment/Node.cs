@@ -7,16 +7,33 @@ using Wozcs.Entities;
  
 public class Node : Lore {
   protected string name;
+  protected string description;
+  
   protected Dictionary<string, Node> edges = new Dictionary<string, Node>();
   
   public Node (string name) {
     this.name = name;
-  }
+    this.description = "Et ukendt sted.";
+    }
+  public Node (string name, string description) {
+          this.name = name;
+          this.description = description;
+      }
   
   public String GetName () {
     return name;
   }
-  
+
+  public string GetDescription() {
+          return description;
+      }
+      // NY METODE: Kalder den indbyggede PrintText-funktion baseret på nodens eget navn
+         public void ShowLore() {
+             // Hvis rummet hedder "Intro", leder den efter "Lore/Intro.txt"
+             string filNavn = this.name + ".txt"; 
+             PrintText(filNavn);
+         }
+         
   public void AddEdge (string name, Node node) {
     edges.Add(name, node);
     
