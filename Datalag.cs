@@ -24,7 +24,8 @@ class Datalag
           ansvarlighed INTEGER,
           omdoemme INTEGER,
           current_room TEXT,
-          route TEXT
+          route TEXT,
+          callAmount INTEGER
         );";
         command.ExecuteNonQuery();
     }
@@ -69,7 +70,8 @@ class Datalag
           ansvarlighed = $ansvarlighed,
           omdoemme = $omdoemme,
           current_room = $room,
-          route = $route
+          route = $route,
+          callAmount = $callAmount
         WHERE id = $id;";
 
         command.Parameters.AddWithValue("$kapital", context.GetStat(Stat.Kapital));
@@ -78,6 +80,7 @@ class Datalag
         command.Parameters.AddWithValue("$room", context.GetCurrent().GetName());
         command.Parameters.AddWithValue("$route", context.Route);
         command.Parameters.AddWithValue("$id", context.RunId);
+        command.Parameters.AddWithValue("callAmount", context.callAmount);
 
         command.ExecuteNonQuery();
     }
@@ -99,6 +102,7 @@ class Datalag
         context.SetStat(Stat.Kapital, Convert.ToInt32(reader["kapital"]));
         context.SetStat(Stat.Ansvarlighed, Convert.ToInt32(reader["ansvarlighed"]));
         context.SetStat(Stat.Omdømme, Convert.ToInt32(reader["omdoemme"]));
+        context.callAmount = (int)reader["callAmount"];
         context.LoadPosition(world.GetSpace((string)reader["current_room"]), (string)reader["route"]);
     }
     
