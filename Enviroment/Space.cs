@@ -98,7 +98,7 @@ public class SpecialSpace : Space
     public SpecialSpace(string name, string eventType) : base(name)
     {
         EventType = eventType;
-
+        /*
         // NDP: Tænker vi gør det ligesom i World.cs, definerer alle special rooms i constructoren
         SpecialSpace slaveri            = new SpecialSpace("Slaveri", placeHolder);
         SpecialSpace greenwashing       = new SpecialSpace("Greenwashing", placeHolder);
@@ -114,7 +114,7 @@ public class SpecialSpace : Space
         SpecialSpace fairtradeTilbud    = new SpecialSpace("Fairtrade-Tilbud", placeHolder);
         SpecialSpace høstsvigt          = new SpecialSpace("Høstsvigt", placeHolder);
         SpecialSpace emballageskandale  = new SpecialSpace("Emballageskandale", placeHolder);
-        SpecialSpace opkøbstilbud       = new SpecialSpace("Opkøbstilbud", placeHolder);
+        SpecialSpace opkøbstilbud       = new SpecialSpace("Opkøbstilbud", placeHolder);*/
     }
 
     // Eksempel på hvordan SpecialSpace kunne implementeres er at vi kan overskrive Welcome-metoden, 
