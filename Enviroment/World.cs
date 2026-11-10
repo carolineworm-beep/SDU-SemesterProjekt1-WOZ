@@ -11,7 +11,7 @@ class World {
     Space start                     = AddSpace("Start");
 
     Space bankInvestor              = AddSpace("Investor");
-    Lore.PrintText("D1Inv1.txt");
+    
     Space bankMorOgFar              = AddSpace("Mor og Far");
     Space bankCrowdfunding          = AddSpace("Crowdfunding");
     Space kontorSlidt               = AddSpace("Slidt kontor");

@@ -108,8 +108,9 @@ public class Context {
       current.ApplyEdgeEffect(direction, this);
       current.Goodbye();
       current = next;
-       current.ShowLore();
+      
       Game.datalag.SaveRun(this);
+       //current.ShowLore();
       current.Welcome(this); // Ændret til this for at sende sig selv videre. (fejl hvis ikke)
     }
   }
