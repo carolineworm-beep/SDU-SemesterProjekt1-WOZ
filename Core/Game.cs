@@ -85,8 +85,8 @@ class Game {
           break;
         case "ring":
         // if welcome done, else break
-          callAmount++;
-          if (callAmount <= 3)
+          context.callAmount++;
+          if (context.callAmount <= 3)
           {
             context.ChangeMoneyPercentage(20);
           } else {

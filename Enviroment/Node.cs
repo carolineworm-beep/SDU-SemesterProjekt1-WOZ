@@ -4,7 +4,8 @@
  namespace Wozcs.Enviroment;
 
  
-public class Node {
+public class Node
+{
   protected string name;
   protected Dictionary<string, Node> edges = new Dictionary<string, Node>();
   
