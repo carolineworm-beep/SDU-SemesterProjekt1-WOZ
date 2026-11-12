@@ -13,6 +13,8 @@ class Reader
     public static void AsciiReader(string file, int delay = 0, int firstLine=0, int lastLine=0) {
         string txtLine;
         int lineNum;
+        if (File.Exists(file)) {
+
         StreamReader sr = new StreamReader(file);
     
         txtLine = sr.ReadLine();
@@ -34,5 +36,6 @@ class Reader
             txtLine = sr.ReadLine();
         }
         sr.Close();
+    }
     }
 }
