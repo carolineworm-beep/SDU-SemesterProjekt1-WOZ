@@ -10,7 +10,7 @@ class Reader
     }
 
 // reads txt file and prints
-    public static void AsciiReader(string file, int delay = 0, int firstLine=0, int lastLine=0) {
+    public static void TextPrint(string file, int delay = 0, int firstLine=0, int lastLine=0) {
         string txtLine;
         int lineNum;
         if (File.Exists(file)) {

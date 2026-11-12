@@ -33,7 +33,7 @@ public class Node {
              // Hvis rummet hedder "Intro", leder den efter "Lore/Intro.txt"
              string filNavn = this.name + ".txt";
              string filSti = Path.Combine("Lore", filNavn);
-             Reader.AsciiReader(filSti, 1000); // Perhaps change to AsciiReader
+             Reader.TextPrint(filSti, 1000);
          }
          
   public void AddEdge (string name, Node node) {
