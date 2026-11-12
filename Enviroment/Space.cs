@@ -81,6 +81,9 @@ public class Space : Node
         Console.WriteLine(" " + (i + 1) + ". " + exits[i]);
     }
   }
+  public List<string> GetExits() {
+         return edges.Keys.ToList();
+     }
   
   public void Goodbye () {
   }
@@ -88,9 +91,7 @@ public class Space : Node
   public override Space FollowEdge (string direction) {
     return (Space) (base.FollowEdge(direction));
   }
-  public List<string> GetExits() {
-      return edges.Keys.ToList();
-  }
+  
 }
 
 public class SpecialSpace : Space
