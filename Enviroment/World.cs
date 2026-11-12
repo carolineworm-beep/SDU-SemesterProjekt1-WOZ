@@ -16,7 +16,6 @@ class World {
     Space kontorSlidt               = AddSpace("Slidt kontor");
     Space kontorGarage              = AddSpace("Mors garage");
     Space kontorFancy               = AddSpace("Fancy kontor");
-    new Item("Espressomaskine", "skinner i hjørnet"); // bliver ikke gemt nogen steder, se tidligere
     Space kontor2                   = AddSpace("Kontor (dag 2)");
 
     Space leverandørCertificeret    = new Space("Certificeret kakao"); 
