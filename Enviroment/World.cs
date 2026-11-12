@@ -18,20 +18,20 @@ class World {
     Space kontorFancy               = AddSpace("Fancy kontor");
     Space kontor2                   = AddSpace("Kontor (dag 2)");
 
-    Space leverandørCertificeret    = new Space("Certificeret kakao"); 
-    Space leverandørProducent       = new Space("Direkte handel med producent"); 
-    Space leverandørMultinational   = new Space("Multinational leverandør"); 
-    Space produktIngenPalmeolie     = new Space("Fri for palmeolie"); 
-    Space produktCertificeret1      = new Space("Certificeret palmeolie"); 
-    Space produktCertificeret2      = new Space("Certificeret palmeolie"); 
-    Space produktCertificeret3      = new Space("Certificeret palmeolie"); 
-    Space produktPalmeolie1         = new Space("Palmeolie"); 
-    Space produktPalmeolie2         = new Space("Palmeolie"); 
+    Space leverandørCertificeret    = AddSpace("Certificeret kakao"); 
+    Space leverandørProducent       = AddSpace("Direkte handel med producent"); 
+    Space leverandørMultinational   = AddSpace("Multinational leverandør"); 
+    Space produktIngenPalmeolie     = AddSpace("Fri for palmeolie"); 
+    Space produktCertificeret1      = AddSpace("Certificeret palmeolie"); 
+    Space produktCertificeret2      = AddSpace("Certificeret palmeolie"); 
+    Space produktCertificeret3      = AddSpace("Certificeret palmeolie"); 
+    Space produktPalmeolie1         = AddSpace("Palmeolie"); 
+    Space produktPalmeolie2         = AddSpace("Palmeolie"); 
 
-    Space emballagePlastik          = new Space("Plastik emballage"); 
-    Space emballagePapir            = new Space("Papir emballage"); 
-    Space emballageKomposterbar     = new Space("Komposterbar emballage"); 
-    Space kontor3                   = new Space("Kontor (dag 3)"); 
+    Space emballagePlastik          = AddSpace("Plastik emballage"); 
+    Space emballagePapir            = AddSpace("Papir emballage"); 
+    Space emballageKomposterbar     = AddSpace("Komposterbar emballage"); 
+    Space kontor3                   = AddSpace("Kontor (dag 3)"); 
 
     Space salgskanalSupermarked     = AddSpace("Supermarkedskæde");
     Space salgskanalWebshop         = AddSpace("Webshop");
