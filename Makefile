@@ -24,6 +24,6 @@ woz.zip: *.cs
 build:
 	dotnet build
 
-run:
+startup:
 	dotnet run
 

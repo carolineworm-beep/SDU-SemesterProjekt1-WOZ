@@ -16,8 +16,8 @@ public class Lore {
                 string indhold = reader.ReadToEnd();
                 Console.WriteLine(indhold);
             }
-        } else {
-            Console.WriteLine($"Fejl: Kunne ikke finde filen: {filSti}");
+        //else {
+            //Console.WriteLine($"Fejl: Kunne ikke finde filen: {filSti}");
         }
     }
 }

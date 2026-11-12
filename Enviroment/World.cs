@@ -16,19 +16,22 @@ class World {
     Space kontorSlidt               = AddSpace("Slidt kontor");
     Space kontorGarage              = AddSpace("Mors garage");
     Space kontorFancy               = AddSpace("Fancy kontor");
-    new Item("Espressomaskine", "skinner i hjørnet"); // bliver ikke gemt nogen steder, se tidligere
     Space kontor2                   = AddSpace("Kontor (dag 2)");
 
-    Space leverandørCertificeret    = AddSpace("Certificeret kakao");
-    Space leverandørProducent       = AddSpace("Direkte handel med producent");
-    Space leverandørMultinational   = AddSpace("Multinational leverandør");
-    Space produktIngenPalmeolie     = AddSpace("Fri for palmeolie");
-    Space produktCertificeret       = AddSpace("Certificeret palmeolie");
-    Space produktPalmeolie          = AddSpace("Palmeolie");
-    Space emballagePlastik          = AddSpace("Plastik emballage");
-    Space emballagePapir            = AddSpace("Papir emballage");
-    Space emballageKomposterbar     = AddSpace("Komposterbar emballage");
-    Space kontor3                   = AddSpace("Kontor (dag 3)");
+    Space leverandørCertificeret    = new Space("Certificeret kakao"); 
+    Space leverandørProducent       = new Space("Direkte handel med producent"); 
+    Space leverandørMultinational   = new Space("Multinational leverandør"); 
+    Space produktIngenPalmeolie     = new Space("Fri for palmeolie"); 
+    Space produktCertificeret1      = new Space("Certificeret palmeolie"); 
+    Space produktCertificeret2      = new Space("Certificeret palmeolie"); 
+    Space produktCertificeret3      = new Space("Certificeret palmeolie"); 
+    Space produktPalmeolie1         = new Space("Palmeolie"); 
+    Space produktPalmeolie2         = new Space("Palmeolie"); 
+
+    Space emballagePlastik          = new Space("Plastik emballage"); 
+    Space emballagePapir            = new Space("Papir emballage"); 
+    Space emballageKomposterbar     = new Space("Komposterbar emballage"); 
+    Space kontor3                   = new Space("Kontor (dag 3)"); 
 
     Space salgskanalSupermarked     = AddSpace("Supermarkedskæde");
     Space salgskanalWebshop         = AddSpace("Webshop");
@@ -63,23 +66,28 @@ class World {
     kontorGarage.AddEdge("kontor", kontor2);
     kontorFancy.AddEdge("kontor", kontor2);
     
-    kontor2.AddEdgeWithEffect("certificeret-kakao", leverandørCertificeret,-20,20,40);
-    kontor2.AddEdgeWithEffect("producent", leverandørProducent,-10,12,20);
-    kontor2.AddEdgeWithEffect("multinational-leverandør", leverandørMultinational,17,-10,-15);
-    leverandørCertificeret.AddEdgeWithEffect("ingen-palmeolie", produktIngenPalmeolie,-10,20,25);
-    leverandørCertificeret.AddEdgeWithEffect("certificeret-palmeolie", produktCertificeret,-7,15,15);
-    leverandørProducent.AddEdgeWithEffect("ingen-palmeolie", produktIngenPalmeolie,10,-10,10);
-    leverandørProducent.AddEdgeWithEffect("certificeret-palmeolie", produktCertificeret,15,-10,-15);
-    leverandørProducent.AddEdgeWithEffect("palmeolie", produktPalmeolie,-5,10,10);
-    leverandørMultinational.AddEdgeWithEffect("certificeret-palmeolie", produktCertificeret,-7,5,5);
-    leverandørMultinational.AddEdge("palmeolie", produktPalmeolie);
+    kontor2.AddEdge("certificeret-kakao", leverandørCertificeret);
+    kontor2.AddEdge("producent", leverandørProducent);
+    kontor2.AddEdge("multinational-leverandør", leverandørMultinational);
+    leverandørCertificeret.AddEdge("ingen-palmeolie", produktIngenPalmeolie);
+    leverandørCertificeret.AddEdge("certificeret-palmeolie", produktCertificeret1);
+    leverandørProducent.AddEdge("ingen-palmeolie", produktIngenPalmeolie);
+    leverandørProducent.AddEdge("certificeret-palmeolie", produktCertificeret2);
+    leverandørProducent.AddEdge("palmeolie", produktPalmeolie2);
+    leverandørMultinational.AddEdge("certificeret-palmeolie", produktCertificeret3);
+    leverandørMultinational.AddEdge("palmeolie", produktPalmeolie1);
     produktIngenPalmeolie.AddEdge("emballage-papir", emballagePapir);
     produktIngenPalmeolie.AddEdge("emballage-komposterbar", emballageKomposterbar);
-    produktCertificeret.AddEdge("emballage-plastik", emballagePlastik);
-    produktCertificeret.AddEdge("emballage-papir", emballagePapir);
-    produktCertificeret.AddEdge("emballage-komposterbar", emballageKomposterbar);
-    produktPalmeolie.AddEdge("emballage-plastik", emballagePlastik);
-    produktPalmeolie.AddEdge("emballage-papir", emballagePapir);
+    produktCertificeret1.AddEdge("emballage-papir", emballagePapir);
+    produktCertificeret1.AddEdge("emballage-komposterbar", emballageKomposterbar);
+    produktCertificeret2.AddEdge("emballage-plastik", emballagePlastik);
+    produktCertificeret2.AddEdge("emballage-papir", emballagePapir);
+    produktCertificeret2.AddEdge("emballage-komposterbar", emballageKomposterbar);
+    produktCertificeret3.AddEdge("emballage-plastik", emballagePlastik);
+    produktCertificeret3.AddEdge("emballage-papir", emballagePapir);
+    produktPalmeolie1.AddEdge("emballage-plastik", emballagePlastik);
+    produktPalmeolie2.AddEdge("emballage-plastik", emballagePlastik);
+    produktPalmeolie2.AddEdge("emballage-papir", emballagePapir);
     emballagePlastik.AddEdge("kontor", kontor3);
     emballagePapir.AddEdge("kontor", kontor3);
     emballageKomposterbar.AddEdge("kontor", kontor3);

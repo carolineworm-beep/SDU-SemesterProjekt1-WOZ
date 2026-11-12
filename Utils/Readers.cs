@@ -10,7 +10,7 @@ class Reader
     }
 
 // reads txt file and prints
-    public static void AsciiReader(string file, int firstLine, int lastLine) {
+    public static void AsciiReader(string file, int delay = 0, int firstLine=0, int lastLine=0) {
         string txtLine;
         int lineNum;
         StreamReader sr = new StreamReader(file);
@@ -19,9 +19,15 @@ class Reader
         lineNum = 1;
     
         while (txtLine != null) {
+            if(firstLine == 0 && lastLine == 0)
+            { 
+                Console.WriteLine(txtLine);
+                Thread.Sleep(delay);  
+            }
             if (lineNum >= firstLine) {
                 if (lineNum <= lastLine) {
                     Console.WriteLine(txtLine);
+                    Thread.Sleep(delay);
                 }
             }
             lineNum++;
