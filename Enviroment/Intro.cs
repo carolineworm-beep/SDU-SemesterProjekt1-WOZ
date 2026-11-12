@@ -23,9 +23,7 @@ class Intro
     }
 
     // Sender den korrekte sti videre til jeres Reader
-    //Reader.AsciiReader(asciiPath, 9, 42);
-    Reader.SlowAscii(asciiPath, 9, 42, 150);
-    // helo
+    Reader.AsciiReader(asciiPath, 150, 9, 42);
 
     //Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
     Lore.PrintText("Intro.txt");

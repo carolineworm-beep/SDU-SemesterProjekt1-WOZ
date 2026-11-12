@@ -10,7 +10,7 @@ class Reader
     }
 
 // reads txt file and prints
-    public static void AsciiReader(string file, int firstLine, int lastLine) {
+    public static void AsciiReader(string file, int delay = 0, int firstLine=0, int lastLine=0) {
         string txtLine;
         int lineNum;
         StreamReader sr = new StreamReader(file);
@@ -19,41 +19,11 @@ class Reader
         lineNum = 1;
     
         while (txtLine != null) {
-            if (lineNum >= firstLine) {
-                if (lineNum <= lastLine) {
-                    Console.WriteLine(txtLine);
-                }
+            if(firstLine == 0 && lastLine == 0)
+            { 
+                Console.WriteLine(txtLine);
+                Thread.Sleep(delay);  
             }
-            lineNum++;
-            txtLine = sr.ReadLine();
-        }
-        sr.Close();
-    }
-    
-    public static void AsciiReader(string file) {
-        string txtLine;
-        int lineNum;
-        StreamReader sr = new StreamReader(file);
-    
-        txtLine = sr.ReadLine();
-        lineNum = 1;
-    
-        while (txtLine != null) {
-            Console.WriteLine(txtLine);
-            lineNum++;
-            txtLine = sr.ReadLine();
-        }
-        sr.Close();
-    }
-    public static void SlowAscii(string file, int firstLine, int lastLine, int delay) {
-        string txtLine;
-        int lineNum;
-        StreamReader sr = new StreamReader(file);
-    
-        txtLine = sr.ReadLine();
-        lineNum = 1;
-    
-        while (txtLine != null) {
             if (lineNum >= firstLine) {
                 if (lineNum <= lastLine) {
                     Console.WriteLine(txtLine);
