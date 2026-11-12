@@ -13,6 +13,7 @@ class Intro
   {
     bool pickedPhone = false;
 
+    /*
     // Kombinerer stien så den peger på "Utils/asciiart.txt" uanset hvor spillet startes fra
     string asciiPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils", "asciiart.txt");
     
@@ -21,11 +22,13 @@ class Intro
     {
         asciiPath = Path.Combine("Utils", "asciiart.txt");
     }
-
+    */ // OBS!!! Vi sletter dennne del fordi ja anden løsning
+    
     // Sender den korrekte sti videre til jeres Reader
-    Reader.AsciiReader(asciiPath, 150, 9, 42);
+
+    Reader.TextPrint("Utils/asciiart.txt", 150, 9, 42);
     //Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
-    Lore.PrintText("Intro.txt");
+    Reader.TextPrint("Lore/Intro.txt", 1000);
     Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
     // Vai: Phone Loop
     while (pickedPhone == false)
@@ -137,7 +140,7 @@ class Intro
     }
 
     // Sender den korrekte sti videre til jeres Reader
-    Reader.AsciiReader(asciiPath, 2, 7);
+    Reader.TextPrint(asciiPath, 2, 7);
     // helo
 
     Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");

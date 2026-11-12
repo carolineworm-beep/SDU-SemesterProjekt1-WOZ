@@ -9,3 +9,4 @@ Du starter altid en ny dag i et rum, hvor dine valgmuligheder vil være repræse
 Samtidig vil der i løbet af spillet være 3 status barer. Barerne giver et overblik over; Ansvarlighed, Omdømme og Kapital. Ansvarlighed måler hvor ansvarligt dit startup er. Omdømme fortæller sjovt nok om det omdømme, dit startup har. Og sidst er kapital for dit startup. Hvis Kapital når ned på 0, så går startup’et bankerot og spillet er ovre.
 
 Held og lykke!
+
