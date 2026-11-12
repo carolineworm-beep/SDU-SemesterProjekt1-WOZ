@@ -3,10 +3,10 @@ using System.IO;
 
 namespace Wozcs.Entities; 
 
-// Gør klassen statisk
+
 public class Lore {
     
-    // Gør metoden statisk og flyt fileName ind i metoden
+    // Gør metoden statisk og flyt filNavn ind i metoden
     public static void PrintText(string filNavn) {
         string fileName = filNavn;
         string filSti = Path.Combine("Lore", filNavn);

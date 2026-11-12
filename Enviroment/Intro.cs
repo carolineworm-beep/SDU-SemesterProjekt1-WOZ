@@ -22,7 +22,7 @@ class Intro
         asciiPath = Path.Combine("Utils", "asciiart.txt");
     }
 
-    // Sender den korrekte sti videre til jeres Reader
+    // Sender den korrekte sti videre til Reader
     //Reader.AsciiReader(asciiPath, 9, 42);
     Reader.SlowAscii(asciiPath, 9, 42, 150);
     // helo
