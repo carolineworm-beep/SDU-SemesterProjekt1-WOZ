@@ -41,6 +41,7 @@ class Reader
         while (txtLine != null) {
             Console.WriteLine(txtLine);
             lineNum++;
+            txtLine = sr.ReadLine();
         }
         sr.Close();
     }
