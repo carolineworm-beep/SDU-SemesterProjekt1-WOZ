@@ -5,6 +5,7 @@
  using System.Linq;
  using Wozcs.Core;
  using Wozcs.Entities;
+ using Wozcs.Utils;
 
  namespace Wozcs.Enviroment;
 
@@ -70,15 +71,22 @@ public class Space : Node
     Console.WriteLine($"| Kapital: {context.GetStat(Stat.Kapital),-39} |");
     Console.WriteLine($"| Omdømme: {context.GetStat(Stat.Omdømme),-18}  Ansvarlighed: {context.GetStat(Stat.Ansvarlighed),-5} |");
     Console.WriteLine(new string('-', 52));
-    
+    Reader.TextPrint("Lore/KontorDag1.txt", 200);
+    // Console.WriteLine($"[debug] ShowLore i rum: {name}");
+    //Lore.PrintText(name + ".txt");
+    //Console.WriteLineShowLore();
+    Console.WriteLine();
     List<string> exits = GetExits();
 
-    ShowLore();
-    Console.WriteLine();
+    
 
     Console.WriteLine("Du har mulighed for at vælge:");
     for (int i = 0; i < exits.Count; i++) {
         Console.WriteLine(" " + (i + 1) + ". " + exits[i]);
+
+        Space next = FollowEdge(exits[i]);
+                Lore.PrintText(next.GetName() + ".txt");   // tekst om det, valget fører til
+                Console.WriteLine();
     }
   }
   

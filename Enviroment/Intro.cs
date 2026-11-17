@@ -25,8 +25,8 @@ class Intro
     */ // OBS!!! Vi sletter dennne del fordi ja anden løsning
     
     // Sender den korrekte sti videre til jeres Reader
-    Reader.TextPrint("Utils/asciiart.txt", 150, 9, 42);
 
+    Reader.TextPrint("Utils/asciiart.txt", 150, 9, 42);
     //Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
     Reader.TextPrint("Lore/Intro.txt", 1000);
     Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
@@ -43,7 +43,7 @@ class Intro
       {
         case "ja":
           pickedPhone = true;
-          Console.WriteLine("world is a bad place grr, describe problem and game to user");
+          Reader.TextPrint("Lore/PhoneCall.txt", 200);
           bool notContinue = true;
           while (notContinue)
           {
@@ -159,7 +159,7 @@ class Intro
       {
         case "ja":
           pickedPhone = true;
-          Console.WriteLine("world is a bad place grr, describe problem and game to user");
+          Reader.TextPrint("Lore/PhoneCall.txt", 200);
           //Lore.PrintText("Intro.txt");
           bool notContinue = true;
           while (notContinue)
