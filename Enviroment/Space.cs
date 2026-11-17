@@ -71,7 +71,7 @@ public class Space : Node
     Console.WriteLine($"| Kapital: {context.GetStat(Stat.Kapital),-39} |");
     Console.WriteLine($"| Omdømme: {context.GetStat(Stat.Omdømme),-18}  Ansvarlighed: {context.GetStat(Stat.Ansvarlighed),-5} |");
     Console.WriteLine(new string('-', 52));
-    Reader.TextPrint("Lore/KontorDag1.txt", 200);
+    //Reader.TextPrint("Lore/KontorDag1.txt", 200); ik gør dette i space da det printer alt hver gang du gør noget..........
     // Console.WriteLine($"[debug] ShowLore i rum: {name}");
     //Lore.PrintText(name + ".txt");
     //Console.WriteLineShowLore();
@@ -85,7 +85,7 @@ public class Space : Node
         Console.WriteLine(" " + (i + 1) + ". " + exits[i]);
 
         Space next = FollowEdge(exits[i]);
-                Lore.PrintText(next.GetName() + ".txt");   // tekst om det, valget fører til
+                Reader.TextPrint("Lore/" + next.GetName() + ".txt",500);   // tekst om det, valget fører til
                 Console.WriteLine();
     }
   }
