@@ -68,7 +68,7 @@ class Reader
 
             sr.Close();
 
-            int charNum = 0;
+            int charNum = 1;
         
             foreach (KeyValuePair<int, string> pair in textLines)
             {
@@ -77,7 +77,7 @@ class Reader
                     if (charNum == pair.Value.Length)
                     {
                         Console.WriteLine(c);
-                        charNum = 0;
+                        charNum = 1;
                         Thread.Sleep(delay);
                     }
                     else
