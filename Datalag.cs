@@ -102,7 +102,7 @@ class Datalag
         context.SetStat(Stat.Kapital, Convert.ToInt32(reader["kapital"]));
         context.SetStat(Stat.Ansvarlighed, Convert.ToInt32(reader["ansvarlighed"]));
         context.SetStat(Stat.Omdømme, Convert.ToInt32(reader["omdoemme"]));
-        context.callAmount = (int)reader["callAmount"];
+        context.callAmount = Convert.ToInt32(reader["callAmount"]);
         context.LoadPosition(world.GetSpace((string)reader["current_room"]), (string)reader["route"]);
     }
     

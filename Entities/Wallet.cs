@@ -1,4 +1,5 @@
 using System;
+
 namespace Wozcs.Entities;
 
 public class Wallet
