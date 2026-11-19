@@ -1,10 +1,7 @@
 /* Main class for launching the game
  */
-
-using Wozcs.Entities;
 using Wozcs.Core;
 using Wozcs.Enviroment;
-using Wozcs.Utils;
 
 class Game
 {
@@ -51,7 +48,11 @@ class Game
                 Console.WriteLine("Der er ingen gemte spil. Starter et nyt.");
 
             //Intro calling:
-            Intro.intro();
+            bool fortsæt = Intro.intro();
+            if (!fortsæt)
+            {
+                return;
+            }
             context.RunId = datalag.StartRun(context.StartupName);
             datalag.SaveRun(context);
             Console.WriteLine("RunId: " + context.RunId);

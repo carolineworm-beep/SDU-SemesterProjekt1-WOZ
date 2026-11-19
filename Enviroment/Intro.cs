@@ -3,12 +3,11 @@ using Wozcs.Utils;
 using Wozcs.Core;
 using Wozcs.Entities;
 
-
 namespace Wozcs.Enviroment;
 
 class Intro
 {
-    public static void intro()
+    public static bool intro()
     {
         bool pickedPhone = false;
 
@@ -26,10 +25,8 @@ class Intro
         // Sender den korrekte sti videre til jeres Reader
 
         Reader.TextPrint("Utils/asciiart.txt", 150, 9, 42);
-        //Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
         Reader.TextPrint("Lore/Intro.txt", 1000);
         Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
-        // Vai: Phone Loop
         while (pickedPhone == false)
         {
             Console.Write("> ");
@@ -47,24 +44,18 @@ class Intro
                     while (notContinue)
                     {
                         Console.WriteLine("Få en 'ide' for at starte din startup.");
-                        // JKP: Forslag(?): Console.WriteLine("'ide' for at fortsætte.");
                         Console.Write("> ");
 
                         string? continueStr = Reader.LowReader();
-                        if (continueStr == "ide")
-                        {
-                            // JKP: er denne ikke ligegyldig, når vi kører Console.Clear lige efter?
+                        if (continueStr == "ide") {
                             Console.WriteLine("Success");
                             Console.Clear();
                             notContinue = false;
                         }
-                        else
-                        {
-                            // JKP: Vil vi ikke kun skrive denne linje, hvis man skriver forkert? I stedet for begge?
-                            Console.WriteLine("En startup kræver en 'ide'. Prøv igen.");
+                        else {
+                            Console.WriteLine("En startup kræver en 'ide'. Skriv 'ide' for at fortsætte.");
                         }
                     }
-
                     break;
 
                 case "nej":
@@ -75,9 +66,8 @@ class Intro
                 case "exit":
                 case "bye":
                 case "luk":
-                    Console.WriteLine("Du valgte at begå selvmord.");
-                    Game.context.MakeDone();
-                    return; //break virker ikke da det er i et serperat loop.
+                    Console.WriteLine("Du lægger røret på, og går i seng.");
+                    return false;
 
                 case "help":
                 case "hjælp":
@@ -93,7 +83,6 @@ class Intro
             }
         }
 
-        //Vai: Vælg navn og farve
         Console.WriteLine("Hvad vil du kalde dit firma?");
         Console.Write("> ");
         Game.context.StartupName =
@@ -102,13 +91,10 @@ class Intro
         {
             Game.context.StartupName = "Goated ChocoMaker3000";
         }
-        //Vai: ?? siger at hvis venstre == "null" tag det på højre side
-        //Vai: Dette kan fjernes da jeg har en throw argument i selve dens property
 
-        // JKP: Dictionary slår danske farvenavne op og giver den tilsvarende ConsoleColor OBS! Vi har nu 6 farver i stedet for 15 
+        // JKP: Dictionary slår danske farvenavne op og giver den tilsvarende ConsoleColor
         Console.WriteLine("Vælg en farve til din startup:");
         Console.WriteLine(string.Join(", ", ColorName.Danish.Keys));
-
         ConsoleColor chosen;
         while (true)
         {
@@ -117,14 +103,11 @@ class Intro
 
             if (ColorName.Danish.TryGetValue(input, out chosen))
                 break;
-            //Vai: se om man kan forstå det er blevet skrevet selv hvis der er en lille stavefejl
-            //Vai: kunne egentligt være ideelt til go funktionen og andre da spillet crasher hvis man gør det forkert
-            //JKP: Note til mig selv: Forklar
-
             Console.WriteLine("Den farve kender jeg ikke, prøv igen.");
         }
 
         Game.context.NameColor = chosen;
+        return true;
     }
 
     public static void GetIntro()
