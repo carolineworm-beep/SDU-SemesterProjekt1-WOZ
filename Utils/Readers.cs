@@ -41,7 +41,7 @@ class Reader
     }
     
     // typewriter-like function
-    public static void TypeWriter(string file, int delay = 0, int firstLine = 0, int lastLine = 0, char cursive = '"', char colorsign = '*', ConsoleColor color = ConsoleColor.Cyan) 
+    public static void TypeWriter(string file, int delay = 0,ConsoleColor color = ConsoleColor.Cyan, int firstLine = 0, int lastLine = 0, char cursive = '"', char colorsign = '*') 
     { 
         bool italic = false;
         bool colored = false;
@@ -115,7 +115,7 @@ class Reader
     /*public static void TypeWriteLine(string text, int delay = 0)
     {
         int lineNum = 1;
-    
+     
         Dictionary<int, string> textLines = new Dictionary<int, string>();
 
         int checkNewLine = 0;
