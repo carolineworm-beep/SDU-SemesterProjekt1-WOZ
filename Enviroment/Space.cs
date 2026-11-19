@@ -1,13 +1,10 @@
 /* Space class for modeling spaces (rooms, caves, ...)
  */
- using System;
- using System.Collections.Generic;
- using System.Linq;
- using Wozcs.Core;
- using Wozcs.Entities;
- using Wozcs.Utils;
+using Wozcs.Core;
+using Wozcs.Entities;
+using Wozcs.Utils;
 
- namespace Wozcs.Enviroment;
+namespace Wozcs.Enviroment;
 
 
 public class Space : Node
@@ -60,7 +57,7 @@ public class Space : Node
               }
     
     
-  internal void Welcome (Context context) {
+internal virtual void Welcome (Context context) { 
     Console.WriteLine(new string('-', 52));
 
     Console.Write("| Startup navn: ");
@@ -88,28 +85,23 @@ public class Space : Node
                 Lore.PrintText(next.GetName() + ".txt");   // tekst om det, valget fører til
                 Console.WriteLine();
     }
-  }
-  
-  public void Goodbye () {
-  }
-  
-  public override Space FollowEdge (string direction) {
-    return (Space) (base.FollowEdge(direction));
-  }
-  public List<string> GetExits() {
-      return edges.Keys.ToList();
-  }
+}
+
+public void Goodbye () {}
+
+public override Space FollowEdge (string direction) {
+    return (Space) (base.FollowEdge(direction)); 
+}
+
+public List<string> GetExits() {return edges.Keys.ToList();}
 }
 
 public class SpecialSpace : Space
-{
-    // Egenskab der er unik for special-rum (f.eks. "Ny Investor", "Dårlig Meningsmåling", "Leverandør fejl")
+{ // Egenskab der er unik for special-rum (f.eks. "Ny Investor", "Dårlig Meningsmåling", "Leverandør fejl")
     public string EventType { get; set; }
-
     // Constructor der sender navnet videre op til Space-klassen
     public SpecialSpace(string name, string eventType) : base(name)
-    {
-        EventType = eventType;
+    { EventType = eventType;
         /*
         // NDP: Tænker vi gør det ligesom i World.cs, definerer alle special rooms i constructoren
         SpecialSpace slaveri            = new SpecialSpace("Slaveri", placeHolder);
@@ -138,4 +130,17 @@ public class SpecialSpace : Space
         Console.WriteLine($"!!! ADVARSEL: Du er trådt ind i et specialområde af typen: {EventType} !!!");
     }
     */
+}
+
+// SLUTNING
+public class EndSpace : Space { 
+    public EndSpace(string name) : base(name) {}
+    internal override void Welcome(Context context)
+    {
+        Console.WriteLine("Spillet er nu slut");
+        Console.WriteLine($"Du endte med en slutkapital på: {context.GetStat(Stat.Kapital)}");
+        Console.WriteLine($"Virksomhedens omdømme er: {context.GetStat(Stat.Omdømme)}");
+        Console.WriteLine($"Din ansvarlighedsscore: {context.GetStat(Stat.Ansvarlighed)}");
+        //TODO: Nyhedsreportage
+    }
 }

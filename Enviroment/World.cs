@@ -44,8 +44,8 @@ class World {
     Space kontor5 = AddSpace("Kontor (dag 5)");
     
     // RUM DAG 5
-    // TODO: DAG 5 - ny historie, rum mangler, ending mangler også
-    Space end = AddSpace("End");
+    // TODO: DAG 5 - ny historie, rum mangler
+    Space end = AddSpace(new EndSpace("End"));
 
     // VALG MED EFFEKT PÅ STATS
     // TODO: Ændre så stats matcher handlinger
@@ -117,11 +117,15 @@ class World {
   Dictionary<string, Space> space = new Dictionary<string, Space>();
 
   Space AddSpace(string name) {
-    Space room = new Space(name);
-    space.Add(name, room);
+    return AddSpace(new Space(name));
+  }
+  //Bruges til underklasser af Space (fx EndSpace), som skal oprettes med 'New' først. 
+  //Vi kan også bruge den til SpecialSpace 
+  Space AddSpace(Space room) {
+    space.Add(room.GetName(), room);
     return room;
   }
-
+  
   public Space GetSpace(string name) {
     return space[name];
   }
