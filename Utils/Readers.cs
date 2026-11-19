@@ -112,7 +112,7 @@ class Reader
     }
     
     // Tage ikke imod fil, men tager imod tekst ligesom WriteLine.
-    /*public static void TypeWriteLine(string text, int delay = 0)
+    public static void TypeWriteLine(string text, int delay = 0)
     {
         int lineNum = 1;
      
@@ -164,5 +164,5 @@ class Reader
             }
             Console.WriteLine();               // linjeskift efter hver linje
         }
-    }*/
+    }
 }
