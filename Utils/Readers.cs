@@ -67,26 +67,25 @@ class Reader
             }
 
             sr.Close();
-
-            int charNum = 1;
         
             foreach (KeyValuePair<int, string> pair in textLines)
             {
+                bool skip = false;                 // nulstilles for hver linje
+
                 foreach (char c in pair.Value)
                 {
-                    if (charNum == pair.Value.Length)
+                    Console.Write(c);
+
+                    if (!skip && Console.KeyAvailable)
                     {
-                        Console.WriteLine(c);
-                        charNum = 1;
-                        Thread.Sleep(delay);
+                        if (Console.ReadKey(true).Key == ConsoleKey.Enter)
+                            skip = true;
                     }
-                    else
-                    {
-                        Console.Write(c);
-                        charNum++;
+
+                    if (!skip)
                         Thread.Sleep(delay);
-                    }
                 }
+                Console.WriteLine();               // linjeskift efter hver linje
             }
         }
     }
