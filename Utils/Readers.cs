@@ -39,5 +39,55 @@ class Reader
         }
     }
     
-    
+    // typewriter-like function
+    public static void TypeWriter(string file, int delay = 0, int firstLine = 0, int lastLine = 0)
+    {
+        if (File.Exists(file))
+        {
+            StreamReader sr = new StreamReader(file);
+            
+            string textLine = sr.ReadLine();
+            int lineNum = 1;
+        
+            Dictionary<int, string> textLines = new Dictionary<int, string>();
+            
+            while (textLine != null)
+            {
+                if (firstLine == 0 && lastLine == 0)
+                {
+                    textLines.Add(lineNum, textLine);
+                }
+                else if (lineNum >= firstLine && lineNum <= lastLine)
+                {
+                    textLines.Add(lineNum, textLine);
+                }
+
+                lineNum++;
+                textLine = sr.ReadLine();
+            }
+
+            sr.Close();
+
+            int charNum = 0;
+        
+            foreach (KeyValuePair<int, string> pair in textLines)
+            {
+                foreach (char c in pair.Value)
+                {
+                    if (charNum == pair.Value.Length)
+                    {
+                        Console.WriteLine(c);
+                        charNum = 0;
+                        Thread.Sleep(delay);
+                    }
+                    else
+                    {
+                        Console.Write(c);
+                        charNum++;
+                        Thread.Sleep(delay);
+                    }
+                }
+            }
+        }
+    }
 }
