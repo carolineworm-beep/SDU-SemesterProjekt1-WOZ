@@ -97,14 +97,11 @@ class Reader
                         }
                         
                     }
-                    
-
                     if (!skip && Console.KeyAvailable)
                     {
                         if (Console.ReadKey(true).Key == ConsoleKey.Enter)
                             skip = true;
                     }
-
                     if (!skip)
                         Thread.Sleep(delay);
                 }
@@ -133,7 +130,7 @@ class Reader
                 line = "";
                 checkNewLine = 0;
             }
-            if (c == Convert.ToChar(@"\") || c == Convert.ToChar("n"))
+            if (c == Convert.ToChar(@"\") || c == Convert.ToChar("n")) // her der tjekker du om der er et \ eller et n ikke om det er sammen for newline character
             {
                 checkNewLine++;
             }

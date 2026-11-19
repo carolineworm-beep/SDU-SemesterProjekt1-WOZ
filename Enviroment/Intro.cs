@@ -27,9 +27,8 @@ class Intro
 
         Reader.TextPrint("Utils/asciiart.txt", 150, 9, 42);
         //Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
-        Reader.TypeWriter("Lore/Intro.txt", 40);
-        Reader.TypeWriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)", 40);
         Reader.TypeWriter("Lore/Intro.txt", 45);
+        Reader.TypeWriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)", 45);
         Reader.TypeWriter("Lore/PhoneCallIntro.txt", 45);
         // Vai: Phone Loop
         while (pickedPhone == false)
