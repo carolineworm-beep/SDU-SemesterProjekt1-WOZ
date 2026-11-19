@@ -120,31 +120,33 @@ class Reader
 
         int checkNewLine = 0;
         string line = "";
+        int charNum = 1;
         
         foreach (char c in text)
         {
-            if (checkNewLine == 2)
+            if (checkNewLine == 1)
             {
                 textLines.Add(lineNum, line);
                 lineNum++;
                 line = "";
                 checkNewLine = 0;
             }
-            if (c == Convert.ToChar(@"\") || c == Convert.ToChar("n")) // her der tjekker du om der er et \ eller et n ikke om det er sammen for newline character
+            if (c == (char)10)// Convert.ToChar(@"\") || c == Convert.ToChar("n")) // her der tjekker du om der er et \n (åbenbart kun en character!), og hvis der er skal du ikke skrive det men lave newline
             {
                 checkNewLine++;
-                if (c == Convert.ToChar("n") && checkNewLine != 1)
-                {
-                    line += c;
-                }
             }
             else
             {
                 line += c;
                 checkNewLine = 0;
+                if (charNum == text.Length)
+                {
+                    textLines.Add(lineNum, line);
+                }
             }
+            charNum++;
         }
-        
+
         foreach (KeyValuePair<int, string> pair in textLines)
         {
             bool skip = false;                 // nulstilles for hver linje
