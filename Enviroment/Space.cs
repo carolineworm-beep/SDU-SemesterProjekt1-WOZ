@@ -71,7 +71,7 @@ public class Space : Node
         Console.WriteLine(
             $"| Omdømme: {context.GetStat(Stat.Omdømme),-18}  Ansvarlighed: {context.GetStat(Stat.Ansvarlighed),-5} |");
         Console.WriteLine(new string('-', 52));
-        Reader.TextPrint("Lore/KontorDag1.txt", 200);
+        //Reader.TextPrint("Lore/KontorDag1.txt", 200);
         // Console.WriteLine($"[debug] ShowLore i rum: {name}");
         //Lore.PrintText(name + ".txt");
         //Console.WriteLineShowLore();
