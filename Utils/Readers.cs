@@ -2,11 +2,12 @@
 
 class Reader
 {
+    public static string Italic(string text) => "\x1b[3m" + text + "\x1b[0m";
     
 // Reads console, converts to lowercase so no case-sensitive issues occur
     public static string? LowReader()
     {
-        return (Console.ReadLine()).ToLower();
+        return Console.ReadLine()?.Trim().ToLower();
     }
 
 // reads txt file and prints
@@ -40,17 +41,19 @@ class Reader
     }
     
     // typewriter-like function
-    public static void TypeWriter(string file, int delay = 0, int firstLine = 0, int lastLine = 0)
-    {
+    public static void TypeWriter(string file, int delay = 0, int firstLine = 0, int lastLine = 0, char cursive = '"', char colorsign = '*', ConsoleColor color = ConsoleColor.Cyan) 
+    { 
+        bool italic = false;
+        bool colored = false;
         if (File.Exists(file))
         {
             StreamReader sr = new StreamReader(file);
-            
+
             string textLine = sr.ReadLine();
             int lineNum = 1;
-        
+
             Dictionary<int, string> textLines = new Dictionary<int, string>();
-            
+
             while (textLine != null)
             {
                 if (firstLine == 0 && lastLine == 0)
@@ -67,14 +70,34 @@ class Reader
             }
 
             sr.Close();
-        
+
             foreach (KeyValuePair<int, string> pair in textLines)
             {
-                bool skip = false;                 // nulstilles for hver linje
+                bool skip = false; // nulstilles for hver linje
 
                 foreach (char c in pair.Value)
                 {
-                    Console.Write(c);
+                    if (colorsign == c)
+                    {
+                        colored = !colored;
+                        if (colored) Console.ForegroundColor = color;
+                        if (!colored) Console.ForegroundColor = ConsoleColor.Gray;
+                    }
+                    if (cursive == c)
+                    {
+                        italic = !italic;
+                        if (italic) Console.Write("\x1b[3m");   // til: før tegnet
+                        if (!italic) Console.Write("\x1b[23m"); // fra: efter tegnet
+                    }
+                    else
+                    {
+                        if  (colorsign != c)
+                        {
+                            Console.Write(c);
+                        }
+                        
+                    }
+                    
 
                     if (!skip && Console.KeyAvailable)
                     {
@@ -85,7 +108,8 @@ class Reader
                     if (!skip)
                         Thread.Sleep(delay);
                 }
-                Console.WriteLine();               // linjeskift efter hver linje
+
+                Console.WriteLine(); // linjeskift efter hver linje 
             }
         }
     }

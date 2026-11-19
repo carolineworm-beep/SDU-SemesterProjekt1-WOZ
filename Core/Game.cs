@@ -5,7 +5,6 @@ using Wozcs.Entities;
 using Wozcs.Core;
 using Wozcs.Enviroment;
 using Wozcs.Utils;
-
 class Game
 {
     static World world = new World();

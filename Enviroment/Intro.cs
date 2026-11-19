@@ -25,10 +25,10 @@ class Intro
 
         // Sender den korrekte sti videre til jeres Reader
 
-        Reader.TextPrint("Utils/asciiart.txt", 150, 9, 42);
+        Reader.TextPrint("Utils/asciiart.txt", 100, 9, 42);
         //Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
-        Reader.TextPrint("Lore/Intro.txt", 1000);
-        Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
+        Reader.TypeWriter("Lore/Intro.txt", 45);
+        Reader.TypeWriter("Lore/PhoneCallIntro.txt", 45);
         // Vai: Phone Loop
         while (pickedPhone == false)
         {
@@ -141,10 +141,8 @@ class Intro
         }
 
         // Sender den korrekte sti videre til jeres Reader
-        Reader.TextPrint(asciiPath, 2, 7);
-        // helo
-
-        Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
+        Reader.TypeWriter(asciiPath, 30, 2, 7);
+        Reader.TypeWriter("Lore/Intro.txt", 30);
 
         Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
         // Vai: Phone Loop
