@@ -112,6 +112,10 @@ class Reader
             if (c == Convert.ToChar(@"\") || c == Convert.ToChar("n"))
             {
                 checkNewLine++;
+                if (c == Convert.ToChar("n") && checkNewLine != 1)
+                {
+                    line += c;
+                }
             }
             else
             {
