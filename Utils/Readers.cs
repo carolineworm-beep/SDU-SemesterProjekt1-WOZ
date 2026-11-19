@@ -15,27 +15,29 @@ class Reader
         int lineNum;
         if (File.Exists(file)) {
 
-        StreamReader sr = new StreamReader(file);
-    
-        txtLine = sr.ReadLine();
-        lineNum = 1;
-    
-        while (txtLine != null) {
-            if(firstLine == 0 && lastLine == 0)
-            { 
-                Console.WriteLine(txtLine);
-                Thread.Sleep(delay);  
-            }
-            if (lineNum >= firstLine) {
-                if (lineNum <= lastLine) {
-                    Console.WriteLine(txtLine);
-                    Thread.Sleep(delay);
-                }
-            }
-            lineNum++;
+            StreamReader sr = new StreamReader(file);
+        
             txtLine = sr.ReadLine();
+            lineNum = 1;
+        
+            while (txtLine != null) {
+                if(firstLine == 0 && lastLine == 0)
+                { 
+                    Console.WriteLine(txtLine);
+                    Thread.Sleep(delay);  
+                }
+                if (lineNum >= firstLine) {
+                    if (lineNum <= lastLine) {
+                        Console.WriteLine(txtLine);
+                        Thread.Sleep(delay);
+                    }
+                }
+                lineNum++;
+                txtLine = sr.ReadLine();
+            }
+            sr.Close();
         }
-        sr.Close();
     }
-    }
+    
+    
 }
