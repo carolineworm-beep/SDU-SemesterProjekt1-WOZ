@@ -1,10 +1,9 @@
 /* Space class for modeling spaces (rooms, caves, ...)
  */
- using System;
- using System.Collections.Generic;
- using System.Linq;
- using Wozcs.Core;
- using Wozcs.Entities;
+
+using Wozcs.Core;
+using Wozcs.Entities;
+using Wozcs.Utils;
 
  namespace Wozcs.Enviroment;
 
@@ -133,7 +132,8 @@ public class SpecialSpace : Space
     */
 }
 
- public class EndSpace : Space
+// SLUTNING
+public class EndSpace : Space
 {
     public EndSpace(string name) : base(name)
     {
