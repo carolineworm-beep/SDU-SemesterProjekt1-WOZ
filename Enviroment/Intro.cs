@@ -25,10 +25,10 @@ class Intro
 
         // Sender den korrekte sti videre til jeres Reader
 
-        Reader.TextPrint("Utils/asciiart.txt", 150, 9, 42);
+        Reader.TextPrint("Utils/asciiart.txt", 75, 9, 42);
         //Console.WriteLine("Velkommen til Startup simulator! (DESCRIPTION!!!)");
-        Reader.TextPrint("Lore/Intro.txt", 1000);
-        Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
+        Reader.TypeWriter("Lore/Intro.txt", 40);
+        Reader.TypeWriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)", 40);
         // Vai: Phone Loop
         while (pickedPhone == false)
         {
@@ -42,7 +42,7 @@ class Intro
             {
                 case "ja":
                     pickedPhone = true;
-                    Reader.TextPrint("Lore/PhoneCall.txt", 200);
+                    Reader.TypeWriter("Lore/PhoneCall.txt", 40);
                     bool notContinue = true;
                     while (notContinue)
                     {
@@ -54,6 +54,7 @@ class Intro
                         if (continueStr == "ide")
                         {
                             // JKP: er denne ikke ligegyldig, når vi kører Console.Clear lige efter?
+                            // NDP: Jo, burde slettes
                             Console.WriteLine("Success");
                             Console.Clear();
                             notContinue = false;

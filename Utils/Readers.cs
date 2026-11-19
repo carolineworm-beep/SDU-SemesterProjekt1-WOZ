@@ -89,4 +89,55 @@ class Reader
             }
         }
     }
+    
+    // Tage ikke imod fil, men tager imod tekst ligesom WriteLine.
+    public static void TypeWriteLine(string text, int delay = 0)
+    {
+        int lineNum = 1;
+    
+        Dictionary<int, string> textLines = new Dictionary<int, string>();
+
+        int checkNewLine = 0;
+        string line = "";
+        
+        foreach (char c in text)
+        {
+            if (checkNewLine == 2)
+            {
+                textLines.Add(lineNum, line);
+                lineNum++;
+                line = "";
+                checkNewLine = 0;
+            }
+            if (c == Convert.ToChar(@"\") || c == Convert.ToChar("n"))
+            {
+                checkNewLine++;
+            }
+            else
+            {
+                line += c;
+                checkNewLine = 0;
+            }
+        }
+        
+        foreach (KeyValuePair<int, string> pair in textLines)
+        {
+            bool skip = false;                 // nulstilles for hver linje
+
+            foreach (char c in pair.Value)
+            {
+                Console.Write(c);
+
+                if (!skip && Console.KeyAvailable)
+                {
+                    if (Console.ReadKey(true).Key == ConsoleKey.Enter)
+                        skip = true;
+                }
+
+                if (!skip)
+                    Thread.Sleep(delay);
+            }
+            Console.WriteLine();               // linjeskift efter hver linje
+        }
+    }
 }
