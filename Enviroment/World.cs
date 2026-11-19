@@ -4,59 +4,60 @@
 
  namespace Wozcs.Enviroment;
 
-class World {
+class World { 
   Space start;
-  
   public World () {
-    Space start                     = AddSpace("Start");
+    // RUM DAG 1
+    start = AddSpace("Start");
+    Space bankInvestor = AddSpace("Investor");
+    Space bankMorOgFar = AddSpace("Mor og Far");
+    Space bankCrowdfunding = AddSpace("Crowdfunding");
+    Space kontorSlidt = AddSpace("Slidt kontor");
+    Space kontorGarage = AddSpace("Mors garage");
+    Space kontorFancy = AddSpace("Fancy kontor");
+    Space kontor2 = AddSpace("Kontor (dag 2)");
 
-    Space bankInvestor              = AddSpace("Investor");
-    Space bankMorOgFar              = AddSpace("Mor og Far");
-    Space bankCrowdfunding          = AddSpace("Crowdfunding");
-    Space kontorSlidt               = AddSpace("Slidt kontor");
-    Space kontorGarage              = AddSpace("Mors garage");
-    Space kontorFancy               = AddSpace("Fancy kontor");
-    Space kontor2                   = AddSpace("Kontor (dag 2)");
+    // RUM DAG 2
+    Space leverandørCertificeret = AddSpace("Certificeret kakao"); 
+    Space leverandørProducent = AddSpace("Direkte handel med producent"); 
+    Space leverandørMultinational = AddSpace("Multinational koncern"); 
+    Space produktIngenPalmeolie = AddSpace("Fri for palmeolie");
+    Space produktCertificeretOlie = AddSpace("Certificeret palmeolie");
+    Space produktAlmOlie = AddSpace("Palmeolie med ukendt oprindelse");
+    Space emballagePlastik = AddSpace("Emballage plastik"); 
+    Space emballagePapir = AddSpace("Emballage papir"); 
+    Space emballageKomposterbar = AddSpace("Emballage komposterbar"); 
+    Space kontor3 = AddSpace("Kontor (dag 3)"); 
 
-    Space leverandørCertificeret    = new Space("Certificeret kakao"); 
-    Space leverandørProducent       = new Space("Direkte handel med producent"); 
-    Space leverandørMultinational   = new Space("Multinational leverandør"); 
-    Space produktIngenPalmeolie     = new Space("Fri for palmeolie"); 
-    Space produktCertificeret1      = new Space("Certificeret palmeolie"); 
-    Space produktCertificeret2      = new Space("Certificeret palmeolie"); 
-    Space produktCertificeret3      = new Space("Certificeret palmeolie"); 
-    Space produktPalmeolie1         = new Space("Palmeolie"); 
-    Space produktPalmeolie2         = new Space("Palmeolie"); 
-
-    Space emballagePlastik          = new Space("Plastik emballage"); 
-    Space emballagePapir            = new Space("Papir emballage"); 
-    Space emballageKomposterbar     = new Space("Komposterbar emballage"); 
-    Space kontor3                   = new Space("Kontor (dag 3)"); 
-
-    Space salgskanalSupermarked     = AddSpace("Supermarkedskæde");
-    Space salgskanalWebshop         = AddSpace("Webshop");
-    Space salgskanalSpecialbutik    = AddSpace("Specialbutik");
-    Space marketingSoMe             = AddSpace("Sociale medier");
-    Space marketingStoryKakao       = AddSpace("Storytelling om kakaobønderne");
-    Space marketingStoryHandel      = AddSpace("Storytelling om ansvarlig handel");
-    Space kontor4                   = AddSpace("Kontor (dag 4)");
-
-    Space nyInvestorJa              = AddSpace("Ny investor (multinational koncern): ja");
-    Space nyInvestorNej             = AddSpace("Ny investor (multinational koncern): nej");
-    Space bestyrelseMarkedsføring   = AddSpace("Investér i markedsføring");
-    Space bestyrelseInvestorer      = AddSpace("Giv tilbage til dine investorer");
-    Space bestyrelseleverandører    = AddSpace("Giv tilbage til dine leverandører");
-    Space kontor5                   = AddSpace("Kontor (dag 5)");
-
-    Space end                       = AddSpace("End");
+    // RUM DAG 3
+    // TODO: Ændre dag 3, så den matcher Lore
+    Space salgskanalSupermarked = AddSpace("Supermarkedskæde");
+    Space salgskanalWebshop = AddSpace("Webshop");
+    Space salgskanalSpecialbutik = AddSpace("Specialbutik");
+    Space marketingSoMe = AddSpace("Sociale medier");
+    Space marketingStoryKakao = AddSpace("Storytelling om kakaobønderne");
+    Space marketingStoryHandel = AddSpace("Storytelling om ansvarlig handel");
+    Space kontor4 = AddSpace("Kontor (dag 4)");
     
-   
+    // RUM DAG 4
+    // TODO: Dag 4 – ny historie, rum mangler
+    Space kontor5 = AddSpace("Kontor (dag 5)");
+    
+    // RUM DAG 5
+    // TODO: DAG 5 - ny historie, rum mangler, ending mangler også
+    Space end = AddSpace("End");
+
+    // VALG MED EFFEKT PÅ STATS
+    // TODO: Ændre så stats matcher handlinger
+    // TODO: Sikre at der er 'AddEdgeWithEffect' til alle rum, som ellers mangler
     start.AddEdgeWithEffect("investor", bankInvestor,50,0,0);
     start.AddEdgeWithEffect("mor-og-far", bankMorOgFar,15,10,0);
     start.AddEdgeWithEffect("crowdfunding", bankCrowdfunding,30,30,0);
     bankInvestor.AddEdgeWithEffect("slidt-kontor", kontorSlidt,-15,0,5);
     bankInvestor.AddEdgeWithEffect("mors-garage", kontorGarage,-7,0,1);
     bankInvestor.AddEdgeWithEffect("fancy-kontor", kontorFancy,-35,7,0);
+    
+    // Edges DAG 1
     bankMorOgFar.AddEdge("slidt-kontor", kontorSlidt);
     bankMorOgFar.AddEdge("mors-garage", kontorGarage);
     bankCrowdfunding.AddEdge("slidt-kontor", kontorSlidt);
@@ -66,32 +67,28 @@ class World {
     kontorGarage.AddEdge("kontor", kontor2);
     kontorFancy.AddEdge("kontor", kontor2);
     
+    // Edges DAG 2
     kontor2.AddEdge("certificeret-kakao", leverandørCertificeret);
     kontor2.AddEdge("producent", leverandørProducent);
     kontor2.AddEdge("multinational-leverandør", leverandørMultinational);
     leverandørCertificeret.AddEdge("ingen-palmeolie", produktIngenPalmeolie);
-    leverandørCertificeret.AddEdge("certificeret-palmeolie", produktCertificeret1);
+    leverandørCertificeret.AddEdge("certificeret-palmeolie", produktCertificeretOlie);
     leverandørProducent.AddEdge("ingen-palmeolie", produktIngenPalmeolie);
-    leverandørProducent.AddEdge("certificeret-palmeolie", produktCertificeret2);
-    leverandørProducent.AddEdge("palmeolie", produktPalmeolie2);
-    leverandørMultinational.AddEdge("certificeret-palmeolie", produktCertificeret3);
-    leverandørMultinational.AddEdge("palmeolie", produktPalmeolie1);
+    leverandørProducent.AddEdge("certificeret-palmeolie", produktCertificeretOlie);
+    leverandørProducent.AddEdge("palmeolie", produktAlmOlie);
+    leverandørMultinational.AddEdge("certificeret-palmeolie", produktCertificeretOlie);
+    leverandørMultinational.AddEdge("palmeolie", produktAlmOlie);
     produktIngenPalmeolie.AddEdge("emballage-papir", emballagePapir);
     produktIngenPalmeolie.AddEdge("emballage-komposterbar", emballageKomposterbar);
-    produktCertificeret1.AddEdge("emballage-papir", emballagePapir);
-    produktCertificeret1.AddEdge("emballage-komposterbar", emballageKomposterbar);
-    produktCertificeret2.AddEdge("emballage-plastik", emballagePlastik);
-    produktCertificeret2.AddEdge("emballage-papir", emballagePapir);
-    produktCertificeret2.AddEdge("emballage-komposterbar", emballageKomposterbar);
-    produktCertificeret3.AddEdge("emballage-plastik", emballagePlastik);
-    produktCertificeret3.AddEdge("emballage-papir", emballagePapir);
-    produktPalmeolie1.AddEdge("emballage-plastik", emballagePlastik);
-    produktPalmeolie2.AddEdge("emballage-plastik", emballagePlastik);
-    produktPalmeolie2.AddEdge("emballage-papir", emballagePapir);
+    produktCertificeretOlie.AddEdge("emballage-papir", emballagePapir);
+    produktCertificeretOlie.AddEdge("emballage-komposterbar", emballageKomposterbar);
+    produktAlmOlie.AddEdge("emballage-plastik", emballagePlastik);
+    produktAlmOlie.AddEdge("emballage-papir", emballagePapir);
     emballagePlastik.AddEdge("kontor", kontor3);
     emballagePapir.AddEdge("kontor", kontor3);
     emballageKomposterbar.AddEdge("kontor", kontor3);
     
+    // Edges DAG 3
     kontor3.AddEdge("supermarkedskæde", salgskanalSupermarked);
     kontor3.AddEdge("webshop", salgskanalWebshop);
     kontor3.AddEdge("specialbutik", salgskanalSpecialbutik);
@@ -107,23 +104,11 @@ class World {
     marketingStoryKakao.AddEdge("kontor", kontor4);
     marketingStoryHandel.AddEdge("kontor", kontor4);
 
-    kontor4.AddEdge("ja", nyInvestorJa);
-    kontor4.AddEdge("nej", nyInvestorNej);
-    nyInvestorJa.AddEdge("investér-i-markedsføring", bestyrelseMarkedsføring);
-    nyInvestorJa.AddEdge("giv-tillbage-til-intestorer", bestyrelseInvestorer);
-    nyInvestorJa.AddEdge("giv-tillbage-til-leverandører", bestyrelseleverandører);
-    nyInvestorNej.AddEdge("investér-i-markedsføring", bestyrelseMarkedsføring);
-    nyInvestorNej.AddEdge("giv-tillbage-til-intestorer", bestyrelseInvestorer);
-    nyInvestorNej.AddEdge("giv-tillbage-til-leverandører", bestyrelseleverandører);
-    bestyrelseMarkedsføring.AddEdge("kontor", kontor5);
-    bestyrelseInvestorer.AddEdge("kontor", kontor5);
-    bestyrelseleverandører.AddEdge("kontor", kontor5);
+    // Edges DAG 4
+    kontor4.AddEdge("dag-5", kontor5);
     
-    kontor5.AddEdge("end", end);
-    end.AddEdge("start", start);
-
- 
-    this.start = start;
+    // Edges DAG 5
+    kontor5.AddEdge("the-end", end);
   }
   
   public Space GetEntry () {
