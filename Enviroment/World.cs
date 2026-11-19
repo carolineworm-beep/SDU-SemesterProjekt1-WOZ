@@ -23,10 +23,10 @@ class World {
     Space leverandørMultinational   = AddSpace("Multinational leverandør"); 
     Space produktIngenPalmeolie     = AddSpace("Fri for palmeolie"); 
     Space produktCertificeret1      = AddSpace("Certificeret palmeolie"); 
-    Space produktCertificeret2      = AddSpace("Certificeret palmeolie"); 
-    Space produktCertificeret3      = AddSpace("Certificeret palmeolie"); 
-    Space produktPalmeolie1         = AddSpace("Palmeolie"); 
-    Space produktPalmeolie2         = AddSpace("Palmeolie"); 
+    Space produktCertificeret2      = AddSpace("Certificeret palmeolie2"); 
+    Space produktCertificeret3      = AddSpace("Certificeret palmeolie3"); 
+    Space produktPalmeolie1         = AddSpace("Palmeolie1"); 
+    Space produktPalmeolie2         = AddSpace("Palmeolie2"); 
 
     Space emballagePlastik          = AddSpace("Plastik emballage"); 
     Space emballagePapir            = AddSpace("Papir emballage"); 
