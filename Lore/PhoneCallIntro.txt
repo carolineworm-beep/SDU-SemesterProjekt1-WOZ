@@ -1,2 +1,0 @@
-﻿*"Din telefon ringer..."*
-"Vil du tage telefonen? (ja/nej)"

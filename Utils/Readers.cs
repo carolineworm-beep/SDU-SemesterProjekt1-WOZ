@@ -41,7 +41,7 @@ class Reader
     }
     
     // typewriter-like function
-    public static void TypeWriter(string file, int delay = 0,ConsoleColor color = ConsoleColor.Cyan, int firstLine = 0, int lastLine = 0, char cursive = '"', char colorsign = '*') 
+    public static void TypeWriter(string file, int delay = 0, ConsoleColor color = ConsoleColor.Cyan, int firstLine = 0, int lastLine = 0, char cursive = '"', char colorsign = '*') // NDP: Hvorfor er default cyan?
     { 
         bool italic = false;
         bool colored = false;
@@ -112,7 +112,7 @@ class Reader
     }
     
     // Tage ikke imod fil, men tager imod tekst ligesom WriteLine.
-    public static void TypeWriteLine(string text, int delay = 0)
+    public static void TypeWriteLine(string text, int delay = 0, ConsoleColor color = ConsoleColor.Cyan, int firstLine = 0, int lastLine = 0, char cursive = (char)39 , char colorsign = '^')
     {
         int lineNum = 1;
      
@@ -147,24 +147,45 @@ class Reader
             charNum++;
         }
 
+        bool italic = false;
+        bool colored = false;
+        
         foreach (KeyValuePair<int, string> pair in textLines)
         {
-            bool skip = false;                 // nulstilles for hver linje
+            bool skip = false; // nulstilles for hver linje
 
             foreach (char c in pair.Value)
             {
-                Console.Write(c);
-
+                if (colorsign == c)
+                {
+                    colored = !colored;
+                    if (colored) Console.ForegroundColor = color;
+                    if (!colored) Console.ForegroundColor = ConsoleColor.Gray;
+                }
+                if (cursive == c)
+                {
+                    italic = !italic;
+                    if (italic) Console.Write("\x1b[3m");   // til: før tegnet
+                    if (!italic) Console.Write("\x1b[23m"); // fra: efter tegnet
+                }
+                else
+                {
+                    if  (colorsign != c)
+                    {
+                        Console.Write(c);
+                    }
+                        
+                }
                 if (!skip && Console.KeyAvailable)
                 {
                     if (Console.ReadKey(true).Key == ConsoleKey.Enter)
                         skip = true;
                 }
-
                 if (!skip)
                     Thread.Sleep(delay);
             }
-            Console.WriteLine();               // linjeskift efter hver linje
+
+            Console.WriteLine(); // linjeskift efter hver linje 
         }
     }
 }
