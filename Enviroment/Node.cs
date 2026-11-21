@@ -1,56 +1,27 @@
-/* Node class for modeling graphs
- */
-
-using Wozcs.Entities;
-using Wozcs.Utils;
+// Node class for modeling graphs
 
 namespace Wozcs.Enviroment;
 
-public class Node
+public abstract class Node
 {
-    protected string name;
-    protected string description;
+    //Felter
+    string name;
+    protected Dictionary<string, Node> edges = new();
 
-    protected Dictionary<string, Node> edges = new Dictionary<string, Node>();
-
+    //Constructor
     public Node(string name)
     {
         this.name = name;
-        this.description = "Et ukendt sted.";
     }
 
-    public Node(string name, string description)
-    {
-        this.name = name;
-        this.description = description;
-    }
+    //Metoder, information
+    public string GetName() => name;
 
-    public String GetName()
-    {
-        return name;
-    }
+    //Metoder, opbygning af verden
+    public void AddEdge(string direction, Node neighbor) => edges.Add(direction, neighbor);
 
-    public string GetDescription()
-    {
-        return description;
-    }
-
-    // NY METODE: Kalder den indbyggede PrintText-funktion baseret på nodens eget navn
-    public void ShowLore()
-    {
-        // Hvis rummet hedder "Intro", leder den efter "Lore/Intro.txt"
-        string filNavn = this.name + ".txt";
-        string filSti = Path.Combine("Lore", filNavn);
-        Reader.TextPrint(filSti, 1000);
-    }
-
-    public void AddEdge(string name, Node node)
-    {
-        edges.Add(name, node);
-    }
-
-    public virtual Node FollowEdge(string direction)
-    {
-        return edges[direction];
-    }
+    //Metoder, bevægelse
+    //Kalderen skal sikre at retningen findes, fx ved at bruge en retning fra Space.GetExits()
+    //Findes retningen ikke, kaster edges[direction] en KeyNotFoundException
+    public virtual Node FollowEdge(string direction) => edges[direction];
 }
