@@ -8,53 +8,40 @@ namespace Wozcs.Core;
 
 public class Context
 {
+    //Felter
     Space current;
     bool done = false;
-    public long RunId { get; set; }
-    public string Route { get; private set; } = "";
-    private StatHandler stats = new StatHandler();
-    string startupName;
-    ConsoleColor nameColor = ConsoleColor.White;
+    StatHandler stats = new StatHandler();
     public int callAmount = 0;
 
-    // “Når nogen sætter StartupName: gem den nye værdi i feltet startupName.
+    //Constructor
+    public Context(Space node)
+    {
+        current = node;
+    }
+
+    //Properties
+    public long RunId { get; set; }
+    public string Route { get; private set; } = "";
+    public ConsoleColor NameColor { get; set; } = ConsoleColor.White;
+
+    string startupName;
+
     public string StartupName
     {
         get => startupName;
         set => startupName = value ?? throw new ArgumentNullException(nameof(value));
     }
 
-    public ConsoleColor NameColor
-    {
-        get => nameColor;
-        set => nameColor = value;
-    }
+    //Metoder, Stats
+    public decimal GetMoney() => stats.GetPreciseCapital();
+    public int GetStat(Stat stat) => stats.GetStat(stat);
+    public void ChangeMoneyPercentage(decimal percentage) => stats.ChangeCapitalPercentage(percentage);
+    public void ChangeStat(Stat stat, int amount) => stats.ChangeStat(stat, amount);
+    public void SetStat(Stat stat, int value) => stats.SetStat(stat, value);
 
-    //Stats ligger i StatHandler, Context videresender kaldene
-    public decimal GetMoney()
-    {
-        return stats.GetPreciseCapital();
-    }
-
-    public void ChangeMoneyPercentage(decimal percentage)
-    {
-        stats.ChangeCapitalPercentage(percentage);
-    }
-
-    public int GetStat(Stat stat)
-    {
-        return stats.GetStat(stat);
-    }
-
-    public void ChangeStat(Stat stat, int amount)
-    {
-        stats.ChangeStat(stat, amount);
-    }
-
-    public void SetStat(Stat stat, int value)
-    {
-        stats.SetStat(stat, value);
-    }
+    //Metoder, Position og bevægelse
+    public Space GetCurrent() => current;
 
     public void LoadPosition(Space room, string route)
     {
@@ -62,40 +49,23 @@ public class Context
         Route = route;
     }
 
-    public void AddToRoute(int number)
-    {
-        Route += number;
-    }
-
-    public Context(Space node)
-    {
-        current = node;
-    }
-
-    public Space GetCurrent()
-    {
-        return current;
-    }
+    public void AddToRoute(int number) => Route += number;
 
     public void Transition(string direction)
     {
         Space next = current.FollowEdge(direction);
-        current.ApplyEdgeEffect(direction, this);
-        current.Goodbye();
         current = next;
-        //current.ShowLore(); TODO: Afklar om 'current.ShowLore() skal bruges
+        current.ApplyEffect(this);
         current.Welcome(this);
-        if (current is EndSpace) MakeDone();
+        if (current is EndSpace)
+        {
+            MakeDone();
+        }
+
         Game.datalag.SaveRun(this);
     }
 
-    public void MakeDone()
-    {
-        done = true;
-    }
-
-    public bool IsDone()
-    {
-        return done;
-    }
+    //Metoder, Spillets tilstand
+    public void MakeDone() => done = true;
+    public bool IsDone() => done;
 }
