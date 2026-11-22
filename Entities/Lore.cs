@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using Wozcs.Utils;
 
 namespace Wozcs.Entities;
 
@@ -11,7 +12,9 @@ public class Lore
         string fileName = filNavn;
         string filSti = Path.Combine("Lore", filNavn);
 
-        if (File.Exists(filSti))
+        Reader.TypeWriter(filSti, 40);
+
+        /* if (File.Exists(filSti))
         {
             using (StreamReader reader = new StreamReader(filSti))
             {
@@ -20,6 +23,6 @@ public class Lore
             }
             //else {
             //Console.WriteLine($"Fejl: Kunne ikke finde filen: {filSti}");
-        }
+        } */
     }
 }

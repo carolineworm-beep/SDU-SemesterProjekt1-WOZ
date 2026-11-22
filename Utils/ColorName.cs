@@ -13,12 +13,6 @@ public static class ColorName
         { "rød", ConsoleColor.Red },
         { "lilla", ConsoleColor.Magenta },
         { "gul", ConsoleColor.Yellow },
-        { "turkis", ConsoleColor.Cyan },
-        { "blue", ConsoleColor.Blue },
-        { "green", ConsoleColor.Green },
-        { "red", ConsoleColor.Red },
-        { "magenta", ConsoleColor.Magenta },
-        { "yellow", ConsoleColor.Yellow },
-        { "cyan", ConsoleColor.Cyan }
+        { "turkis", ConsoleColor.Cyan }
     };
 }

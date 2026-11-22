@@ -1,6 +1,5 @@
 /* Main class for launching the game
  */
-
 using Wozcs.Entities;
 using Wozcs.Core;
 using Wozcs.Enviroment;
