@@ -12,7 +12,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="Context.cs" />
+    <Compile Update="Environment\EndSpace.cs">
+      <DependentUpon>Space.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Environment\SpecialSpace.cs">
+      <DependentUpon>Space.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
 
 </Project>

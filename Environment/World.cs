@@ -1,27 +1,42 @@
-/* World class for modeling the entire in-game world
- */
+// World class for modeling the entire in-game world
 
-using Wozcs.Entities;
+using System.Diagnostics.CodeAnalysis;
 
-namespace Wozcs.Enviroment;
+namespace cs.Environment;
 
 class World
 {
+    //Felter
+    Dictionary<string, Space> spaces = new();
     Space start;
 
+    //Constructor
     public World()
     {
         // RUM DAG 1
         start = AddSpace("Start");
         Space bankInvestor = AddSpace("Investor");
+        bankInvestor.SetEffect(50, 0, 0);
+
         Space bankMorOgFar = AddSpace("Mor og Far");
+        bankMorOgFar.SetEffect(15, 0, 0);
+
         Space bankCrowdfunding = AddSpace("Crowdfunding");
+        bankCrowdfunding.SetEffect(30, 30, 0);
+
         Space kontorSlidt = AddSpace("Slidt kontor");
+        kontorSlidt.SetEffect(-15, -5, 0);
+
         Space kontorGarage = AddSpace("Mors garage");
+        kontorGarage.SetEffect(-5, -8, 0);
+
         Space kontorFancy = AddSpace("Fancy kontor");
+        kontorFancy.SetEffect(-35, 7, 0);
+
         Space kontor2 = AddSpace("Kontor (dag 2)");
 
         // RUM DAG 2
+        // TODO: SetEffect til alle rum, så valgene påvirker stat
         Space leverandørCertificeret = AddSpace("Certificeret kakao");
         Space leverandørProducent = AddSpace("Direkte handel med producent");
         Space leverandørMultinational = AddSpace("Multinational koncern");
@@ -51,17 +66,13 @@ class World
         // TODO: DAG 5 - ny historie, rum mangler
         Space end = AddSpace(new EndSpace("End"));
 
-        // VALG MED EFFEKT PÅ STATS
-        // TODO: Ændre så stats matcher handlinger
-        // TODO: Sikre at der er 'AddEdgeWithEffect' til alle rum, som ellers mangler
-        start.AddEdgeWithEffect("investor", bankInvestor, 50, 0, 0);
-        start.AddEdgeWithEffect("mor-og-far", bankMorOgFar, 15, 10, 0);
-        start.AddEdgeWithEffect("crowdfunding", bankCrowdfunding, 30, 30, 0);
-        bankInvestor.AddEdgeWithEffect("slidt-kontor", kontorSlidt, -15, 0, 5);
-        bankInvestor.AddEdgeWithEffect("mors-garage", kontorGarage, -7, 0, 1);
-        bankInvestor.AddEdgeWithEffect("fancy-kontor", kontorFancy, -35, 7, 0);
-
         // Edges DAG 1
+        start.AddEdge("investor", bankInvestor);
+        start.AddEdge("mor-og-far", bankMorOgFar);
+        start.AddEdge("crowdfunding", bankCrowdfunding);
+        bankInvestor.AddEdge("slidt-kontor", kontorSlidt);
+        bankInvestor.AddEdge("mors-garage", kontorGarage);
+        bankInvestor.AddEdge("fancy-kontor", kontorFancy);
         bankMorOgFar.AddEdge("slidt-kontor", kontorSlidt);
         bankMorOgFar.AddEdge("mors-garage", kontorGarage);
         bankCrowdfunding.AddEdge("slidt-kontor", kontorSlidt);
@@ -115,28 +126,16 @@ class World
         kontor5.AddEdge("the-end", end);
     }
 
-    public Space GetEntry()
-    {
-        return start;
-    }
+    //Metoder, information
+    public Space GetEntry() => start;
+    public bool TryGetSpace(string name, [NotNullWhen(true)] out Space? room) => spaces.TryGetValue(name, out room);
 
-    Dictionary<string, Space> space = new Dictionary<string, Space>();
+    //Metoder, opbygning af verden
+    Space AddSpace(string name) => AddSpace(new Space(name));
 
-    Space AddSpace(string name)
-    {
-        return AddSpace(new Space(name));
-    }
-
-    //Bruges til underklasser af Space (fx EndSpace), som skal oprettes med 'New' først. 
-    //Vi kan også bruge den til SpecialSpace 
     Space AddSpace(Space room)
     {
-        space.Add(room.GetName(), room);
+        spaces.Add(room.GetName(), room);
         return room;
-    }
-
-    public Space GetSpace(string name)
-    {
-        return space[name];
     }
 }
