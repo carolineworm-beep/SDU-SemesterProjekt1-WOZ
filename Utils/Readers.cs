@@ -14,6 +14,7 @@ class Reader
     public static void TextPrint(string file, int delay = 0, int firstLine=0, int lastLine=0) {
         string txtLine;
         int lineNum;
+        bool skip = false;
         if (File.Exists(file)) {
 
             StreamReader sr = new StreamReader(file);
@@ -30,7 +31,12 @@ class Reader
                 if (lineNum >= firstLine) {
                     if (lineNum <= lastLine) {
                         Console.WriteLine(txtLine);
-                        Thread.Sleep(delay);
+                        if (!skip) Thread.Sleep(delay);
+                    }
+                    if (!skip && Console.KeyAvailable)
+                    {
+                        if (Console.ReadKey(true).Key == ConsoleKey.Enter)
+                            skip = true;
                     }
                 }
                 lineNum++;
