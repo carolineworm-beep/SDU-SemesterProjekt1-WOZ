@@ -1,9 +1,10 @@
 //TODO: Opret og brug SpecialSpace
 
-namespace Wozcs.Enviroment;
+namespace cs.Environment;
 
 public class SpecialSpace : Space
 {
+    //Metoder,
     public string EventType { get; set; }
 
     public SpecialSpace(string name, string eventType) : base(name)

@@ -1,6 +1,6 @@
 // Node class for modeling graphs
 
-namespace Wozcs.Enviroment;
+namespace cs.Environment;
 
 public abstract class Node
 {
