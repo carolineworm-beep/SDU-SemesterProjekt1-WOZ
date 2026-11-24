@@ -54,11 +54,55 @@ public class Space : Node
         Console.Write(context.StartupName.PadRight(34));
         Console.ResetColor();
         Console.WriteLine(" |");
-        Console.WriteLine($"| Kapital: {context.GetStat(Stat.Kapital),-39} |");
-        Console.WriteLine(
-            $"| Omdømme: {context.GetStat(Stat.Omdømme),-18}  Ansvarlighed: {context.GetStat(Stat.Ansvarlighed),-5} |");
+
+        Console.Write($"| {"Kapital: " + context.GetStat(Stat.Kapital),-24}");
+//Stat change color Kapital
+        if (context.GetStat(Stat.Kapital) > effect.KapitalÆndring+context.GetStat(Stat.Kapital))
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+        }
+        else
+        {
+            Console.ForegroundColor = ConsoleColor.Green;
+        }
+
+        Console.Write($"{"(" + effect.KapitalÆndring + ")",-24}");
+        Console.ResetColor();
+        Console.WriteLine(" |");
+
+        Console.Write($"| {"Omdømme: " + context.GetStat(Stat.Omdømme),-24}");
+//Stat change color Omdømme
+        if (context.GetStat(Stat.Omdømme) > effect.OmdømmeÆndring+context.GetStat(Stat.Omdømme))
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+        }
+        else
+        {
+            Console.ForegroundColor = ConsoleColor.Green;
+        }
+
+        Console.Write($"{"(" + effect.OmdømmeÆndring + ")",-24}");
+        Console.ResetColor();
+        Console.WriteLine(" |");
+
+        Console.Write($"| {"Ansvarlighed: " + context.GetStat(Stat.Ansvarlighed),-24}");
+
+// stat change color Ansvarlighed
+        if (context.GetStat(Stat.Ansvarlighed) > effect.AnsvarlighedÆndring+context.GetStat(Stat.Ansvarlighed))
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+        }
+        else
+        {
+            Console.ForegroundColor = ConsoleColor.Green;
+        }
+
+        Console.Write($"{"(" + effect.AnsvarlighedÆndring + ")",-24}");
+        Console.ResetColor();
+        Console.WriteLine(" |");
+// end box
         Console.WriteLine(new string('-', 52));
-        Console.WriteLine();
+        
         List<string> exits = GetExits();
         Console.WriteLine("Du har mulighed for at vælge:");
         for (int i = 0; i < exits.Count; i++)

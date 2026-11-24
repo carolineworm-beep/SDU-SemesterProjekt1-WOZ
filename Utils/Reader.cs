@@ -109,6 +109,7 @@ static class Reader
                 Console.WriteLine(); // linjeskift efter hver linje 
             }
         }
+        Console.WriteLine("\x1b[0m");
     }
 
     // Tage ikke imod fil, men tager imod tekst ligesom WriteLine.
