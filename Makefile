@@ -1,7 +1,6 @@
 TARGETS = \
 	woz.zip \
 
-
 all: ${TARGETS}
 
 clean:
@@ -12,18 +11,13 @@ mrproper: clean
 	touch  bin obj
 	rm -Rf bin obj
 
-
-woz.zip: *.cs
-	make mrproper
-	mkdir woz
-	cp *.cs woz
-	zip -r woz.zip woz
-	rm -Rf woz
-
-
-build:
-	dotnet build
+.PHONY: woz.zip
+woz.zip: 
+	git archive --format=zip -o woz.zip HEAD
 
 startup:
+	dotnet build
+
+startup-sim:
 	dotnet run
 
