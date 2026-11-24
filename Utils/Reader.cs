@@ -10,7 +10,7 @@ static class Reader
 
     //Metoder, tekstfiler
     public static void TextPrint(string file, int delay = 0) {
-        string txtLine;
+        string? txtLine;
         int lineNum;
         bool skip = false;
 
@@ -49,7 +49,7 @@ static class Reader
         {
             StreamReader sr = new StreamReader(path);
 
-            string textLine = sr.ReadLine();
+            string? textLine = sr.ReadLine();
             int lineNum = 1;
 
             Dictionary<int, string> textLines = new Dictionary<int, string>();
