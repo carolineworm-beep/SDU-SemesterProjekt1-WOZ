@@ -1,4 +1,4 @@
-##cs.Utils
+##Utils
 ```mermaid
 classDiagram
 direction TB
@@ -6,7 +6,7 @@ direction TB
     namespace cs.Utils {
         class ColorName {
             <<static>>
-            +IReadOnlyDictionary Danish$ {readOnly}
+            +IReadOnlyDictionary Danish$ readOnly
         }
 
         class Reader {
