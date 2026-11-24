@@ -1,20 +1,34 @@
-/* Main class for launching the game
- */
-using Wozcs.Core;
-using Wozcs.Enviroment;
+// Main class for launching the game
+
+using cs.Environment;
+using cs.Utils;
+using cs.Data;
+
+namespace cs.Core;
 
 class Game
 {
-    static World world = new World();
-    public static Context context = new Context(world.GetEntry());
-    public static Datalag datalag = new Datalag();
+    //Felter
+    static World world = new();
+    static Context context = new(world.GetEntry());
+    public static Datalag datalag = new();
 
+    //Metoder, indhold
     static void Main(string[] args)
     {
         Console.InputEncoding = new System.Text.UTF8Encoding();
+        if (!ChooseGame())
+        {
+            return;
+        }
 
-        //choice for load game or new game
-        Console.Clear();
+        PlayGame();
+    }
+
+    //Metoder, nyt spil eller load
+    static bool ChooseGame()
+    {
+        //Console.Clear();
         Console.WriteLine("Skriv '1' for et nyt spil.");
         Console.WriteLine("Skriv '2' for at loade et eksisterende spil.");
         string? valg = Console.ReadLine();
@@ -23,127 +37,85 @@ class Game
 
         if (valg == "2" && saves.Count > 0)
         {
-            // Vis alle saves
-            foreach (var save in saves)
-                Console.WriteLine(save.Id + ". " + save.Name + " (" + save.StartedAt + ")");
-
-            // Bliv ved med at spørge, indtil der vælges et gyldigt id
-            long id;
-            while (true)
-            {
-                Console.Write("Vælg id: ");
-                string? input = Console.ReadLine();
-
-                if (long.TryParse(input, out id) && saves.Any(s => s.Id == id))
-                    break;
-
-                Console.WriteLine("Det id findes ikke, prøv igen.");
-            }
-
-            datalag.LoadRun(id, context, world);
+            return LoadGame(saves);
         }
-        else
+
+        if (valg == "2")
         {
-            if (valg == "2")
-                Console.WriteLine("Der er ingen gemte spil. Starter et nyt.");
-
-            //Intro calling:
-            bool fortsæt = Intro.intro();
-            if (!fortsæt)
-            {
-                return;
-            }
-            context.RunId = datalag.StartRun(context.StartupName);
-            datalag.SaveRun(context);
-            Console.WriteLine("RunId: " + context.RunId);
+            Console.WriteLine("Der er ingen gemte spil. Starter et nyt.");
         }
-        //Intro.SetIntroIsDone();
 
-        context.GetCurrent().Welcome(context); //indhent context
-        string ending = "quit"; //opsætning af crash report
+        return NewGame();
+    }
+
+    static bool NewGame()
+    {
+        bool fortsæt = Intro.Run(context);
+        if (!fortsæt)
+        {
+            return false;
+        }
+
+        context.RunId = datalag.StartRun(context.StartupName, context.NameColor);
+        datalag.SaveRun(context);
+        return true;
+    }
+
+    static bool LoadGame(List<(long Id, string Name, string StartedAt)> saves)
+    {
+        foreach (var save in saves)
+        {
+            Console.WriteLine(save.Id + ". " + save.Name + " (" + save.StartedAt + ")");
+        }
+
+        long id;
+        while (true)
+        {
+            Console.Write("Vælg id: ");
+            string? input = Console.ReadLine();
+
+            if (long.TryParse(input, out id) && saves.Any(s => s.Id == id))
+            {
+                break;
+            }
+
+            Console.WriteLine("Det id findes ikke, prøv igen.");
+        }
+
+        if (!datalag.LoadRun(id, context, world))
+        {
+            Console.WriteLine("Spil nr. " + id + " kan ikke indlæses. Starter et nyt.");
+            return NewGame();
+        }
+
+        return true;
+    }
+
+    //Metoder, valg i spillet 
+    static void PlayGame()
+    {
+        context.GetCurrent().Welcome(context);
+        string ending = "quit";
         try
         {
-            while (context.IsDone() == false)
+            while (!context.IsDone())
             {
                 Console.Write("> ");
-                string? line = Console.ReadLine();
-                if (line == null) continue;
+                string? line = Reader.LowReader();
+                if (line == null)
+                {
+                    break;
+                }
 
-                // parse line
                 string[] elements = line.Split(" ");
                 string command = elements[0];
                 string[] parameters = GetParameters(elements);
+                HandleCommand(command, parameters);
+            }
 
-                switch (command)
-                {
-                    case "exit":
-                    case "quit":
-                    case "bye":
-                    case "luk":
-                        context.MakeDone();
-                        break;
-                    case "status":
-                        Console.Clear();
-                        context.GetCurrent().Welcome(context);
-                        break;
-                    case "goal":
-                        //Info for call function for FN's verdensmål
-                        break;
-                    case "ring":
-                        // if welcome done, else break
-                        context.callAmount++;
-                        if (context.callAmount <= 3)
-                        {
-                            context.ChangeMoneyPercentage(20);
-                        }
-                        else
-                        {
-                            Console.WriteLine("Du har ikke mulighed for at ringe din investor længere");
-                        }
-
-                        break;
-                    case "intro":
-                        Intro.GetIntro();
-                        context.GetCurrent().Welcome(context);
-
-                        break;
-                    case "vælg":
-                        //if (Intro.GetIntroIsDone()) {
-                        // break;
-                        //}
-                        Console.Clear();
-                        if (parameters.Length != 1 || !int.TryParse(parameters[0], out int number))
-                        {
-                            context.GetCurrent().Welcome(context);
-                            Console.WriteLine("Skriv fx 'vælg 1'.");
-                            break;
-                        }
-
-                        List<string> exits = context.GetCurrent().GetExits();
-                        if (number >= 1 && number <= exits.Count)
-                        {
-                            context.AddToRoute(number);
-                            context.Transition(exits[number - 1]);
-                        }
-                        else
-                        {
-                            context.GetCurrent().Welcome(context);
-                            Console.WriteLine("Det valg findes ikke.");
-                        }
-
-                        break;
-                    case "hjælp":
-                    case "help":
-                        Console.WriteLine(" - exit/quit/bye/luk   Luk programmet");
-                        Console.WriteLine(" - vælg                Følg et valg");
-                        Console.WriteLine(" - help/hjælp          Vis commands");
-                        Console.WriteLine(" - status              Vis nuværende kontekst");
-                        break;
-                    default:
-                        Console.WriteLine("Oh nej, den command: '" + command +
-                                          "' er ikke registreret. skriv help/hjælp for flere detaljer.");
-                        break;
-                }
+            if (context.GetCurrent() is EndSpace)
+            {
+                ending = "done";
             }
         }
         catch (Exception)
@@ -156,10 +128,81 @@ class Game
             datalag.EndRun(context, ending);
         }
 
-        Console.WriteLine("Game Over... for kloden 👋");
+        if (ending == "quit")
+        {
+            Console.WriteLine("Dit spil er gemt som nr. " + context.RunId);
+            Console.WriteLine("Skriv '2' næste gang for at spille videre.");
+        }
     }
 
-    private static string[] GetParameters(string[] input)
+    static void HandleCommand(string command, string[] parameters)
+    {
+        switch (command)
+        {
+            case "exit":
+            case "quit":
+            case "bye":
+            case "luk":
+                context.MakeDone();
+                break;
+            case "status":
+                Console.Clear();
+                Console.WriteLine("Her er din status:");
+                context.GetCurrent().Welcome(context);
+                break;
+
+            //TODO: Skal vi have en kommando med forklaring af spillets "formål" i stedet for goal
+
+            case "ring":
+                if (context.CallInvestor())
+                {
+                    Console.WriteLine("Din investor vil heldigvis gerne hjælpe dig og øger din kapital med 20 mønter");
+                }
+                else
+                {
+                    Console.WriteLine("Du har ikke mulighed for at ringe til din investor længere");
+                }
+
+                break;
+
+            case "vælg":
+                Console.Clear();
+                if (parameters.Length != 1 || !int.TryParse(parameters[0], out int number))
+                {
+                    context.GetCurrent().Welcome(context);
+                    Console.WriteLine("Skriv fx 'vælg 1'.");
+                    break;
+                }
+
+                List<string> exits = context.GetCurrent().GetExits();
+                if (number >= 1 && number <= exits.Count)
+                {
+                    context.AddToRoute(number);
+                    context.Transition(exits[number - 1]);
+                }
+                else
+                {
+                    context.GetCurrent().Welcome(context);
+                    Console.WriteLine("Det valg findes ikke.");
+                }
+
+                break;
+            case "hjælp":
+            case "help":
+                Console.WriteLine(" - vælg                Følg et valg");
+                Console.WriteLine(" - status              Vis nuværende placering i spillet");
+                Console.WriteLine(" - ring                Øg din kapital med 20 mønter (max. 3x)");
+                Console.WriteLine(" - help/hjælp          Vis kommandoer");
+                Console.WriteLine(" - exit/quit/bye/luk   Luk programmet");
+                break;
+            default:
+                Console.WriteLine("Oh nej, den kommando: '" + command +
+                                  "' er ikke registreret. Skriv help/hjælp for flere detaljer.");
+                break;
+        }
+    }
+
+    static string[] GetParameters(string[] input)
     {
         string[] output = new string[input.Length - 1];
         for (int i = 0; i < output.Length; i++)

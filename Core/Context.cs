@@ -1,10 +1,10 @@
 /* Context class to hold all context relevant to a session.
  */
 
-using Wozcs.Entities;
-using Wozcs.Enviroment;
+using cs.Entities;
+using cs.Environment;
 
-namespace Wozcs.Core;
+namespace cs.Core;
 
 public class Context
 {
@@ -12,7 +12,8 @@ public class Context
     Space current;
     bool done = false;
     StatHandler stats = new StatHandler();
-    public int callAmount = 0;
+    const int maxCalls = 3;
+    string startupName = "";
 
     //Constructor
     public Context(Space node)
@@ -23,9 +24,8 @@ public class Context
     //Properties
     public long RunId { get; set; }
     public string Route { get; private set; } = "";
+    public int CallAmount { get; private set; }
     public ConsoleColor NameColor { get; set; } = ConsoleColor.White;
-
-    string startupName;
 
     public string StartupName
     {
@@ -34,11 +34,24 @@ public class Context
     }
 
     //Metoder, Stats
-    public decimal GetMoney() => stats.GetPreciseCapital();
     public int GetStat(Stat stat) => stats.GetStat(stat);
-    public void ChangeMoneyPercentage(decimal percentage) => stats.ChangeCapitalPercentage(percentage);
     public void ChangeStat(Stat stat, int amount) => stats.ChangeStat(stat, amount);
     public void SetStat(Stat stat, int value) => stats.SetStat(stat, value);
+
+    //Metoder, opkald
+    public bool CallInvestor()
+    {
+        if (CallAmount >= maxCalls)
+        {
+            return false;
+        }
+
+        CallAmount++;
+        ChangeStat(Stat.Kapital, 20);
+        return true;
+    }
+
+    public void LoadCallAmount(int amount) => CallAmount = amount;
 
     //Metoder, Position og bevægelse
     public Space GetCurrent() => current;
