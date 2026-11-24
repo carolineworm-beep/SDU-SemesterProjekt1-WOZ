@@ -43,7 +43,7 @@ class Intro
             {
                 case "ja":
                     pickedPhone = true;
-                    Reader.TextPrint("Lore/PhoneCall.txt", 200);
+                    Reader.TypeWriter("Lore/PhoneCall.txt", 45);
                     bool notContinue = true;
                     while (notContinue)
                     {
