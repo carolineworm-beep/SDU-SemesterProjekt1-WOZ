@@ -1,0 +1,81 @@
+// Space class for modeling spaces (valg man kan tage i spillet)
+
+using cs.Core;
+using cs.Entities;
+using cs.Utils;
+
+namespace cs.Environment;
+
+public class Space : Node
+{
+    //Felter
+    SpaceEffect effect;
+
+    //Constructor
+    public Space(string name) : base(name)
+    {
+    }
+
+    //Metoder, opbygning af verden
+    public void SetEffect(int kapital, int omdømme, int ansvarlighed)
+    {
+        effect = new SpaceEffect
+        {
+            KapitalÆndring = kapital,
+            OmdømmeÆndring = omdømme,
+            AnsvarlighedÆndring = ansvarlighed
+        };
+    }
+
+    //Metoder, bevægelse
+    public override Space FollowEdge(string direction) => (Space)base.FollowEdge(direction);
+
+    public List<string> GetExits() => edges.Keys.ToList();
+
+    public void ApplyEffect(Context context)
+    {
+        context.ChangeStat(Stat.Kapital, effect.KapitalÆndring);
+        context.ChangeStat(Stat.Omdømme, effect.OmdømmeÆndring);
+        context.ChangeStat(Stat.Ansvarlighed, effect.AnsvarlighedÆndring);
+
+        if (effect.KapitalÆndring != 0 || effect.OmdømmeÆndring != 0 || effect.AnsvarlighedÆndring != 0)
+        {
+            Console.WriteLine("\n[Konsekvens] Dine stats blev opdateret af valget!");
+        }
+    }
+
+    //Metoder, visning
+    internal virtual void Welcome(Context context)
+    {
+        Console.WriteLine(new string('-', 52));
+
+        Console.Write("| Startup navn: ");
+        Console.ForegroundColor = context.NameColor;
+        Console.Write(context.StartupName.PadRight(34));
+        Console.ResetColor();
+        Console.WriteLine(" |");
+        Console.WriteLine($"| Kapital: {context.GetStat(Stat.Kapital),-39} |");
+        Console.WriteLine(
+            $"| Omdømme: {context.GetStat(Stat.Omdømme),-18}  Ansvarlighed: {context.GetStat(Stat.Ansvarlighed),-5} |");
+        Console.WriteLine(new string('-', 52));
+        Console.WriteLine();
+        List<string> exits = GetExits();
+        Console.WriteLine("Du har mulighed for at vælge:");
+        for (int i = 0; i < exits.Count; i++)
+        {
+            Console.WriteLine(" " + (i + 1) + ". " + exits[i]);
+
+            Space next = FollowEdge(exits[i]);
+            Reader.PrintText(next.GetName() + ".txt");
+            Console.WriteLine();
+        }
+    }
+
+    //Typer
+    struct SpaceEffect
+    {
+        public int KapitalÆndring;
+        public int OmdømmeÆndring;
+        public int AnsvarlighedÆndring;
+    }
+}
