@@ -37,3 +37,4 @@ Når vi laver Push til projektet:
 - Respektfuld Code Review: Når du anmelder andres kode, så vær konstruktiv og høflig. Gå efter koden og ikke personen. Modtag feedback med et åbent sind.
 
 
+Installationsvejledning: write in terminal: dotnet add package Microsoft.Data.Sqlite
