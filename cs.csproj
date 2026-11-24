@@ -20,4 +20,15 @@
     </Compile>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Lore\1st-day\" />
+    <Folder Include="Lore\0-intro\" />
+    <Folder Include="Lore\2nd-day\" />
+    <Folder Include="Lore\3rd-day\" />
+    <Folder Include="Lore\4th-day\" />
+    <Folder Include="Lore\5th-day\" />
+    <Folder Include="Lore\6-ending\" />
+    <Folder Include="Lore\special-space\" />
+  </ItemGroup>
+
 </Project>
