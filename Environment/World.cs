@@ -25,37 +25,67 @@ class World
         bankCrowdfunding.SetEffect(30, 30, 0);
 
         Space kontorSlidt = AddSpace("Slidt kontor");
-        kontorSlidt.SetEffect(-15, -5, 0);
+        kontorSlidt.SetEffect(-25, -5, 0);
 
         Space kontorGarage = AddSpace("Mors garage");
-        kontorGarage.SetEffect(-5, -8, 0);
+        kontorGarage.SetEffect(0, 0, 1);
 
         Space kontorFancy = AddSpace("Fancy kontor");
-        kontorFancy.SetEffect(-35, 7, 0);
+        kontorFancy.SetEffect(-38, 7, 0);
 
         Space kontor2 = AddSpace("Kontor (dag 2)");
 
         // RUM DAG 2
         // TODO: SetEffect til alle rum, så valgene påvirker stat
         Space leverandørCertificeret = AddSpace("Certificeret kakao");
+        leverandørCertificeret.SetEffect(-35, 20, 40); // Eller 10? Ikke sikker.
+        
         Space leverandørProducent = AddSpace("Direkte handel med producent");
+        leverandørProducent.SetEffect(-23, 10, 20);
+        
         Space leverandørMultinational = AddSpace("Multinational koncern");
+        leverandørMultinational.SetEffect(20, -10, -15); // Plus penge her??
+        
         Space produktIngenPalmeolie = AddSpace("Fri for palmeolie");
+        produktIngenPalmeolie.SetEffect(-27, 20, 25);
+        
         Space produktCertificeretOlie = AddSpace("Certificeret palmeolie");
+        produktCertificeretOlie.SetEffect(-15, 15, 15);
+        
         Space produktAlmOlie = AddSpace("Palmeolie med ukendt oprindelse");
+        produktAlmOlie.SetEffect(10, -10, -10);
+        
         Space emballagePlastik = AddSpace("Emballage plastik");
+        emballagePlastik.SetEffect(10, -10, -15);
+        
         Space emballagePapir = AddSpace("Emballage papir");
+        emballagePapir.SetEffect(-17, 10, 10);
+        
         Space emballageKomposterbar = AddSpace("Emballage komposterbar");
+        emballageKomposterbar.SetEffect(-23, 15, 5);
+        
         Space kontor3 = AddSpace("Kontor (dag 3)");
 
         // RUM DAG 3
         // TODO: Ændre dag 3, så den matcher Lore
         Space salgskanalSupermarked = AddSpace("Supermarkedskæde");
+        salgskanalSupermarked.SetEffect(10, 10, 0);
+        
         Space salgskanalWebshop = AddSpace("Webshop");
+        salgskanalWebshop.SetEffect(-20, 0, 0);
+        
         Space salgskanalSpecialbutik = AddSpace("Specialbutik");
+        salgskanalSpecialbutik.SetEffect(-25, 20, 0);
+        
         Space marketingSoMe = AddSpace("Sociale medier");
+        marketingSoMe.SetEffect(-7, 10, 0);
+        
         Space marketingStoryKakao = AddSpace("Storytelling om kakaobønderne");
+        marketingStoryKakao.SetEffect(-15, 0, 50);
+        
         Space marketingStoryHandel = AddSpace("Storytelling om ansvarlig handel");
+        marketingStoryHandel.SetEffect(-11, 25, 15);
+        
         Space kontor4 = AddSpace("Kontor (dag 4)");
 
         // RUM DAG 4
