@@ -105,7 +105,6 @@ static class Reader
                     if (!skip)
                         Thread.Sleep(delay);
                 }
-
                 Console.WriteLine(); // linjeskift efter hver linje 
             }
         }
@@ -177,7 +176,6 @@ static class Reader
                 if (!skip)
                     Thread.Sleep(delay);
             }
-
             Console.WriteLine(); // linjeskift efter hver linje 
         }
     }
