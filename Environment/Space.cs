@@ -66,7 +66,7 @@ public class Space : Node
             Console.WriteLine(" " + (i + 1) + ". " + exits[i]);
 
             Space next = FollowEdge(exits[i]);
-            Reader.PrintText(next.GetName() + ".txt");
+            Reader.TypeWriter(next.GetName() + ".txt");
             Console.WriteLine();
         }
     }

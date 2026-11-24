@@ -22,14 +22,14 @@ public static class Intro
     static void ShowIntro()
     {
         //Credit: https://patorjk.com/software/taag/#p=display&f=Standard&t=Hello&x=none&v=4&h=4&w=80&we=false
-        Reader.PrintText("asciiart.txt", 150);
-        Reader.PrintText("Intro.txt", 150);
+        Reader.TextPrint("asciiart.txt", 150);
+        Reader.TypeWriter("Intro.txt", 45);
     }
 
     static bool AnswerPhone()
     {
         bool pickedPhone = false;
-        Console.WriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)");
+        Reader.TypeWriteLine("Din telefon ringer...\nVil du tage telefonen? (ja/nej)", 45);
         while (!pickedPhone)
         {
             Console.Write("> ");
@@ -46,7 +46,7 @@ public static class Intro
             {
                 case "ja":
                     pickedPhone = true;
-                    Reader.PrintText("PhoneCall.txt", 200);
+                    Reader.TypeWriter("PhoneCall.txt", 45);
                     Console.WriteLine("Få en 'ide' for at starte din startup.");
                     bool pickedIdea = false;
                     while (!pickedIdea)
