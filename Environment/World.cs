@@ -19,13 +19,13 @@ class World
         bankInvestor.SetEffect(50, 0, 0);
 
         Space bankMorOgFar = AddSpace("Mor og Far");
-        bankMorOgFar.SetEffect(15, 0, 0);
+        bankMorOgFar.SetEffect(10, 10, 0);
 
         Space bankCrowdfunding = AddSpace("Crowdfunding");
         bankCrowdfunding.SetEffect(30, 30, 0);
 
         Space kontorSlidt = AddSpace("Slidt kontor");
-        kontorSlidt.SetEffect(-25, -5, 0);
+        kontorSlidt.SetEffect(-25, +5, 0);
 
         Space kontorGarage = AddSpace("Mors garage");
         kontorGarage.SetEffect(0, 0, 1);
@@ -81,12 +81,13 @@ class World
         marketingSoMe.SetEffect(-7, 10, 0);
         
         Space marketingStoryKakao = AddSpace("Storytelling om kakaobønderne");
-        marketingStoryKakao.SetEffect(-15, 0, 50);
+        marketingStoryKakao.SetEffect(-15, 50, 0);
         
         Space marketingStoryHandel = AddSpace("Storytelling om ansvarlig handel");
         marketingStoryHandel.SetEffect(-11, 25, 15);
         
         Space kontor4 = AddSpace("Kontor (dag 4)");
+        
 
         // RUM DAG 4
         // TODO: Dag 4 – ny historie, rum mangler
