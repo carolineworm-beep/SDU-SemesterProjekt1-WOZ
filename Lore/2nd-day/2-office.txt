@@ -1,6 +1,4 @@
 
-Dag 2: Kakao, palmeolie og emballage.
-
 Det er her, de fleste af et produkts konsekvenser bliver afgjort, 
 længe før varen ligger i butikken.
 
@@ -10,4 +8,4 @@ hvis ja, hvilken type palmeolie.
 
 Først vælger du leverandør af kakao, så om der skal palmeolie i, og til sidst emballage.
 
-Held og lykke!
+Skriv '1', når du er klar til at vælge. 

@@ -1,9 +1,8 @@
-
-Du vil sælge dit produkt igennem en webshop. 
-Du skal betale nogen for at lave hjemmesiden, men kan selv lære at køre den. 
-Du har direkte overblik over salg og kan selv styre profitten. 
-Størstedelen af profitten går også til dig.
-
-Det vil være en lille omkostning
-Ingen effekt på ansvarlighed
-Ingen effekt på omdømme
+    Du vil sælge dit produkt igennem en webshop. 
+    Du skal betale nogen for at lave hjemmesiden, men kan selv lære at køre den. 
+    Du har direkte overblik over salg og kan selv styre profitten. 
+    Størstedelen af profitten går også til dig.
+    
+    Det vil være en lille omkostning
+    Ingen effekt på ansvarlighed
+    Ingen effekt på omdømme
