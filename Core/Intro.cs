@@ -1,7 +1,7 @@
 ﻿using cs.Utils;
 
 namespace cs.Core;
-
+//TODO: Rette så teksten bliver spyttet ud
 public static class Intro
 {
     //Metoder, intro
@@ -22,8 +22,8 @@ public static class Intro
     static void ShowIntro()
     {
         //Credit: https://patorjk.com/software/taag/#p=display&f=Standard&t=Hello&x=none&v=4&h=4&w=80&we=false
-        Reader.TextPrint("asciiart.txt", 150);
-        Reader.TypeWriter("Intro.txt", 45);
+        Reader.TextPrint(Path.Combine("0-intro", "ascii-art.txt"), 150);
+        Reader.TypeWriter(Path.Combine("0-intro", "intro.txt"), 45);
     }
 
     static bool AnswerPhone()
@@ -46,7 +46,7 @@ public static class Intro
             {
                 case "ja":
                     pickedPhone = true;
-                    Reader.TypeWriter("PhoneCall.txt", 45);
+                    Reader.TypeWriter(Path.Combine("0-intro", "phonecall.txt"), 45);
                     Console.WriteLine("Få en 'ide' for at starte din startup.");
                     bool pickedIdea = false;
                     while (!pickedIdea)

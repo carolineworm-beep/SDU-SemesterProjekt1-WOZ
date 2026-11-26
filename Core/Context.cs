@@ -75,7 +75,7 @@ public class Context
             MakeDone();
         }
 
-        Game.datalag.SaveRun(this);
+        Game.RunRepository.SaveRun(this);
     }
 
     //Metoder, Spillets tilstand

@@ -10,6 +10,7 @@ public class Space : Node
 {
     //Felter
     SpaceEffect effect;
+    string? loreFile;
 
     //Constructor
     public Space(string name) : base(name)
@@ -25,6 +26,11 @@ public class Space : Node
             OmdømmeÆndring = omdømme,
             AnsvarlighedÆndring = ansvarlighed
         };
+    }
+
+    public void SetLore(string file)
+    {
+        loreFile = file;
     }
 
     //Metoder, bevægelse
@@ -45,6 +51,16 @@ public class Space : Node
     }
 
     //Metoder, visning
+    public void ShowLore()
+    {
+        if (loreFile == null)
+        {
+            return;
+        }
+
+        Reader.TypeWriter(loreFile, 45);
+    }
+
     internal virtual void Welcome(Context context)
     {
         Console.WriteLine(new string('-', 52));
@@ -56,8 +72,8 @@ public class Space : Node
         Console.WriteLine(" |");
 
         Console.Write($"| {"Kapital: " + context.GetStat(Stat.Kapital),-24}");
-//Stat change color Kapital
-        if (context.GetStat(Stat.Kapital) > effect.KapitalÆndring+context.GetStat(Stat.Kapital))
+        //Stat change color Kapital
+        if (context.GetStat(Stat.Kapital) > effect.KapitalÆndring + context.GetStat(Stat.Kapital))
         {
             Console.ForegroundColor = ConsoleColor.Red;
         }
@@ -71,8 +87,8 @@ public class Space : Node
         Console.WriteLine(" |");
 
         Console.Write($"| {"Omdømme: " + context.GetStat(Stat.Omdømme),-24}");
-//Stat change color Omdømme
-        if (context.GetStat(Stat.Omdømme) > effect.OmdømmeÆndring+context.GetStat(Stat.Omdømme))
+        //Stat change color Omdømme
+        if (context.GetStat(Stat.Omdømme) > effect.OmdømmeÆndring + context.GetStat(Stat.Omdømme))
         {
             Console.ForegroundColor = ConsoleColor.Red;
         }
@@ -87,8 +103,8 @@ public class Space : Node
 
         Console.Write($"| {"Ansvarlighed: " + context.GetStat(Stat.Ansvarlighed),-24}");
 
-// stat change color Ansvarlighed
-        if (context.GetStat(Stat.Ansvarlighed) > effect.AnsvarlighedÆndring+context.GetStat(Stat.Ansvarlighed))
+        // stat change color Ansvarlighed
+        if (context.GetStat(Stat.Ansvarlighed) > effect.AnsvarlighedÆndring + context.GetStat(Stat.Ansvarlighed))
         {
             Console.ForegroundColor = ConsoleColor.Red;
         }
@@ -100,9 +116,9 @@ public class Space : Node
         Console.Write($"{"(" + effect.AnsvarlighedÆndring + ")",-24}");
         Console.ResetColor();
         Console.WriteLine(" |");
-// end box
+        // end box
         Console.WriteLine(new string('-', 52));
-        
+
         List<string> exits = GetExits();
         Console.WriteLine("Du har mulighed for at vælge:");
         for (int i = 0; i < exits.Count; i++)
@@ -110,7 +126,7 @@ public class Space : Node
             Console.WriteLine(" " + (i + 1) + ". " + exits[i]);
 
             Space next = FollowEdge(exits[i]);
-            Reader.TypeWriter(next.GetName() + ".txt", 45);
+            next.ShowLore();
             Console.WriteLine();
         }
     }
