@@ -38,6 +38,15 @@ public class EventManager
 
         // Udløst af valg (spilleren går ind i et bestemt rum)
         AddEvent("Slaveri",           ctx => ctx.GetCurrent().GetName() == "Multinational leverandør");
+        
+        /* Anden måde at skrive det oven på, mere uddybet, bruger det over, da det er mere kompakt.
+        bool SlaveriTrigger(Context ctx)
+        {
+            return ctx.GetCurrent().GetName() == "Multinational leverandør";
+        }
+        AddEvent("Slaveri", SlaveriTrigger);
+        */
+        
         AddEvent("Høstsvigt",         ctx => ctx.GetCurrent().GetName() == "Direkte handel med producent");
         AddEvent("Emballageskandale", ctx => ctx.GetCurrent().GetName() == "Plastik emballage");
         AddEvent("Madspild",          ctx => ctx.GetCurrent().GetName() == "Supermarkedskæde");
