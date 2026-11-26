@@ -1,6 +1,4 @@
 
-Dag 1: Penge og kontor.
-
 Du har idéen, men ikke pengene. 
 Før du kan købe en eneste kakaobønne, 
 skal du finde startkapital og et kontor til din startup.
@@ -11,4 +9,4 @@ den, der betaler, vil ofte også være med til at bestemme.
 Først skal du vælge, hvor pengene skal komme fra. 
 Bagefter skal du vælge kontor.
 
-Held og lykke!
+Skriv '1', når du er klar til at vælge.

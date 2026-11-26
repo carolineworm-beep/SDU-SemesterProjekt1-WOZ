@@ -1,5 +1,5 @@
 
-Velkommen til Startup Simulator.
+Velkommen til Startup Simulator!
 
 Dette er et læringsspil, med formålet at give dig,
 mere viden om FNs Verdensmål nr. 12: Ansvarligt forbrug og produktion.
@@ -7,20 +7,20 @@ mere viden om FNs Verdensmål nr. 12: Ansvarligt forbrug og produktion.
 Startup Simulator forløber over 5 in-game dage, 
 hvor du får lov til at træffe beslutninger om DIN helt egen startup!
 
-Dit mål er at at skabe en profitabel og samtidig ansvarlig virksomhed,
+Dit mål er at at skabe en profitabel og ansvarlig virksomhed,
 der forhandler lækre chokoladebarer.
-MEN vær opmærksom, for chokolade-industrien er fuld af etiske dilemmaer,
-som hurtigt kan koste dig på kistebunden eller en mediestorm...
 
-Du starter altid en ny dag på dit kontor, hvor dine valgmuligheder 
-vil blive præsenteret, og du vælger netop den retning, som netop din startup skal gå,
-men husk at holde øje med dine 3 statusbarer, for:
+MEN vær opmærksom!
+
+Chokolade-industrien er fuld af etiske dilemmaer,
+som hurtigt kan koste dig på kistebunden eller sende dig ud i en mediestorm,
+så husk at holde øje med dine 3 statusbarer igennem spillet, for:
     
-    - *ansvarlighed* måler hvor ansvarligt din startup er.
+    - *Ansvarlighed* måler hvor ansvarligt din startup opfører sig,
      
-    - *omdømme* er en indikator for, hvor populært din startup har.
+    - *Omdømme* er en indikator for, hvor populær din startup er.
      
-    - *kapital* viser din indtjening, hvis Kapital når ned på 0, 
+    - *Kapital* viser din indtjening, og hvis Kapital når ned på 0, 
       går din startup konkurs og spillet er ovre.
 
 Held og lykke!
