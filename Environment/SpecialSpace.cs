@@ -16,11 +16,20 @@ public class SpecialEvent
         Name = name;
         Trigger = trigger;
     }
+    
+    public void Run(Context context)
+    {
+        Console.WriteLine("EVENT: " + Name);
+        //special event lore skal ske her, samt changes i stats
+        // Reader.TypeWriter("SpecialEventNameFile" + .txt, delay => 45)
+        HasHappened = true;
+    }
+    
 }
 
 public class EventManager
 {
-    Dictionary<string, SpecialEvent> events = new();
+    List<SpecialEvent> events = new();
 
     public EventManager()
     {
@@ -51,12 +60,27 @@ public class EventManager
                                              && ctx.GetStat(Stat.Omdømme) > 60);
         AddEvent("Opkøbstilbud",      ctx => ctx.GetStat(Stat.Kapital) > 250);
         AddEvent("Skat",              ctx => ctx.GetStat(Stat.Kapital) > 200);
+        
+        //nye rum for at undgå for mange linjer
+        
+    }
+    
+    public void CheckEvents(Context context)
+    {
+        foreach (SpecialEvent e in events)
+        {
+            if (!e.HasHappened && e.Trigger(context))
+            {
+                e.Run(context);
+                return;   // højst ét event per skridt
+            }
+        }
     }
 
     SpecialEvent AddEvent(string name, Func<Context, bool> trigger)
     {
         SpecialEvent e = new SpecialEvent(name, trigger);
-        events.Add(name, e);
+        events.Add(e);
         return e;
     }
 }
