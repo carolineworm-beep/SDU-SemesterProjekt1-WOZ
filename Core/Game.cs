@@ -11,9 +11,9 @@ class Game
     //Felter
     static World world = new();
     static Context context = new(world.GetEntry());
-    public static Datalag datalag = new();
-    public static EventManager events = new EventManager();
-    
+    public static RunRepository RunRepository = new();
+	public static EventManager events = new EventManager();
+
     //Metoder, indhold
     static void Main(string[] args)
     {
@@ -34,7 +34,7 @@ class Game
         Console.WriteLine("Skriv '2' for at loade et eksisterende spil.");
         string? valg = Console.ReadLine();
 
-        var saves = datalag.GetUnfinishedRuns();
+        var saves = RunRepository.GetUnfinishedRuns();
 
         if (valg == "2" && saves.Count > 0)
         {
@@ -57,8 +57,8 @@ class Game
             return false;
         }
 
-        context.RunId = datalag.StartRun(context.StartupName, context.NameColor);
-        datalag.SaveRun(context);
+        context.RunId = RunRepository.StartRun(context.StartupName, context.NameColor);
+        RunRepository.SaveRun(context);
         return true;
     }
 
@@ -83,7 +83,7 @@ class Game
             Console.WriteLine("Det id findes ikke, prøv igen.");
         }
 
-        if (!datalag.LoadRun(id, context, world))
+        if (!RunRepository.LoadRun(id, context, world))
         {
             Console.WriteLine("Spil nr. " + id + " kan ikke indlæses. Starter et nyt.");
             return NewGame();
@@ -126,7 +126,7 @@ class Game
         }
         finally
         {
-            datalag.EndRun(context, ending);
+            RunRepository.EndRun(context, ending);
         }
 
         if (ending == "quit")
@@ -138,6 +138,12 @@ class Game
 
     static void HandleCommand(string command, string[] parameters)
     {
+        if (int.TryParse(command, out int choice))
+        {
+            ChooseExit(choice);
+            return;
+        }
+
         switch (command)
         {
             case "exit":
@@ -152,8 +158,6 @@ class Game
                 context.GetCurrent().Welcome(context);
                 break;
 
-            //TODO: Skal vi have en kommando med forklaring af spillets "formål" i stedet for goal
-
             case "ring":
                 if (context.CallInvestor())
                 {
@@ -167,39 +171,46 @@ class Game
                 break;
 
             case "vælg":
-                Console.Clear();
                 if (parameters.Length != 1 || !int.TryParse(parameters[0], out int number))
                 {
+                    Console.Clear();
                     context.GetCurrent().Welcome(context);
                     Console.WriteLine("Skriv fx 'vælg 1'.");
                     break;
                 }
 
-                List<string> exits = context.GetCurrent().GetExits();
-                if (number >= 1 && number <= exits.Count)
-                {
-                    context.AddToRoute(number);
-                    context.Transition(exits[number - 1]);
-                }
-                else
-                {
-                    context.GetCurrent().Welcome(context);
-                    Console.WriteLine("Det valg findes ikke.");
-                }
-
+                ChooseExit(number);
                 break;
+
             case "hjælp":
             case "help":
-                Console.WriteLine(" - vælg                Følg et valg");
-                Console.WriteLine(" - status              Vis nuværende placering i spillet");
-                Console.WriteLine(" - ring                Øg din kapital med 20 mønter (max. 3x)");
-                Console.WriteLine(" - help/hjælp          Vis kommandoer");
-                Console.WriteLine(" - exit/quit/bye/luk   Luk programmet");
+                Console.WriteLine(" - 1/2/3 eller vælg [1/2/3]  Følg et valg");
+                Console.WriteLine(" - status                    Vis nuværende placering i spillet");
+                Console.WriteLine(" - ring                      Øg din kapital med 20 mønter (max. 3x)");
+                Console.WriteLine(" - help/hjælp                Vis kommandoer");
+                Console.WriteLine(" - exit/quit/bye/luk         Luk programmet");
                 break;
+
             default:
                 Console.WriteLine("Oh nej, den kommando: '" + command +
                                   "' er ikke registreret. Skriv help/hjælp for flere detaljer.");
                 break;
+        }
+    }
+
+    static void ChooseExit(int number)
+    {
+        Console.Clear();
+        List<string> exits = context.GetCurrent().GetExits();
+        if (number >= 1 && number <= exits.Count)
+        {
+            context.AddToRoute(number);
+            context.Transition(exits[number - 1]);
+        }
+        else
+        {
+            context.GetCurrent().Welcome(context);
+            Console.WriteLine("Det valg findes ikke.");
         }
     }
 

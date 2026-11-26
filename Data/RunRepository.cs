@@ -5,13 +5,13 @@ using cs.Environment;
 
 namespace cs.Data;
 
-class Datalag
+class RunRepository
 {
     //Felter
     const string connectionString = "Data Source=database.db";
 
     //Constructor
-    public Datalag()
+    public RunRepository()
     {
         using var connection = OpenConnection();
         var command = connection.CreateCommand();
