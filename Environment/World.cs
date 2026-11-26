@@ -28,15 +28,15 @@ class World
         investorCrowdfunding.SetLore(Path.Combine("1st-day", "investor-crowdfunding.txt"));
 
         Space officeRundown = AddSpace("Slidt kontor");
-        officeRundown.SetEffect(-15, -5, 0);
+        officeRundown.SetEffect(-25, -5, 0);
         officeRundown.SetLore(Path.Combine("1st-day", "office-rundown.txt"));
 
         Space officeGarage = AddSpace("Mors garage");
-        officeGarage.SetEffect(-5, -8, 0);
+        officeGarage.SetEffect(0, 0, 1);
         officeGarage.SetLore(Path.Combine("1st-day", "office-garage.txt"));
 
         Space officeFancy = AddSpace("Fancy kontor");
-        officeFancy.SetEffect(-35, 7, 0);
+        officeFancy.SetEffect(-38, 7, 0);
         officeFancy.SetLore(Path.Combine("1st-day", "office-fancy.txt"));
 
         Space office1 = AddSpace("Kontor (dag 1)");
@@ -44,39 +44,39 @@ class World
 
         // RUM DAG 2
         Space cacaoCertified = AddSpace("Certificeret kakao");
-        cacaoCertified.SetEffect(30, 30, 0);
+        cacaoCertified.SetEffect(-35, 20, 40);
         cacaoCertified.SetLore(Path.Combine("2nd-day", "cacao-certified.txt"));
 
         Space cacaoEthicallySourced = AddSpace("Direkte handel med producent");
-        cacaoEthicallySourced.SetEffect(30, 30, 0);
+        cacaoEthicallySourced.SetEffect(-23, 10, 20);
         cacaoEthicallySourced.SetLore(Path.Combine("2nd-day", "cacao-ethically-sourced.txt"));
 
         Space cacaoConventionallySourced = AddSpace("Multinational koncern");
-        cacaoConventionallySourced.SetEffect(30, 30, 0);
+        cacaoConventionallySourced.SetEffect(20, -10, -15);
         cacaoConventionallySourced.SetLore(Path.Combine("2nd-day", "cacao-conventionally-sourced.txt"));
 
         Space palmOilFree = AddSpace("Fri for palmeolie");
-        palmOilFree.SetEffect(30, 30, 0);
+        palmOilFree.SetEffect(-27, 20, 25);
         palmOilFree.SetLore(Path.Combine("2nd-day", "palm-oil-free.txt"));
 
         Space palmOilCertified = AddSpace("Certificeret palmeolie");
-        palmOilCertified.SetEffect(30, 30, 0);
+        palmOilCertified.SetEffect(-15, 15, 15);
         palmOilCertified.SetLore(Path.Combine("2nd-day", "palm-oil-certified.txt"));
 
         Space palmOilSourceUnknown = AddSpace("Palmeolie med ukendt oprindelse");
-        palmOilSourceUnknown.SetEffect(30, 30, 0);
+        palmOilSourceUnknown.SetEffect(10, -10, -10);
         palmOilSourceUnknown.SetLore(Path.Combine("2nd-day", "palm-oil-source-unknown.txt"));
 
         Space packagingPlastic = AddSpace("Emballage plastik");
-        packagingPlastic.SetEffect(30, 30, 0);
+        packagingPlastic.SetEffect(10, -10, -15);
         packagingPlastic.SetLore(Path.Combine("2nd-day", "packaging-plastic.txt"));
 
         Space packagingPaper = AddSpace("Emballage papir");
-        packagingPaper.SetEffect(30, 30, 0);
+        packagingPaper.SetEffect(-17, 10, 10);
         packagingPaper.SetLore(Path.Combine("2nd-day", "packaging-paper.txt"));
 
         Space packagingCompostable = AddSpace("Emballage komposterbar");
-        packagingCompostable.SetEffect(30, 30, 0);
+        packagingCompostable.SetEffect(-23, 15, 5);
         packagingCompostable.SetLore(Path.Combine("2nd-day", "packaging-compostable.txt"));
 
         Space office2 = AddSpace("Kontor (dag 2)");
@@ -84,27 +84,27 @@ class World
 
         // RUM DAG 3
         Space distributionSupermarket = AddSpace("Supermarkedskæde");
-        distributionSupermarket.SetEffect(30, 30, 0);
+        distributionSupermarket.SetEffect(10, 10, 0);
         distributionSupermarket.SetLore(Path.Combine("3rd-day", "distribution-supermarket.txt"));
 
         Space distributionWebshop = AddSpace("Webshop");
-        distributionWebshop.SetEffect(30, 30, 0);
+        distributionWebshop.SetEffect(-20, 0, 0);
         distributionWebshop.SetLore(Path.Combine("3rd-day", "distribution-webshop.txt"));
 
         Space distributionBoutique = AddSpace("Specialbutik");
-        distributionBoutique.SetEffect(30, 30, 0);
+        distributionBoutique.SetEffect(-25, 20, 0);
         distributionBoutique.SetLore(Path.Combine("3rd-day", "distribution-boutique.txt"));
 
         Space marketingSome = AddSpace("Sociale medier");
-        marketingSome.SetEffect(30, 30, 0);
+        marketingSome.SetEffect(-7, 10, 0);
         marketingSome.SetLore(Path.Combine("3rd-day", "marketing-some.txt"));
 
         Space marketingCacao = AddSpace("Storytelling om kakaobønderne");
-        marketingCacao.SetEffect(30, 30, 0);
+        marketingCacao.SetEffect(-15, 0, 50);
         marketingCacao.SetLore(Path.Combine("3rd-day", "marketing-cacao.txt"));
 
         Space marketingResponsibility = AddSpace("Storytelling om ansvarlig handel");
-        marketingResponsibility.SetEffect(30, 30, 0);
+        marketingResponsibility.SetEffect(-11, 25, 15);
         marketingResponsibility.SetLore(Path.Combine("3rd-day", "marketing-responsibility.txt"));
 
         Space office3 = AddSpace("Kontor (dag 3)");

@@ -12,6 +12,7 @@ class Game
     static World world = new();
     static Context context = new(world.GetEntry());
     public static RunRepository RunRepository = new();
+	public static EventManager events = new EventManager();
 
     //Metoder, indhold
     static void Main(string[] args)

@@ -70,6 +70,7 @@ public class Context
         current = next;
         current.ApplyEffect(this);
         current.Welcome(this);
+        Game.events.CheckEvents(this);
         if (current is EndSpace)
         {
             MakeDone();

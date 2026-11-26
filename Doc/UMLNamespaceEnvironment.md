@@ -21,7 +21,8 @@ direction TB
             +FollowEdge(string direction) Space
             +GetExits() List~string~
             +ApplyEffect(Context context) void
-            ~Welcome(Context context) void
+            ~Welcome(Context context) void 
+            note "~ Er symbolet for package som betyder metoden er internal "
         }
 
         class SpaceEffect {
