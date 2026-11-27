@@ -80,7 +80,7 @@ class Game
                 break;
             }
 
-            Console.WriteLine("Det id findes ikke, prøv igen.");
+            Console.WriteLine("Det valg findes ikke. Skriv fx 'vælg 1'.");
         }
 
         if (!RunRepository.LoadRun(id, context, world))
@@ -132,12 +132,20 @@ class Game
         if (ending == "quit")
         {
             Console.WriteLine("Dit spil er gemt som nr. " + context.RunId);
-            Console.WriteLine("Skriv '2' næste gang for at spille videre.");
+            Console.WriteLine("Skriv '2' og derefter '" + context.RunId + "', for at spille videre næste gang");
         }
     }
 
     static void HandleCommand(string command, string[] parameters)
     {
+        if (command == "")
+        {
+            if (context.GetCurrent().GetExits().Count == 1)
+            {
+                ChooseExit(1);
+            }
+            return;
+        }
         if (int.TryParse(command, out int choice))
         {
             ChooseExit(choice);
@@ -173,8 +181,6 @@ class Game
             case "vælg":
                 if (parameters.Length != 1 || !int.TryParse(parameters[0], out int number))
                 {
-                    Console.Clear();
-                    context.GetCurrent().Welcome(context);
                     Console.WriteLine("Skriv fx 'vælg 1'.");
                     break;
                 }
@@ -200,17 +206,16 @@ class Game
 
     static void ChooseExit(int number)
     {
-        Console.Clear();
         List<string> exits = context.GetCurrent().GetExits();
         if (number >= 1 && number <= exits.Count)
         {
+            Console.Clear();
             context.AddToRoute(number);
             context.Transition(exits[number - 1]);
         }
         else
         {
-            context.GetCurrent().Welcome(context);
-            Console.WriteLine("Det valg findes ikke.");
+            Console.WriteLine("Det valg findes ikke. Prøv igen.");
         }
     }
 
