@@ -120,6 +120,15 @@ public class Space : Node
         Console.WriteLine(new string('-', 52));
 
         List<string> exits = GetExits();
+        if (exits.Count == 1)
+        {
+            Space next = FollowEdge(exits[0]);
+            next.ShowLore();
+            Console.WriteLine();
+            Console.WriteLine("Tryk 'Enter' for at fortsætte.");
+            return;
+        }
+        
         Console.WriteLine("Du har mulighed for at vælge:");
         for (int i = 0; i < exits.Count; i++)
         {

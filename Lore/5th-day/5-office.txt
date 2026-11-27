@@ -1,4 +1,6 @@
 
+Dag 5:
+
 Din telefonen ringer...
 
 Denne gang er det en journalist fra en stor avis. 
@@ -7,5 +9,3 @@ og din startup er med i den.
 
 "Jeg har været i kontakt med folk, der kender jeres leverandørkæde. 
 Har I en kommentar?"
-
-Skriv '1', når du er klar til at vælge.

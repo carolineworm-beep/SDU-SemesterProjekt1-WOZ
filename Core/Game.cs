@@ -138,6 +138,14 @@ class Game
 
     static void HandleCommand(string command, string[] parameters)
     {
+        if (command == "")
+        {
+            if (context.GetCurrent().GetExits().Count == 1)
+            {
+                ChooseExit(1);
+            }
+            return;
+        }
         if (int.TryParse(command, out int choice))
         {
             ChooseExit(choice);
