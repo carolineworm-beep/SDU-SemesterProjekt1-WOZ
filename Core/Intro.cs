@@ -1,7 +1,7 @@
 ﻿using cs.Utils;
 
 namespace cs.Core;
-//TODO: Rette så teksten bliver spyttet ud
+
 public static class Intro
 {
     //Metoder, intro
