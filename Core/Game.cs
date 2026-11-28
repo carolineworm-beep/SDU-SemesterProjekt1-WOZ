@@ -213,10 +213,9 @@ class Game
             Console.Clear();
             context.AddToRoute(number);
             string currentRoute = context.GetRoute();
-            startupColor.SetStartupColor(currentRoute);
-            // if (currentRoute.Length == 5) {
-            //     startupColor.SetStartupColor(currentRoute);
-            // }
+            if (currentRoute.Length == 7) {
+                startupColor.SetStartupColor(currentRoute);
+            }
             context.Transition(exits[number - 1]);
         }
         else
