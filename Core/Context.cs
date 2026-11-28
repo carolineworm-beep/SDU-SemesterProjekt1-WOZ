@@ -64,6 +64,8 @@ public class Context
 
     public void AddToRoute(int number) => Route += number;
 
+    public string GetRoute() => Route;
+
     public void Transition(string direction)
     {
         Space next = current.FollowEdge(direction);

@@ -19,13 +19,13 @@ class World
         investorConglomerate.SetEffect(50, 0, 0);
         investorConglomerate.SetLore(Path.Combine("1st-day", "investor-conglomerate.txt"));
         Space investorFamily = AddSpace("Mor og Far");
-        investorFamily.SetEffect(15, 0, 0);
+        investorFamily.SetEffect(10, 10, 0);
         investorFamily.SetLore(Path.Combine("1st-day", "investor-family.txt"));
         Space investorCrowdfunding = AddSpace("Crowdfunding");
         investorCrowdfunding.SetEffect(30, 30, 0);
         investorCrowdfunding.SetLore(Path.Combine("1st-day", "investor-crowdfunding.txt"));
         Space officeRundown = AddSpace("Slidt kontor");
-        officeRundown.SetEffect(-25, -5, 0);
+        officeRundown.SetEffect(-25, 5, 0);
         officeRundown.SetLore(Path.Combine("1st-day", "office-rundown.txt"));
         Space officeGarage = AddSpace("Mors garage");
         officeGarage.SetEffect(0, 0, 1);
