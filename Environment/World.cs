@@ -15,25 +15,26 @@ class World
     {
         // RUM DAG 1
         start = AddSpace("Start");
-        Space bankInvestor = AddSpace("Investor");
-        bankInvestor.SetEffect(50, 0, 0);
-
-        Space bankMorOgFar = AddSpace("Mor og Far");
-        bankMorOgFar.SetEffect(10, 10, 0);
-
-        Space bankCrowdfunding = AddSpace("Crowdfunding");
-        bankCrowdfunding.SetEffect(30, 30, 0);
-
-        Space kontorSlidt = AddSpace("Slidt kontor");
-        kontorSlidt.SetEffect(-25, +5, 0);
-
-        Space kontorGarage = AddSpace("Mors garage");
-        kontorGarage.SetEffect(0, 0, 1);
-
-        Space kontorFancy = AddSpace("Fancy kontor");
-        kontorFancy.SetEffect(-38, 7, 0);
-
-        Space kontor2 = AddSpace("Kontor (dag 2)");
+        Space investorConglomerate = AddSpace("Investor");
+        investorConglomerate.SetEffect(50, 0, 0);
+        investorConglomerate.SetLore(Path.Combine("1st-day", "investor-conglomerate.txt"));
+        Space investorFamily = AddSpace("Mor og Far");
+        investorFamily.SetEffect(10, 10, 0);
+        investorFamily.SetLore(Path.Combine("1st-day", "investor-family.txt"));
+        Space investorCrowdfunding = AddSpace("Crowdfunding");
+        investorCrowdfunding.SetEffect(30, 30, 0);
+        investorCrowdfunding.SetLore(Path.Combine("1st-day", "investor-crowdfunding.txt"));
+        Space officeRundown = AddSpace("Slidt kontor");
+        officeRundown.SetEffect(-25, 5, 0);
+        officeRundown.SetLore(Path.Combine("1st-day", "office-rundown.txt"));
+        Space officeGarage = AddSpace("Mors garage");
+        officeGarage.SetEffect(0, 0, 1);
+        officeGarage.SetLore(Path.Combine("1st-day", "office-garage.txt"));
+        Space officeFancy = AddSpace("Fancy kontor");
+        officeFancy.SetEffect(-38, 7, 0);
+        officeFancy.SetLore(Path.Combine("1st-day", "office-fancy.txt"));
+        Space office1 = AddSpace("Kontor (dag 1)");
+        office1.SetLore(Path.Combine("1st-day", "1-office.txt"));
 
         // RUM DAG 2
         Space cacaoCertified = AddSpace("Certificeret kakao");
@@ -67,29 +68,6 @@ class World
         office2.SetLore(Path.Combine("2nd-day", "2-office.txt"));
 
         // RUM DAG 3
-<<<<<<< HEAD
-        // TODO: Ændre dag 3, så den matcher Lore
-        Space salgskanalSupermarked = AddSpace("Supermarkedskæde");
-        salgskanalSupermarked.SetEffect(10, 10, 0);
-        
-        Space salgskanalWebshop = AddSpace("Webshop");
-        salgskanalWebshop.SetEffect(-20, 0, 0);
-        
-        Space salgskanalSpecialbutik = AddSpace("Specialbutik");
-        salgskanalSpecialbutik.SetEffect(-25, 20, 0);
-        
-        Space marketingSoMe = AddSpace("Sociale medier");
-        marketingSoMe.SetEffect(-7, 10, 0);
-        
-        Space marketingStoryKakao = AddSpace("Storytelling om kakaobønderne");
-        marketingStoryKakao.SetEffect(-15, 50, 0);
-        
-        Space marketingStoryHandel = AddSpace("Storytelling om ansvarlig handel");
-        marketingStoryHandel.SetEffect(-11, 25, 15);
-        
-        Space kontor4 = AddSpace("Kontor (dag 4)");
-        
-=======
         Space distributionSupermarket = AddSpace("Supermarkedskæde");
         distributionSupermarket.SetEffect(10, 10, 0);
         distributionSupermarket.SetLore(Path.Combine("3rd-day", "distribution-supermarket.txt"));
@@ -110,7 +88,6 @@ class World
         marketingResponsibility.SetLore(Path.Combine("3rd-day", "marketing-responsibility.txt"));
         Space office3 = AddSpace("Kontor (dag 3)");
         office3.SetLore(Path.Combine("3rd-day", "3-office.txt"));
->>>>>>> 4bf7003e484311c990a94a4eee09a9829cd38152
 
         // RUM DAG 4
         Space experienceGood = AddSpace("Experience good");

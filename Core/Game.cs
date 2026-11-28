@@ -13,6 +13,7 @@ class Game
     static Context context = new(world.GetEntry());
     public static RunRepository RunRepository = new();
 	public static EventManager events = new EventManager();
+	public static StartupColorHandler startupColor = new StartupColorHandler();
 
     //Metoder, indhold
     static void Main(string[] args)
@@ -211,6 +212,11 @@ class Game
         {
             Console.Clear();
             context.AddToRoute(number);
+            string currentRoute = context.GetRoute();
+            startupColor.SetStartupColor(currentRoute);
+            // if (currentRoute.Length == 5) {
+            //     startupColor.SetStartupColor(currentRoute);
+            // }
             context.Transition(exits[number - 1]);
         }
         else
