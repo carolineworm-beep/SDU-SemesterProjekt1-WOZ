@@ -36,8 +36,17 @@ public class Space : Node
     //Metoder, bevægelse
     public override Space FollowEdge(string direction) => (Space)base.FollowEdge(direction);
 
-    public List<string> GetExits() => edges.Keys.ToList();
-
+    //public List<string> GetExits() => edges.Keys.ToList();
+    public Dictionary<int, string> GetExits()
+        {
+            Dictionary<int, string> exits = new();
+            foreach (var edge in edges)
+            {
+                exits.Add(edge.Value.Number, edge.Key);
+            }
+            return exits;
+        }
+        
     public void ApplyEffect(Context context)
     {
         context.ChangeStat(Stat.Kapital, effect.KapitalÆndring);
@@ -119,7 +128,7 @@ public class Space : Node
         // end box
         Console.WriteLine(new string('-', 52));
 
-        List<string> exits = GetExits();
+        /*List<string> exits = GetExits();
         if (exits.Count == 1)
         {
             Space next = FollowEdge(exits[0]);
@@ -138,8 +147,30 @@ public class Space : Node
             next.ShowLore();
             Console.WriteLine();
         }
-    }
-
+    }*/
+    // end box
+            Console.WriteLine(new string('-', 52));
+    
+            Dictionary<int, string> exits = GetExits();
+            if (exits.Count == 1)
+            {
+                Space next = FollowEdge(exits.Values.First());
+                next.ShowLore();
+                Console.WriteLine();
+                Console.WriteLine("Tryk 'Enter' for at fortsætte.");
+                return;
+            }
+            
+            Console.WriteLine("Du har mulighed for at vælge:");
+            foreach (var exit in exits.OrderBy(e => e.Key))
+            {
+                Console.WriteLine(" " + exit.Key + ". " + exit.Value);
+    
+                Space next = FollowEdge(exit.Value);
+                next.ShowLore();
+                Console.WriteLine();
+            }
+        }
     //Typer
     struct SpaceEffect
     {

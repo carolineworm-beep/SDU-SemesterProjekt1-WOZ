@@ -139,7 +139,7 @@ class Game
 
     static void HandleCommand(string command, string[] parameters)
     {
-        if (command == "")
+        /*if (command == "")
         {
             if (context.GetCurrent().GetExits().Count == 1)
             {
@@ -151,8 +151,17 @@ class Game
         {
             ChooseExit(choice);
             return;
+        }*/
+        if (command == "")
+        {
+            var exits = context.GetCurrent().GetExits();
+            if (exits.Count == 1)
+            {
+                ChooseExit(exits.Keys.First());
+            }
+            return;
         }
-
+        
         switch (command)
         {
             case "exit":
@@ -205,7 +214,7 @@ class Game
         }
     }
 
-    static void ChooseExit(int number)
+    /*static void ChooseExit(int number)
     {
         List<string> exits = context.GetCurrent().GetExits();
         if (number >= 1 && number <= exits.Count)
@@ -222,7 +231,29 @@ class Game
         {
             Console.WriteLine("Det valg findes ikke. Prøv igen.");
         }
-    }
+        }*/
+
+        static void ChooseExit(int number)
+        {
+            Dictionary<int, string> exits = context.GetCurrent().GetExits();
+            if (exits.ContainsKey(number))
+            {
+                Console.Clear();
+                context.AddToRoute(number);
+                string currentRoute = context.GetRoute();
+                context.Transition(exits[number]);
+
+                Console.WriteLine($"[DEBUG] ChooseExit -> Route: '{currentRoute}' (Length: {currentRoute.Length})");
+                if (currentRoute.Length == 7)
+                {
+                    startupColor.SetStartupColor(currentRoute);
+                }
+            }
+            else
+            {
+                Console.WriteLine("Det valg findes ikke. Prøv igen.");
+            }
+        }
 
     static string[] GetParameters(string[] input)
     {

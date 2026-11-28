@@ -6,7 +6,7 @@ public abstract class Node
 {
     //Felter
     string name;
-    protected Dictionary<string, Node> edges = new();
+    protected Dictionary<string, (int Number, Node Neighbor)> edges = new();
 
     //Constructor
     public Node(string name)
@@ -18,10 +18,10 @@ public abstract class Node
     public string GetName() => name;
 
     //Metoder, opbygning af verden
-    public void AddEdge(string direction, Node neighbor) => edges.Add(direction, neighbor);
+    public void AddEdge(int number, string direction, Node neighbor) => edges.Add(direction, (number, neighbor));
 
     //Metoder, bevægelse
     //Kalderen skal sikre at retningen findes, fx ved at bruge en retning fra Space.GetExits()
     //Findes retningen ikke, kaster edges[direction] en KeyNotFoundException
-    public virtual Node FollowEdge(string direction) => edges[direction];
+    public virtual Node FollowEdge(string direction) => edges[direction].Neighbor;
 }

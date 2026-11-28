@@ -1,5 +1,4 @@
-
-
+//skal der stå noget med using og namespace her, eller er vi good?
 public class StartupColorHandler {
     private StartupColor currentColor = StartupColor.Ukendt;
     // de tre tal referere til lev, pro og emb i din route (i rækkefølge)
@@ -28,7 +27,7 @@ public class StartupColorHandler {
             "322",
             "331",
         }
-    };
+    };/*
     public bool SetStartupColor(string route) {
         // Hvis False, så er spiller ikke nået langt nok (Ikke færdig med dag 2)
         // Hvis True, så er StartupColor sat
@@ -43,8 +42,34 @@ public class StartupColorHandler {
                 }
             }
         }
-        return false;
-    }
+        return false;*/
+        public bool SetStartupColor(string route) {
+                Console.WriteLine($"[DEBUG] SetStartupColor started. route = '{route}'");
+                // Hvis False, så er spiller ikke nået langt nok (Ikke færdig med dag 2)
+                // Hvis True, så er StartupColor sat
+                Console.WriteLine($"[DEBUG] Checking route.Length ({route.Length}) < 7");
+                if (route.Length < 7) { 
+                    Console.WriteLine($"[DEBUG] route.Length ({route.Length}) is < 7. Returning false.");
+                    return false;
+                }
+                Console.WriteLine($"[DEBUG] route.Substring(4, 3) = '{route.Substring(4, 3)}'");
+                Console.WriteLine($"[DEBUG] Starting outer loop. colorLists.Count = {colorLists.Count}");
+                for (int i = 0 ; i <= colorLists.Count - 1; i++) {
+                    Console.WriteLine($"[DEBUG] Outer loop i = {i} ({(StartupColor)i}), count = {colorLists[i].Count}");
+                    foreach (string profile in colorLists[i]) {
+                        Console.WriteLine($"[DEBUG] Comparing '{route.Substring(4, 3)}' == '{profile}'");
+                        if (route.Substring(4, 3) == profile) {
+                            currentColor = (StartupColor)i;
+                            Console.WriteLine($"[DEBUG] Match found! currentColor = {currentColor} ({i}). Returning true.");
+                            return true;
+                        }
+                    }
+                }
+                Console.WriteLine($"[DEBUG] No match found for '{route.Substring(4, 3)}'. Returning false.");
+                return false;
+            }
+
+            
     public StartupColor GetStartupColor() {
         return currentColor;
     }
