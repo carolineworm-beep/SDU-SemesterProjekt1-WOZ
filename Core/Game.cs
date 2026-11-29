@@ -207,7 +207,6 @@ class Game
             Console.Clear();
             context.AddToRoute(number);
             string currentRoute = context.GetRoute();
-            context.Transition(exits[number]);
             
             // Debug kode, hvis vi skal tjekke om route ser rigtig ud
             // Console.WriteLine($"[DEBUG] ChooseExit -> Route: '{currentRoute}' (Length: {currentRoute.Length})");
@@ -217,6 +216,7 @@ class Game
                     startupColor.StartupColorEdges(world);
                 }
             }
+            context.Transition(exits[number]);
         } 
         else
         {
