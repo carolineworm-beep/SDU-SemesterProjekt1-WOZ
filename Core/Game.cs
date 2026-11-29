@@ -210,7 +210,7 @@ class Game
             string currentRoute = context.GetRoute();
             
             // Debug kode, hvis vi skal tjekke om route ser rigtig ud
-            Console.WriteLine($"[DEBUG] ChooseExit -> Route: '{currentRoute}' (Length: {currentRoute.Length})");
+            // Console.WriteLine($"[DEBUG] ChooseExit -> Route: '{currentRoute}' (Length: {currentRoute.Length})");
             if (currentRoute.Length == 7) {
                 if (startupColor.SetStartupColor(currentRoute))
                 {
