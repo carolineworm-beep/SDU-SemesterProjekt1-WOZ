@@ -1,4 +1,10 @@
 //skal der stå noget med using og namespace her, eller er vi good?
+using System;
+using System.Collections.Generic;
+
+namespace cs.Environment;
+
+
 public class StartupColorHandler {
     private StartupColor currentColor = StartupColor.Ukendt;
     // de tre tal referere til lev, pro og emb i din route (i rækkefølge)
@@ -47,6 +53,46 @@ public class StartupColorHandler {
             
     public StartupColor GetStartupColor() {
         return currentColor;
+    }
+
+    public void StartupColorEdges(World world) {
+        //Henter Spacene til metoden
+        Space distributionSupermarket = world.GetSpace("Supermarkedskæde");
+        Space distributionWebshop = world.GetSpace("Webshop");
+        Space distributionBoutique = world.GetSpace("Specialbutik");
+        
+        Space marketingSome = world.GetSpace("Sociale medier");
+        Space marketingCacao = world.GetSpace("Storytelling om kakaobønderne");
+        Space marketingResponsibility = world.GetSpace("Storytelling om ansvarlig handel");
+        
+        switch (currentColor) {
+            case StartupColor.Grøn:
+                // Dag 3
+                distributionSupermarket.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionSupermarket.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
+                distributionWebshop.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionWebshop.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
+                distributionWebshop.AddEdge(3, "Ansvarlig-handel-storytelling", marketingResponsibility);
+                distributionBoutique.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionBoutique.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
+                distributionBoutique.AddEdge(3, "Ansvarlig-handel-storytelling", marketingResponsibility);
+                break;
+            case StartupColor.Gul:
+                // Dag 3
+                distributionSupermarket.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionSupermarket.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
+                distributionWebshop.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionWebshop.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
+                distributionBoutique.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionBoutique.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
+                break;
+            case StartupColor.Rød:
+                // Dag 3
+                distributionSupermarket.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionWebshop.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionBoutique.AddEdge(1, "Sociale-medier", marketingSome);
+                break;
+        }
     }
 }
 

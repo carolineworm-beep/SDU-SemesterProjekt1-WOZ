@@ -3,8 +3,8 @@
 using System.Diagnostics.CodeAnalysis;
 
 namespace cs.Environment;
-
-class World
+// Har gjort den public til StartupColorHandler, føles lowkey ulovligt
+public class World
 {
     //Felter
     Dictionary<string, Space> spaces = new();
@@ -167,7 +167,9 @@ class World
         office3.AddEdge(1, "Supermarkedskæde", distributionSupermarket);
         office3.AddEdge(2, "Webshop", distributionWebshop);
         office3.AddEdge(3, "Specialbutik", distributionBoutique);
-        distributionSupermarket.AddEdge(1, "Sociale-medier", marketingSome);
+
+        //rykket til StartupColorHandler
+        /*distributionSupermarket.AddEdge(1, "Sociale-medier", marketingSome);
         distributionSupermarket.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
         distributionWebshop.AddEdge(1, "Sociale-medier", marketingSome);
         distributionWebshop.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
@@ -175,6 +177,7 @@ class World
         distributionBoutique.AddEdge(1, "Sociale-medier", marketingSome);
         distributionBoutique.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
         distributionBoutique.AddEdge(3, "Ansvarlig-handel-storytelling", marketingResponsibility);
+        */
         marketingSome.AddEdge(1, "Besøg din kakaoplantage", office4);
         marketingCacao.AddEdge(1, "Besøg din kakaoplantage", office4);
         marketingResponsibility.AddEdge(1, "Besøg din kakaoplantage", office4);
@@ -186,15 +189,15 @@ class World
         experienceGood.AddEdge(1, "Investér i lokalsamfundet", consequenceSocialInvestment);
         experienceGood.AddEdge(2, "Gør intet nyt", consequenceNon);
         experienceGood.AddEdge(3, "Gå tilbage i tiden og ændr dine valg", consequenceStartOver);
-        experienceBad.AddEdge(1, "Investér i lokalsamfundet", consequenceSocialInvestment);
-        experienceBad.AddEdge(2, "Gør intet nyt", consequenceNon);
-        experienceBad.AddEdge(3, "Gå tilbage i tiden og ændr dine valg", consequenceStartOver);
         experienceMid.AddEdge(1, "Investér i lokalsamfundet", consequenceSocialInvestment);
         experienceMid.AddEdge(2, "Gør intet nyt", consequenceNon);
         experienceMid.AddEdge(3, "Gå tilbage i tiden og ændr dine valg", consequenceStartOver);
-        consequenceStartOver.AddEdge(1, "Du har valgt at starte forfra", start);
-        consequenceSocialInvestment.AddEdge(1, "Din startup undersøges", office5);
+        experienceBad.AddEdge(1, "Investér i lokalsamfundet", consequenceSocialInvestment);
+        experienceBad.AddEdge(2, "Gør intet nyt", consequenceNon);
+        experienceBad.AddEdge(3, "Gå tilbage i tiden og ændr dine valg", consequenceStartOver);
         consequenceNon.AddEdge(1, "Din startup undersøges", office5);
+        consequenceSocialInvestment.AddEdge(1, "Din startup undersøges", office5);
+        consequenceStartOver.AddEdge(1, "Du har valgt at starte forfra", start);
 
         // Edges DAG 5
         office5.AddEdge(1, "CSR og åbenhed", journalistFullTransparency);
@@ -207,6 +210,7 @@ class World
 
     //Metoder, information
     public Space GetEntry() => start;
+    public Space GetSpace(string name) => spaces[name];
     public bool TryGetSpace(string name, [NotNullWhen(true)] out Space? room) => spaces.TryGetValue(name, out room);
 
     //Metoder, opbygning af verden

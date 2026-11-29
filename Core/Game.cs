@@ -212,7 +212,10 @@ class Game
             // Debug kode, hvis vi skal tjekke om route ser rigtig ud
             // Console.WriteLine($"[DEBUG] ChooseExit -> Route: '{currentRoute}' (Length: {currentRoute.Length})");
             if (currentRoute.Length == 7) {
-                startupColor.SetStartupColor(currentRoute);
+                if (startupColor.SetStartupColor(currentRoute))
+                {
+                    startupColor.StartupColorEdges(world);
+                }
             }
         } 
         else
