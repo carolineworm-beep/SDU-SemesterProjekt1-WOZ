@@ -183,9 +183,12 @@ public class World
         marketingResponsibility.AddEdge(1, "Besøg din kakaoplantage", office4);
 
         // Edges DAG 4
+        // Rykket til StartupColorHandler
+        /*
         office4.AddEdge(1, "Besøg plantage god", experienceGood);
         office4.AddEdge(2, "Besøg på plantage mid", experienceMid);
         office4.AddEdge(3, "Besøg plantage dårlig", experienceBad);
+        */
         experienceGood.AddEdge(1, "Investér i lokalsamfundet", consequenceSocialInvestment);
         experienceGood.AddEdge(2, "Gør intet nyt", consequenceNon);
         experienceGood.AddEdge(3, "Gå tilbage i tiden og ændr dine valg", consequenceStartOver);

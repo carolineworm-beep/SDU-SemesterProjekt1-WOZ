@@ -57,6 +57,7 @@ public class StartupColorHandler {
 
     public void StartupColorEdges(World world) {
         //Henter Spacene til metoden
+        // Dag 3
         Space distributionSupermarket = world.GetSpace("Supermarkedskæde");
         Space distributionWebshop = world.GetSpace("Webshop");
         Space distributionBoutique = world.GetSpace("Specialbutik");
@@ -64,6 +65,13 @@ public class StartupColorHandler {
         Space marketingSome = world.GetSpace("Sociale medier");
         Space marketingCacao = world.GetSpace("Storytelling om kakaobønderne");
         Space marketingResponsibility = world.GetSpace("Storytelling om ansvarlig handel");
+
+        // Dag 4
+        Space office4 = world.GetSpace("Kontor (dag 4)");
+
+        Space experienceGood = world.GetSpace("Experience good");
+        Space experienceMid = world.GetSpace("Experience mid");
+        Space experienceBad = world.GetSpace("Experience bad");
         
         switch (currentColor) {
             case StartupColor.Grøn:
@@ -76,6 +84,9 @@ public class StartupColorHandler {
                 distributionBoutique.AddEdge(1, "Sociale-medier", marketingSome);
                 distributionBoutique.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
                 distributionBoutique.AddEdge(3, "Ansvarlig-handel-storytelling", marketingResponsibility);
+
+                // Dag 4
+                office4.AddEdge(1, "Besøg plantage god", experienceGood);
                 break;
             case StartupColor.Gul:
                 // Dag 3
@@ -85,12 +96,18 @@ public class StartupColorHandler {
                 distributionWebshop.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
                 distributionBoutique.AddEdge(1, "Sociale-medier", marketingSome);
                 distributionBoutique.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
+
+                // Dag 4
+                office4.AddEdge(2, "Besøg på plantage mid", experienceMid);
                 break;
             case StartupColor.Rød:
                 // Dag 3
                 distributionSupermarket.AddEdge(1, "Sociale-medier", marketingSome);
                 distributionWebshop.AddEdge(1, "Sociale-medier", marketingSome);
                 distributionBoutique.AddEdge(1, "Sociale-medier", marketingSome);
+
+                // Dag 4
+                office4.AddEdge(3, "Besøg plantage dårlig", experienceBad);
                 break;
         }
     }
