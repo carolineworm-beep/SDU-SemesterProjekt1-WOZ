@@ -132,10 +132,14 @@ public class Space : Node
         if (exits.Count == 1) {
             // Vælger den eneste mulighed, med den værdi den har og ikke bare sætter 1 foran
             Space next = FollowEdge(exits.Values.First());
-            next.ShowLore();
-            Console.WriteLine();
-            Console.WriteLine("Tryk 'Enter' for at fortsætte.");
-            return;
+            // Fordi Rød startupcolor kun har 1 mulighed ved promoveringsvalget
+            if (next.GetName() != "Sociale medier")
+            {
+                next.ShowLore();
+                Console.WriteLine();
+                Console.WriteLine("Tryk 'Enter' for at fortsætte.");
+                return;
+            }
         }
         
         Console.WriteLine("Du har mulighed for at vælge:");

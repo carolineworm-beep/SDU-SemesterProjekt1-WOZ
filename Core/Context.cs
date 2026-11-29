@@ -70,6 +70,15 @@ public class Context
     {
         Space next = current.FollowEdge(direction);
         current = next;
+
+        if (current.GetName() == "Start") 
+        {
+            Route = "";
+            Game.world = new World();
+            current = Game.world.GetEntry();
+            Game.startupColor = new StartupColorHandler();
+        }
+        
         current.ApplyEffect(this);
         current.Welcome(this);
         Game.events.CheckEvents(this);
