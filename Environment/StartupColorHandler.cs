@@ -27,7 +27,7 @@ public class StartupColorHandler {
             "322",
             "331",
         }
-    };/*
+    };
     public bool SetStartupColor(string route) {
         // Hvis False, så er spiller ikke nået langt nok (Ikke færdig med dag 2)
         // Hvis True, så er StartupColor sat
@@ -42,8 +42,10 @@ public class StartupColorHandler {
                 }
             }
         }
-        return false;*/
-        public bool SetStartupColor(string route) {
+        return false;
+    }
+        // Debug til at teste route og startupcolor
+        /*public bool SetStartupColor(string route) {
                 Console.WriteLine($"[DEBUG] SetStartupColor started. route = '{route}'");
                 // Hvis False, så er spiller ikke nået langt nok (Ikke færdig med dag 2)
                 // Hvis True, så er StartupColor sat
@@ -67,7 +69,7 @@ public class StartupColorHandler {
                 }
                 Console.WriteLine($"[DEBUG] No match found for '{route.Substring(4, 3)}'. Returning false.");
                 return false;
-            }
+                }*/
 
             
     public StartupColor GetStartupColor() {

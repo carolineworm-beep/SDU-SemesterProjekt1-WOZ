@@ -243,7 +243,7 @@ class Game
                 string currentRoute = context.GetRoute();
                 context.Transition(exits[number]);
 
-                Console.WriteLine($"[DEBUG] ChooseExit -> Route: '{currentRoute}' (Length: {currentRoute.Length})");
+                //Console.WriteLine($"[DEBUG] ChooseExit -> Route: '{currentRoute}' (Length: {currentRoute.Length})");
                 if (currentRoute.Length == 7)
                 {
                     startupColor.SetStartupColor(currentRoute);
