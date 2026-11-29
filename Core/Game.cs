@@ -139,19 +139,6 @@ class Game
 
     static void HandleCommand(string command, string[] parameters)
     {
-        /*if (command == "")
-        {
-            if (context.GetCurrent().GetExits().Count == 1)
-            {
-                ChooseExit(1);
-            }
-            return;
-        }
-        if (int.TryParse(command, out int choice))
-        {
-            ChooseExit(choice);
-            return;
-        }*/
         if (command == "")
         {
             var exits = context.GetCurrent().GetExits();
@@ -213,48 +200,26 @@ class Game
                 break;
         }
     }
-
-    /*static void ChooseExit(int number)
-    {
-        List<string> exits = context.GetCurrent().GetExits();
-        if (number >= 1 && number <= exits.Count)
-        {
+    
+    static void ChooseExit(int number) {
+        Dictionary<int, string> exits = context.GetCurrent().GetExits();
+        if (exits.ContainsKey(number)) {
             Console.Clear();
             context.AddToRoute(number);
             string currentRoute = context.GetRoute();
+            context.Transition(exits[number]);
+            
+            // Debug kode, hvis vi skal tjekke om route ser rigtig ud
+            // Console.WriteLine($"[DEBUG] ChooseExit -> Route: '{currentRoute}' (Length: {currentRoute.Length})");
             if (currentRoute.Length == 7) {
                 startupColor.SetStartupColor(currentRoute);
             }
-            context.Transition(exits[number - 1]);
-        }
+        } 
         else
         {
             Console.WriteLine("Det valg findes ikke. Prøv igen.");
         }
-        }*/
-
-        static void ChooseExit(int number)
-        {
-            Dictionary<int, string> exits = context.GetCurrent().GetExits();
-            if (exits.ContainsKey(number))
-            {
-                Console.Clear();
-                context.AddToRoute(number);
-                string currentRoute = context.GetRoute();
-                context.Transition(exits[number]);
-                
-                // Debug kode, hvis vi skal tjekke om route ser rigtig ud
-                // Console.WriteLine($"[DEBUG] ChooseExit -> Route: '{currentRoute}' (Length: {currentRoute.Length})");
-                if (currentRoute.Length == 7)
-                {
-                    startupColor.SetStartupColor(currentRoute);
-                }
-            }
-            else
-            {
-                Console.WriteLine("Det valg findes ikke. Prøv igen.");
-            }
-        }
+    }
 
     static string[] GetParameters(string[] input)
     {
