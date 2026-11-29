@@ -5,6 +5,8 @@ namespace cs.Environment;
 public abstract class Node
 {
     //Felter
+    // ínt number bruges til at give hver mulighed et fast tal, så route altid er korrekt
+
     string name;
     protected Dictionary<string, (int Number, Node Neighbor)> edges = new();
 
