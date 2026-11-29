@@ -11,7 +11,7 @@ public class StartupColorHandler {
             "122",
             "123",
             "212",
-            "123",
+            "213",
             "222",
             "223"
         },
