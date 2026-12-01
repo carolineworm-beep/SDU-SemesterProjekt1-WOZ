@@ -28,7 +28,7 @@ class RunRepository
           current_room TEXT,
           route TEXT,
           callAmount INTEGER,
-          startup_color TEXT
+          name_color TEXT
         );";
         command.ExecuteNonQuery();
     }
@@ -39,7 +39,7 @@ class RunRepository
         using var connection = OpenConnection();
         var command = connection.CreateCommand();
         command.CommandText = @"
-        INSERT INTO runs (startup_name, startup_color, started_at) VALUES ($name, $color, $time);
+        INSERT INTO runs (startup_name, name_color, started_at) VALUES ($name, $color, $time);
         SELECT last_insert_rowid();";
 
         //AddWithValue og parameteren beskytter mod SQL-injection
