@@ -9,7 +9,8 @@ namespace cs.Core;
 class Game
 {
     //Felter
-    static World world = new();
+    // Har gjort World world public til Transition
+    public static World world = new();
     static Context context = new(world.GetEntry());
     public static RunRepository RunRepository = new();
 	public static EventManager events = new EventManager();
@@ -141,18 +142,14 @@ class Game
     {
         if (command == "")
         {
-            if (context.GetCurrent().GetExits().Count == 1)
+            var exits = context.GetCurrent().GetExits();
+            if (exits.Count == 1)
             {
-                ChooseExit(1);
+                ChooseExit(exits.Keys.First());
             }
             return;
         }
-        if (int.TryParse(command, out int choice))
-        {
-            ChooseExit(choice);
-            return;
-        }
-
+        
         switch (command)
         {
             case "exit":
@@ -204,20 +201,24 @@ class Game
                 break;
         }
     }
-
-    static void ChooseExit(int number)
-    {
-        List<string> exits = context.GetCurrent().GetExits();
-        if (number >= 1 && number <= exits.Count)
-        {
+    
+    static void ChooseExit(int number) {
+        Dictionary<int, string> exits = context.GetCurrent().GetExits();
+        if (exits.ContainsKey(number)) {
             Console.Clear();
             context.AddToRoute(number);
             string currentRoute = context.GetRoute();
+            
+            // Debug kode, hvis vi skal tjekke om route ser rigtig ud
+            // Console.WriteLine($"[DEBUG] ChooseExit -> Route: '{currentRoute}' (Length: {currentRoute.Length})");
             if (currentRoute.Length == 7) {
-                startupColor.SetStartupColor(currentRoute);
+                if (startupColor.SetStartupColor(currentRoute))
+                {
+                    startupColor.StartupColorEdges(world);
+                }
             }
-            context.Transition(exits[number - 1]);
-        }
+            context.Transition(exits[number]);
+        } 
         else
         {
             Console.WriteLine("Det valg findes ikke. Prøv igen.");

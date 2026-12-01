@@ -1,3 +1,8 @@
+//skal der stå noget med using og namespace her, eller er vi good?
+using System;
+using System.Collections.Generic;
+
+namespace cs.Environment;
 
 
 public class StartupColorHandler {
@@ -12,7 +17,7 @@ public class StartupColorHandler {
             "122",
             "123",
             "212",
-            "123",
+            "213",
             "222",
             "223"
         },
@@ -45,8 +50,66 @@ public class StartupColorHandler {
         }
         return false;
     }
+            
     public StartupColor GetStartupColor() {
         return currentColor;
+    }
+
+    public void StartupColorEdges(World world) {
+        //Henter Spacene til metoden
+        // Dag 3
+        Space distributionSupermarket = world.GetSpace("Supermarkedskæde");
+        Space distributionWebshop = world.GetSpace("Webshop");
+        Space distributionBoutique = world.GetSpace("Specialbutik");
+        
+        Space marketingSome = world.GetSpace("Sociale medier");
+        Space marketingCacao = world.GetSpace("Storytelling om kakaobønderne");
+        Space marketingResponsibility = world.GetSpace("Storytelling om ansvarlig handel");
+
+        // Dag 4
+        Space office4 = world.GetSpace("Kontor (dag 4)");
+
+        Space experienceGood = world.GetSpace("Experience good");
+        Space experienceMid = world.GetSpace("Experience mid");
+        Space experienceBad = world.GetSpace("Experience bad");
+        
+        switch (currentColor) {
+            case StartupColor.Grøn:
+                // Dag 3
+                distributionSupermarket.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionSupermarket.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
+                distributionWebshop.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionWebshop.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
+                distributionWebshop.AddEdge(3, "Ansvarlig-handel-storytelling", marketingResponsibility);
+                distributionBoutique.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionBoutique.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
+                distributionBoutique.AddEdge(3, "Ansvarlig-handel-storytelling", marketingResponsibility);
+
+                // Dag 4
+                office4.AddEdge(1, "Besøg plantage god", experienceGood);
+                break;
+            case StartupColor.Gul:
+                // Dag 3
+                distributionSupermarket.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionSupermarket.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
+                distributionWebshop.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionWebshop.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
+                distributionBoutique.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionBoutique.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
+
+                // Dag 4
+                office4.AddEdge(2, "Besøg på plantage mid", experienceMid);
+                break;
+            case StartupColor.Rød:
+                // Dag 3
+                distributionSupermarket.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionWebshop.AddEdge(1, "Sociale-medier", marketingSome);
+                distributionBoutique.AddEdge(1, "Sociale-medier", marketingSome);
+
+                // Dag 4
+                office4.AddEdge(3, "Besøg plantage dårlig", experienceBad);
+                break;
+        }
     }
 }
 
