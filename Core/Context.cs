@@ -64,12 +64,22 @@ public class Context
 
     public void AddToRoute(int number) => Route += number;
 
-    public string GetRoute() => Route;
-
     public void Transition(string direction)
     {
         Space next = current.FollowEdge(direction);
         current = next;
+
+        if (current.GetName() == "Start") 
+        {
+            Route = "";
+            SetStat(Stat.Kapital, 100);
+            SetStat(Stat.Omdømme, 0);
+            SetStat(Stat.Ansvarlighed, 0);
+            Game.world = new World();
+            current = Game.world.GetEntry();
+            Game.startupColor = new StartupColorHandler();
+        }
+        
         current.ApplyEffect(this);
         current.Welcome(this);
         Game.events.CheckEvents(this);
