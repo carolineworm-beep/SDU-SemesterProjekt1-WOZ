@@ -67,7 +67,8 @@ class RunRepository
         command.Parameters.AddWithValue("$kapital", context.GetStat(Stat.Kapital));
         command.Parameters.AddWithValue("$ansvarlighed", context.GetStat(Stat.Ansvarlighed));
         command.Parameters.AddWithValue("$omdoemme", context.GetStat(Stat.Omdømme));
-        command.Parameters.AddWithValue("$room", context.GetCurrent().GetName());
+        Space room = context.ReturnRoom ?? context.GetCurrent();
+        command.Parameters.AddWithValue("$room", room.GetName());
         command.Parameters.AddWithValue("$route", context.Route);
         command.Parameters.AddWithValue("$callAmount", context.CallAmount);
         command.Parameters.AddWithValue("$id", context.RunId);

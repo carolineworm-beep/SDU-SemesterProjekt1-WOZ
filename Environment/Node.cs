@@ -15,6 +15,10 @@ public abstract class Node
     {
         this.name = name;
     }
+    public override string ToString()
+    {
+        return name;
+    }
 
     //Metoder, information
     public string GetName() => name;
