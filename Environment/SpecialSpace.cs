@@ -77,7 +77,7 @@ public class EventManager
         AddEvent("Madspild",          ctx => ctx.GetCurrent().GetName() == "Supermarkedskæde");
         AddEvent("Viral Trend",       ctx => ctx.GetCurrent().GetName() == "Sociale medier"
                                            && ctx.GetStat(Stat.Omdømme) > 70);
-        //nye rum for at undgå for mange linjer
+        //Vi ender med at bruge de her special events virkelig deprimerende, da de er bygget til at være virkelig cool, men bliver bare brugt som extension af rum.
         
     }
     
