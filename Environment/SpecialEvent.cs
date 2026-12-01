@@ -78,9 +78,10 @@ public class EventManager
     
     public void CheckEvents(Context context)
     {
+        Random r = new Random();
         foreach (SpecialEvent e in events)
         {
-            if (!e.HasHappened && e.Trigger(context))
+            if (!e.HasHappened && e.Trigger(context) && r.Next(1,5)>3)
             {
                 e.Run(context);
                 return;   // højst ét event per skridt
