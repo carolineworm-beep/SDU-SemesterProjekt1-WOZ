@@ -31,7 +31,7 @@ public class SpecialEvent
         }
         Console.Clear();
         
-        Reader.TypeWriter($"Lore/Events/{Name}.txt", 45);
+        Reader.TypeWriter($"Lore/events/{Name}.txt", 45);
 
         Space room = context.GetCurrent();
         Space specialevent = new Space(Name);
