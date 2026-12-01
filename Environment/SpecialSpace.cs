@@ -2,6 +2,8 @@
 
 using cs.Entities;
 using cs.Core;
+using cs.Utils;
+using Microsoft.Win32.SafeHandles;
 
 namespace cs.Environment;
 
@@ -19,10 +21,33 @@ public class SpecialEvent
     
     public void Run(Context context)
     {
-        Console.WriteLine("EVENT: " + Name);
-        //special event lore skal ske her, samt changes i stats
-        // Reader.TypeWriter("SpecialEventNameFile" + .txt, delay => 45)
         HasHappened = true;
+        Reader.TypeWriteLine($"*SPECIAL EVENT: {Name}!!!*", 300,ConsoleColor.Red,colorsign:'*');
+        Reader.TypeWriteLine("Dine valg muligheder fra *tidligere* vil blive *skubbet* til *efter* eventet er *ovre*.", 45,ConsoleColor.Red,colorsign:'*');
+        for (int i = 3; i >= 1; i--)
+        {
+            Reader.TypeWriteLine($"Console Clears in *{i}*.", 20, ConsoleColor.Red, colorsign: '*');
+            Thread.Sleep(1000);
+        }
+        Console.Clear();
+        
+        Reader.TypeWriter($"Lore/Events/{Name}.txt", 45);
+
+        Space room = context.GetCurrent();
+        Space specialevent = new Space(Name);
+        foreach (KeyValuePair<int, string> edge in room.GetExits())
+        {
+            specialevent.AddEdge(edge.Key, edge.Value, room.FollowEdge(edge.Value));
+        }
+        
+        context.EnterEvent(specialevent);
+        Reader.TypeWriteLine($"Du vil nu ryge tilbage til din forrige situation...", 45, ConsoleColor.Cyan, colorsign: '*');
+        for (int i = 3; i >= 1; i--)
+        {
+            Reader.TypeWriteLine($"Console Clears in *{i}*.", 20, ConsoleColor.Red, colorsign: '*');
+            Thread.Sleep(1000);
+        }
+        specialevent.Welcome(context);
     }
     
 }

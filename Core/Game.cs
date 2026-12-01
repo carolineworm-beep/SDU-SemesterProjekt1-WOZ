@@ -202,7 +202,7 @@ class Game
         }
     }
     
-    static void ChooseExit(int number) {
+    public static void ChooseExit(int number) {
         Dictionary<int, string> exits = context.GetCurrent().GetExits();
         if (exits.ContainsKey(number)) {
             Console.Clear();
