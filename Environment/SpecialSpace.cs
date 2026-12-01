@@ -62,7 +62,7 @@ public class EventManager
         AddEvent("Konkurs",           ctx => ctx.GetStat(Stat.Kapital) <= 0);
 
         // Udløst af valg (spilleren går ind i et bestemt rum)
-        AddEvent("Slaveri",           ctx => ctx.GetCurrent().GetName() == "Multinational leverandør");
+        AddEvent("Slaveri",           ctx => ctx.GetCurrent().GetName() == "Multinational leverandør" && ctx.GetStat(Stat.Ansvarlighed) < 10);
         
         /* Anden måde at skrive det oven på, mere uddybet, bruger det over, da det er mere kompakt.
         bool SlaveriTrigger(Context ctx)
@@ -72,11 +72,11 @@ public class EventManager
         AddEvent("Slaveri", SlaveriTrigger);
         */
         
-        AddEvent("Høstsvigt",         ctx => ctx.GetCurrent().GetName() == "Direkte handel med producent");
-        AddEvent("Emballageskandale", ctx => ctx.GetCurrent().GetName() == "Plastik emballage");
-        AddEvent("Madspild",          ctx => ctx.GetCurrent().GetName() == "Supermarkedskæde");
+        AddEvent("Høstsvigt",         ctx => ctx.GetStat(Stat.Ansvarlighed) < 0 && ctx.GetStat(Stat.Omdømme) < 10);
+        AddEvent("Emballageskandale", ctx => ctx.GetCurrent().GetName() == "Plastik emballage" && ctx.GetStat(Stat.Ansvarlighed) < 10 && ctx.GetStat(Stat.Omdømme) < 20);
+        AddEvent("Madspild",          ctx => ctx.GetStat(Stat.Ansvarlighed) < 0);
         AddEvent("Viral Trend",       ctx => ctx.GetCurrent().GetName() == "Sociale medier"
-                                           && ctx.GetStat(Stat.Omdømme) > 70);
+                                           && ctx.GetStat(Stat.Omdømme) > 50);
         //Vi ender med at bruge de her special events virkelig deprimerende, da de er bygget til at være virkelig cool, men bliver bare brugt som extension af rum.
         
     }
