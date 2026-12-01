@@ -25,7 +25,6 @@ public abstract class Node
 
     //Metoder, opbygning af verden
     public void AddEdge(int number, string direction, Node neighbor) => edges.Add(direction, (number, neighbor));
-    public bool RemoveEdge(string direction) => edges.Remove(direction);
 
     //Metoder, bevægelse
     //Kalderen skal sikre at retningen findes, fx ved at bruge en retning fra Space.GetExits()
