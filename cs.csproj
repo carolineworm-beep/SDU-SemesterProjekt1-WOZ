@@ -23,5 +23,9 @@
   <ItemGroup>
     <Folder Include="Lore\0-intro\" />
   </ItemGroup>
-
+  <ItemGroup>
+    <Compile Remove="tests/**" />
+    <None Remove="tests/**" />
+    <Content Remove="tests/**" />
+  </ItemGroup>
 </Project>
