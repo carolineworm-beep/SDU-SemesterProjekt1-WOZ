@@ -52,6 +52,9 @@ public class World
         Space palmOilCertified = AddSpace("Certificeret palmeolie");
         palmOilCertified.SetEffect(-15, 15, 15);
         palmOilCertified.SetLore(Path.Combine("2nd-day", "palm-oil-certified.txt"));
+        Space cspalmOilCertified = AddSpace("Certificeret palmeolie ");
+        cspalmOilCertified.SetEffect(-15, 15, 15);
+        cspalmOilCertified.SetLore(Path.Combine("2nd-day", "palm-oil-certified.txt"));
         Space palmOilSourceUnknown = AddSpace("Palmeolie med ukendt oprindelse");
         palmOilSourceUnknown.SetEffect(10, -10, -10);
         palmOilSourceUnknown.SetLore(Path.Combine("2nd-day", "palm-oil-source-unknown.txt"));
@@ -151,12 +154,13 @@ public class World
         cacaoEthicallySourced.AddEdge(1, "Ingen-palmeolie", palmOilFree);
         cacaoEthicallySourced.AddEdge(2, "Certificeret-palmeolie", palmOilCertified);
         cacaoEthicallySourced.AddEdge(3, "Palmeolie", palmOilSourceUnknown);
-        cacaoConventionallySourced.AddEdge(2, "Certificeret-palmeolie", palmOilCertified);
+        cacaoConventionallySourced.AddEdge(2, "Certificeret-palmeolie ", cspalmOilCertified);
         cacaoConventionallySourced.AddEdge(3, "Palmeolie", palmOilSourceUnknown);
         palmOilFree.AddEdge(2, "Emballage-papir", packagingPaper);
         palmOilFree.AddEdge(3, "Emballage-komposterbar", packagingCompostable);
         palmOilCertified.AddEdge(2, "Emballage-papir", packagingPaper);
         palmOilCertified.AddEdge(3, "Emballage-komposterbar", packagingCompostable);
+        cspalmOilCertified.AddEdge(2, "Emballage-papir", packagingPaper);
         palmOilSourceUnknown.AddEdge(1, "Emballage-plastik", packagingPlastic);
         palmOilSourceUnknown.AddEdge(2, "Emballage-papir", packagingPaper);
         packagingPlastic.AddEdge(1, "Salg og markedsføring", office3);
