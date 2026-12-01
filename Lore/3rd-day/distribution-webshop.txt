@@ -1,8 +1,3 @@
-    Du vil sælge dit produkt igennem en webshop. 
-    Du skal betale nogen for at lave hjemmesiden, men kan selv lære at køre den. 
-    Du har direkte overblik over salg og kan selv styre profitten. 
-    Størstedelen af profitten går også til dig.
-    
-    Det vil være en lille omkostning
-    Ingen effekt på ansvarlighed
-    Ingen effekt på omdømme
+    Du beslutter at sælge din chokolade på din egen webshop,
+    det giver dig direkte overblik over salg,
+    og størstedelen af profitten går direkte tilbage i din virksomhed
