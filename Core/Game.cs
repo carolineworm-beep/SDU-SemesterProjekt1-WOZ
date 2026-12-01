@@ -207,7 +207,7 @@ class Game
         if (exits.ContainsKey(number)) {
             Console.Clear();
             context.AddToRoute(number);
-            string currentRoute = context.GetRoute();
+            string currentRoute = context.Route;
             
             // Debug kode, hvis vi skal tjekke om route ser rigtig ud
             // Console.WriteLine($"[DEBUG] ChooseExit -> Route: '{currentRoute}' (Length: {currentRoute.Length})");
