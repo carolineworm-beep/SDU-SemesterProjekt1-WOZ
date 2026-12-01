@@ -30,8 +30,8 @@ public class SpecialEvent
             Thread.Sleep(1000);
         }
         Console.Clear();
-        
-        Reader.TypeWriter($"Lore/events/{Name}.txt", 45);
+
+        Reader.TypeWriter($"events/{Name}.txt", 45);
 
         Space room = context.GetCurrent();
         Space specialevent = new Space(Name);
@@ -42,11 +42,6 @@ public class SpecialEvent
         
         context.EnterEvent(specialevent);
         Reader.TypeWriteLine($"Du vil nu ryge tilbage til din forrige situation...", 45, ConsoleColor.Cyan, colorsign: '*');
-        for (int i = 3; i >= 1; i--)
-        {
-            Reader.TypeWriteLine($"Console Clears in *{i}*.", 20, ConsoleColor.Red, colorsign: '*');
-            Thread.Sleep(1000);
-        }
         specialevent.Welcome(context);
     }
     
