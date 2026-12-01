@@ -131,6 +131,11 @@ class RunRepository
         context.SetStat(Stat.Omdømme, Convert.ToInt32(reader["omdoemme"]));
         context.LoadCallAmount(Convert.ToInt32(reader["callAmount"]));
         context.LoadPosition(room, (string)reader["route"]);
+        // For at load dag 3 edges
+        if (Game.startupColor.SetStartupColor(context.Route))
+            {
+                Game.startupColor.StartupColorEdges(world);
+            }
         return true;
     }
 
