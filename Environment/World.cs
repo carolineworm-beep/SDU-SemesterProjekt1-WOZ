@@ -52,6 +52,9 @@ public class World
         Space palmOilCertified = AddSpace("Certificeret palmeolie");
         palmOilCertified.SetEffect(-20, 5, 15);
         palmOilCertified.SetLore(Path.Combine("2nd-day", "palm-oil-certified.txt"));
+        Space cspalmOilCertified = AddSpace("Certificeret palmeolie ");
+        cspalmOilCertified.SetEffect(-15, 15, 15);
+        cspalmOilCertified.SetLore(Path.Combine("2nd-day", "palm-oil-certified.txt"));
         Space palmOilSourceUnknown = AddSpace("Palmeolie med ukendt oprindelse");
         palmOilSourceUnknown.SetEffect(-10, -5, -15);
         palmOilSourceUnknown.SetLore(Path.Combine("2nd-day", "palm-oil-source-unknown.txt"));
@@ -178,27 +181,15 @@ public class World
         office3.AddEdge(2, "Webshop", distributionWebshop);
         office3.AddEdge(3, "Specialbutik", distributionBoutique);
 
-        //rykket til StartupColorHandler
-        /*distributionSupermarket.AddEdge(1, "Sociale-medier", marketingSome);
-        distributionSupermarket.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
-        distributionWebshop.AddEdge(1, "Sociale-medier", marketingSome);
-        distributionWebshop.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
-        distributionWebshop.AddEdge(3, "Ansvarlig-handel-storytelling", marketingResponsibility);
-        distributionBoutique.AddEdge(1, "Sociale-medier", marketingSome);
-        distributionBoutique.AddEdge(2, "Kakaobønder-storytelling", marketingCacao);
-        distributionBoutique.AddEdge(3, "Ansvarlig-handel-storytelling", marketingResponsibility);
-        */
+        // Manglende edges er rykket til StartupColorHandler
+        
         marketingSome.AddEdge(1, "Besøg din kakaoplantage", office4);
         marketingCacao.AddEdge(1, "Besøg din kakaoplantage", office4);
         marketingResponsibility.AddEdge(1, "Besøg din kakaoplantage", office4);
 
         // Edges DAG 4
-        // Rykket til StartupColorHandler
-        /*
-        office4.AddEdge(1, "Besøg plantage god", experienceGood);
-        office4.AddEdge(2, "Besøg på plantage mid", experienceMid);
-        office4.AddEdge(3, "Besøg plantage dårlig", experienceBad);
-        */
+        // Manglende edges er rykket til StartupColorHandler
+        
         experienceGood.AddEdge(1, "Investér i lokalsamfundet", consequenceSocialInvestment);
         experienceGood.AddEdge(2, "Gør intet nyt", consequenceNon);
         experienceGood.AddEdge(3, "Gå tilbage i tiden og ændr dine valg", consequenceStartOver);
@@ -216,10 +207,12 @@ public class World
         office5.AddEdge(1, "CSR og åbenhed", journalistFullTransparency);
         office5.AddEdge(2, "Ingen kommentarer", journalistNoComment);
         office5.AddEdge(3, "Hyr et PR-bureau", journalistPrSpin);
-        journalistFullTransparency.AddEdge(1, "the-end", end);
-        journalistNoComment.AddEdge(1, "the-end", end);
-        journalistPrSpin.AddEdge(1, "the-end", end);
-    }
+        //journalistFullTransparency.AddEdge(1, "the-end", end);
+        journalistNoComment.AddEdge(1, "End no comment", endNoComment);
+        journalistPrSpin.AddEdge(1, "End PR spin", endPrSpin);
+
+
+        }
 
     //Metoder, information
     public Space GetEntry() => start;

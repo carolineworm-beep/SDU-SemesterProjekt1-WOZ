@@ -26,6 +26,13 @@ public class Context
     public string Route { get; private set; } = "";
     public int CallAmount { get; private set; }
     public ConsoleColor NameColor { get; set; } = ConsoleColor.White;
+    public Space? ReturnRoom { get; private set; }
+
+    public void EnterEvent(Space eventSpace)
+    {
+        ReturnRoom = current; 
+        current = eventSpace; 
+    }
 
     public string StartupName
     {
@@ -55,7 +62,7 @@ public class Context
 
     //Metoder, Position og bevægelse
     public Space GetCurrent() => current;
-
+    
     public void LoadPosition(Space room, string route)
     {
         current = room;
@@ -68,24 +75,30 @@ public class Context
     {
         Space next = current.FollowEdge(direction);
         current = next;
+        ReturnRoom = null;
 
-        if (current.GetName() == "Start") 
+        if (current.GetName() == "Start")
         {
             Route = "";
             SetStat(Stat.Kapital, 100);
             SetStat(Stat.Omdømme, 0);
             SetStat(Stat.Ansvarlighed, 0);
             Game.world = new World();
+            Game.events = new EventManager();
             current = Game.world.GetEntry();
             Game.startupColor = new StartupColorHandler();
         }
-        
+
         current.ApplyEffect(this);
         current.Welcome(this);
-        Game.events.CheckEvents(this);
+
         if (current is EndSpace)
         {
             MakeDone();
+        }
+        else
+        {
+            Game.events.CheckEvents(this);
         }
 
         Game.RunRepository.SaveRun(this);

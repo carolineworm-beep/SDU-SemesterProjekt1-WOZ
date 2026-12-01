@@ -72,6 +72,15 @@ public class StartupColorHandler {
         Space experienceGood = world.GetSpace("Experience good");
         Space experienceMid = world.GetSpace("Experience mid");
         Space experienceBad = world.GetSpace("Experience bad");
+
+        // Dag 5
+    
+        Space journalistFullTransparency = world.GetSpace("Journalist full transparency");
+        
+        Space endFullTransGood = world.GetSpace("End full transparency good");
+        Space endFullTransMid = world.GetSpace("End full transparency mid");
+        Space endFullTransBad = world.GetSpace("End full transparency bad");
+       
         
         switch (currentColor) {
             case StartupColor.Grøn:
@@ -87,6 +96,9 @@ public class StartupColorHandler {
 
                 // Dag 4
                 office4.AddEdge(1, "Besøg plantage god", experienceGood);
+
+                // Dag 5
+                journalistFullTransparency.AddEdge(1, "End full transparency good", endFullTransGood);
                 break;
             case StartupColor.Gul:
                 // Dag 3
@@ -99,6 +111,9 @@ public class StartupColorHandler {
 
                 // Dag 4
                 office4.AddEdge(2, "Besøg på plantage mid", experienceMid);
+
+                // Dag 5
+                journalistFullTransparency.AddEdge(1, "End full transparency mid", endFullTransMid);
                 break;
             case StartupColor.Rød:
                 // Dag 3
@@ -108,6 +123,9 @@ public class StartupColorHandler {
 
                 // Dag 4
                 office4.AddEdge(3, "Besøg plantage dårlig", experienceBad);
+
+                // Dag 5
+                journalistFullTransparency.AddEdge(1, "End full transparency bad", endFullTransBad);
                 break;
         }
     }
