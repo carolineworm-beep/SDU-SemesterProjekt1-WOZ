@@ -1,7 +1,5 @@
-    Komposterbar emballage er lavet af planter, så det er hurtigt at nedbryde 
-    og godt for miljøet. Dog kræver det bestemte steder at nedbryde ordentlig, 
-    fhvilket godt kan gøre det dyrere i starten.
-    
-    Middel positiv effekt på omdømme.
-    Lille positiv effekt på ansvarlighed
-    Lille omkostning
+    Komposterbar emballage er lavet, så det kan nedbrydes,  
+    dog kræver det ofte industriel kompostering for at kunne nedbrydes ordentlig,
+    hvilket gør det mere besværligt at redegøre for dets bæredygtighed.
+    Derudover er det også lidt dyrere, da det ikke masseproduceres i samme omfang 
+    som fx papir eller plastik.

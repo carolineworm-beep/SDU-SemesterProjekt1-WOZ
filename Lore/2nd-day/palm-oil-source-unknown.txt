@@ -1,11 +1,6 @@
-    Palmeolie er en billig olie fra palmetræer, som er i mange fødevarer,
-    hvis du vælger at din chokolade skal indeholde palmeolie, som ikke er certificeret, 
-    så vil der ofte være dårlige arbejdsvilkår for bønderne, som står for høsten,
-    og endda også en mulighed for børnearbejde
-    
-    Palmeolieplantager er ofte med til at fælde store arealer af skove og særligt regnskove er særligt udsat.
+    Palmeolie er den billigste madolie at producere med,
+    og er derfor i mange fødevarer og meget populær i fødevareindustrien.
+    Når du vælge palmeolie, som ikke er certificeret, vil der ofte være 
+    dårlige arbejdsvilkår og børnearbejde forbundet med olien.
+    Palmeolieplantager bidrager også til skovrydning, hvor særligt regnskove er udsat.
     Skovrydning er med til at skade dyreliv og føre til truede dyrearter.
-    
-    Palmeolie er billigt og er derfor meget populær i fødevareindustrien, 
-    for din startup betyder det, at da du slipper for en certificeringsproces,
-    samt sparer penge på arbejdskraft.
