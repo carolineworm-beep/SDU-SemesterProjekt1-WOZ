@@ -50,26 +50,8 @@ public class EventManager
         AddEvent("Høstsvigt",         ctx => ctx.GetCurrent().GetName() == "Direkte handel med producent");
         AddEvent("Emballageskandale", ctx => ctx.GetCurrent().GetName() == "Plastik emballage");
         AddEvent("Madspild",          ctx => ctx.GetCurrent().GetName() == "Supermarkedskæde");
-        AddEvent("Greenwashing",      ctx => ctx.GetCurrent().GetName() == "Storytelling om ansvarlig handel"
-                                             && ctx.GetStat(Stat.Ansvarlighed) < 30);
         AddEvent("Viral Trend",       ctx => ctx.GetCurrent().GetName() == "Sociale medier"
-                                             && ctx.GetStat(Stat.Omdømme) > 70);
-
-        // Udløst af lave stats (straf)
-        AddEvent("Sabotage",          ctx => ctx.GetStat(Stat.Omdømme) < 30
-                                             && ctx.GetStat(Stat.Ansvarlighed) < 30);
-        AddEvent("Blackmarket",       ctx => ctx.GetStat(Stat.Omdømme) < 20);
-        AddEvent("Salmonella",        ctx => ctx.GetStat(Stat.Ansvarlighed) < 15);
-
-        // Udløst af høje stats (belønning / fristelse)
-        AddEvent("Nobel Pris",        ctx => ctx.GetStat(Stat.Ansvarlighed) > 80
-                                             && ctx.GetStat(Stat.Omdømme) > 70);
-        AddEvent("Fairtrade-Tilbud",  ctx => ctx.GetStat(Stat.Ansvarlighed) > 50);
-        AddEvent("Børsen",            ctx => ctx.GetStat(Stat.Kapital) > 300
-                                             && ctx.GetStat(Stat.Omdømme) > 60);
-        AddEvent("Opkøbstilbud",      ctx => ctx.GetStat(Stat.Kapital) > 250);
-        AddEvent("Skat",              ctx => ctx.GetStat(Stat.Kapital) > 200);
-        
+                                           && ctx.GetStat(Stat.Omdømme) > 70);
         //nye rum for at undgå for mange linjer
         
     }

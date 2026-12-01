@@ -133,7 +133,7 @@ public class Space : Node
             // Vælger den eneste mulighed, med den værdi den har og ikke bare sætter 1 foran
             Space next = FollowEdge(exits.Values.First());
             // Fordi Rød startupcolor kun har 1 mulighed ved promoveringsvalget
-            if (next.GetName() != "Sociale medier")
+            if (next.GetName() != "Sociale medier" && next.GetName() != "Emballage papir") 
             {
                 next.ShowLore();
                 Console.WriteLine();
