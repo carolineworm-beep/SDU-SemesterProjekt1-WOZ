@@ -8,7 +8,7 @@ public abstract class Node
     // ínt number bruges til at give hver mulighed et fast tal, så route altid er korrekt
 
     string name;
-    protected Dictionary<string, (int Number, Node Neighbor)> edges = new();
+    protected Dictionary<string, Edge> edges = new();
 
     //Constructor
     public Node(string name)
@@ -24,7 +24,7 @@ public abstract class Node
     public string GetName() => name;
 
     //Metoder, opbygning af verden
-    public void AddEdge(int number, string direction, Node neighbor) => edges.Add(direction, (number, neighbor));
+    public void AddEdge(int number, string direction, Node neighbor) => edges.Add(direction, new Edge(number, neighbor));
 
     //Metoder, bevægelse
     //Kalderen skal sikre at retningen findes, fx ved at bruge en retning fra Space.GetExits()

@@ -142,7 +142,7 @@ class Game
     {
         if (command == "")
         {
-            var exits = context.GetCurrent().GetExits();
+            var exits = context.GetCurrent().GetExits(context);
             if (exits.Count == 1)
             {
                 ChooseExit(exits.Keys.First());
@@ -203,7 +203,7 @@ class Game
     }
     
     public static void ChooseExit(int number) {
-        Dictionary<int, string> exits = context.GetCurrent().GetExits();
+        Dictionary<int, string> exits = context.GetCurrent().GetExits(context);
         if (exits.ContainsKey(number)) {
             Console.Clear();
             context.AddToRoute(number);

@@ -35,7 +35,7 @@ public class SpecialEvent
 
         Space room = context.GetCurrent();
         Space specialevent = new Space(Name);
-        foreach (KeyValuePair<int, string> edge in room.GetExits())
+        foreach (KeyValuePair<int, string> edge in room.GetExits(context))
         {
             specialevent.AddEdge(edge.Key, edge.Value, room.FollowEdge(edge.Value));
         }
@@ -57,7 +57,7 @@ public class EventManager
         AddEvent("Konkurs",           ctx => ctx.GetStat(Stat.Kapital) <= 0);
 
         // Udløst af valg (spilleren går ind i et bestemt rum)
-        AddEvent("Slaveri",           ctx => ctx.GetCurrent().GetName() == "Multinational leverandør" && ctx.GetStat(Stat.Ansvarlighed) < 10);
+        AddEvent("Slaveri",           ctx => ctx.GetCurrent().GetName() == "Multinational koncern" && ctx.GetStat(Stat.Ansvarlighed) < 10);
         
         /* Anden måde at skrive det oven på, mere uddybet, bruger det over, da det er mere kompakt.
         bool SlaveriTrigger(Context ctx)
@@ -68,7 +68,7 @@ public class EventManager
         */
         
         AddEvent("Høstsvigt",         ctx => ctx.GetStat(Stat.Ansvarlighed) < 0 && ctx.GetStat(Stat.Omdømme) < 10);
-        AddEvent("Emballageskandale", ctx => ctx.GetCurrent().GetName() == "Plastik emballage" && ctx.GetStat(Stat.Ansvarlighed) < 10 && ctx.GetStat(Stat.Omdømme) < 20);
+        AddEvent("Emballageskandale", ctx => ctx.GetCurrent().GetName() == "Emballage plastik" && ctx.GetStat(Stat.Ansvarlighed) < 10 && ctx.GetStat(Stat.Omdømme) < 20);
         AddEvent("Madspild",          ctx => ctx.GetStat(Stat.Ansvarlighed) < 0);
         AddEvent("Viral Trend",       ctx => ctx.GetCurrent().GetName() == "Sociale medier"
                                            && ctx.GetStat(Stat.Omdømme) > 50);

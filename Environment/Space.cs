@@ -36,17 +36,20 @@ public class Space : Node
     //Metoder, bevægelse
     public override Space FollowEdge(string direction) => (Space)base.FollowEdge(direction);
 
-    //public List<string> GetExits() => edges.Keys.ToList();
-    public Dictionary<int, string> GetExits()
+    public Dictionary<int, string> GetExits(Context context)
+    {
+        Dictionary<int, string> exits = new();
+        foreach (var edge in edges)
         {
-            Dictionary<int, string> exits = new();
-            foreach (var edge in edges)
+            if (edge.Value.IsOpen(context))
             {
                 exits.Add(edge.Value.Number, edge.Key);
             }
-            return exits;
         }
-        
+
+        return exits;
+    }
+
     public void ApplyEffect(Context context)
     {
         context.ChangeStat(Stat.Kapital, effect.KapitalÆndring);
@@ -127,13 +130,14 @@ public class Space : Node
         Console.WriteLine(" |");
         // end box
         Console.WriteLine(new string('-', 52));
-    
-        Dictionary<int, string> exits = GetExits();
-        if (exits.Count == 1) {
+
+        Dictionary<int, string> exits = GetExits(context);
+        if (exits.Count == 1)
+        {
             // Vælger den eneste mulighed, med den værdi den har og ikke bare sætter 1 foran
             Space next = FollowEdge(exits.Values.First());
             // Fordi Rød startupcolor kun har 1 mulighed ved promoveringsvalget
-            if (next.GetName() != "Sociale medier" && next.GetName() != "Emballage papir") 
+            if (next.GetName() != "Sociale medier" && next.GetName() != "Emballage papir")
             {
                 next.ShowLore();
                 Console.WriteLine();
@@ -141,10 +145,11 @@ public class Space : Node
                 return;
             }
         }
-        
+
         Console.WriteLine("Du har mulighed for at vælge:");
         // OrderBy(e => e.Key sortere fra laveste værdi til højeste
-        foreach (var exit in exits.OrderBy(e => e.Key)) {
+        foreach (var exit in exits.OrderBy(e => e.Key))
+        {
             // exit.key giver den rigtige talværdi, exit.Value giver det rigtige string(navn)
             Console.WriteLine(" " + exit.Key + ". " + exit.Value);
             Space next = FollowEdge(exit.Value);
@@ -152,6 +157,7 @@ public class Space : Node
             Console.WriteLine();
         }
     }
+
     //Typer
     struct SpaceEffect
     {
