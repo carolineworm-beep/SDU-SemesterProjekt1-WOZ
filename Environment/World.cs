@@ -52,9 +52,6 @@ public class World
         Space palmOilCertified = AddSpace("Certificeret palmeolie");
         palmOilCertified.SetEffect(-20, 5, 15);
         palmOilCertified.SetLore(Path.Combine("2nd-day", "palm-oil-certified.txt"));
-        Space cspalmOilCertified = AddSpace("Certificeret palmeolie ");
-        cspalmOilCertified.SetEffect(-15, 15, 15);
-        cspalmOilCertified.SetLore(Path.Combine("2nd-day", "palm-oil-certified.txt"));
         Space palmOilSourceUnknown = AddSpace("Palmeolie med ukendt oprindelse");
         palmOilSourceUnknown.SetEffect(-10, -5, -15);
         palmOilSourceUnknown.SetLore(Path.Combine("2nd-day", "palm-oil-source-unknown.txt"));
