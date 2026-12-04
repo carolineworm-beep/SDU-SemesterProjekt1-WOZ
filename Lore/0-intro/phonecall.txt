@@ -2,8 +2,9 @@
 Det er din ven, som lige er kommet hjem fra Ghana:
 
 "Vidste du, at over halvdelen af verdens kakao kommer fra Ghana og
-Elfenbenskysten, hvor kakaobønderne ofte tjener så lidt, at deres børn
-også er nødt til at udføre det farlige arbejde med macheter og tunge løft?
+Elfenbenskysten, hvor kakaobønderne ofte tjener så lidt, 
+at deres børn også er nødt til at udføre det farlige arbejde
+med macheter og tunge løft?
 
 Hvad nu, hvis du startede et firma med chokolade, man kan spise med god samvittighed?"
 

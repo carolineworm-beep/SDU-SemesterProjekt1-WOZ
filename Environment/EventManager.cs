@@ -13,11 +13,10 @@ public class EventManager
     public EventManager()
     {
         // TODO: Husk at tjekke at rumnavn matcher rumnavn i World.cs
-        AddEvent("Slaveri",
-            ctx => ctx.GetCurrent().GetName() == "Konventionel kakao" && ctx.GetStat(Stat.Ansvarlighed) < -10);
         AddEvent("Høstsvigt",
-            ctx => ctx.GetCurrent().GetName() == "Kontor (dag 2)" &&
-                   ctx.GetStat(Stat.Ansvarlighed) < 5 && ctx.GetStat(Stat.Omdømme) < 5);
+            ctx => ctx.GetCurrent().GetName() == "Konventionel kakao" && ctx.GetStat(Stat.Ansvarlighed) < 5);        
+        AddEvent("Slaveri",
+            ctx => ctx.GetCurrent().GetName() == "Konventionel palmeolie" && ctx.GetStat(Stat.Ansvarlighed) < -10);
         AddEvent("Emballageskandale",
             ctx => ctx.GetCurrent().GetName() == "Plastik emballage" && ctx.GetStat(Stat.Ansvarlighed) < 5 &&
                    ctx.GetStat(Stat.Omdømme) < 5);

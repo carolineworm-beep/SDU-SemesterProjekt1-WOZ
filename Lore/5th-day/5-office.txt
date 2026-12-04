@@ -4,6 +4,6 @@ Dag 5:
 Din telefonen ringer...
 
 Det er en journalist fra en stor nyhedskanal.
-Hun arbejder på en historie om, hvor dansk chokolade kommer fra.
+Hun arbejder på en historie om, *hvor dansk chokolade kommer fra*.
 
 "Har I en kommentar til jeres leverandørkæde?"
