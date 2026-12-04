@@ -4,25 +4,26 @@ namespace cs.Environment;
 
 public class Edge
 {
-    //Felter
-    readonly AnsvarlighedLevel requiredLevel;
-    readonly AnsvarlighedThresholds? thresholds;
-    // int number bruges til at give hver mulighed et fast tal, så route altid er korrekt
-    public int Number { get; }
-    public Node Neighbor { get; }
+    // Felter
+    readonly StatLevel requiredLevel;
+    readonly StatThresholds? thresholds;
 
-    //Constructor
-    public Edge(int number, Node neighbor,
-        AnsvarlighedLevel requiredLevel = AnsvarlighedLevel.Low,
-        AnsvarlighedThresholds? thresholds = null)
+    // Konstruktør
+    public Edge(string direction, Node neighbor,
+        StatLevel requiredLevel = StatLevel.Low,
+        StatThresholds? thresholds = null)
     {
-        Number = number;
+        Direction = direction;
         Neighbor = neighbor;
         this.requiredLevel = requiredLevel;
         this.thresholds = thresholds;
     }
 
-    //Metoder
+    // Egenskaber
+    public string Direction { get; }
+    public Node Neighbor { get; }
+
+    // Metoder, information
     public bool IsOpen(Context context)
     {
         if (thresholds == null)
@@ -31,5 +32,15 @@ public class Edge
         }
 
         return thresholds.GetLevel(context) >= requiredLevel;
+    }
+
+    public string GetLockedText()
+    {
+        if (thresholds == null)
+        {
+            return "";
+        }
+
+        return "(låst – for lav " + thresholds.GetStat().ToString().ToLower() + ")";
     }
 }
