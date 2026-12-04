@@ -1,4 +1,5 @@
-##cs.Entities
+## cs.Entities
+
 ```mermaid
 classDiagram
 direction TB
@@ -23,20 +24,6 @@ direction TB
         }
     }
 
-    class Context {
-        <<cs.Core>>
-    }
-    class Datalag {
-        <<cs.Data>>
-    }
-    class Space {
-        <<cs.Environment>>
-    }
-
+    %% StatHandler.cs l. 13
     StatHandler ..> Stat : bruger
-
-    Context *-- StatHandler : ejer
-    Context ..> Stat : bruger
-    Datalag ..> Stat : bruger
-    Space ..> Stat : bruger
 ```

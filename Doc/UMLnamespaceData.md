@@ -1,11 +1,13 @@
+## cs.Data
+
 ```mermaid
 classDiagram
 direction TB
 
     namespace cs.Data {
-        class Datalag {
+        class RunRepository {
             -string connectionString$
-            +Datalag()
+            +RunRepository()
             +StartRun(string startupName, ConsoleColor nameColor) long
             +SaveRun(Context context) void
             +EndRun(Context context, string ending) void
@@ -15,22 +17,22 @@ direction TB
         }
     }
 
-    class Game {
-        <<cs.Core>>
-    }
     class Context {
         <<cs.Core>>
+    }
+    class World {
+        <<cs.Environment>> 
+    }
+    class Space {
+        <<cs.Environment>>
     }
     class Stat {
         <<cs.Entities>>
     }
-    class World {
-        <<cs.Environment>>
-    }
 
-    Datalag ..> Context : gemmer og indlæser
-    Datalag ..> World : finder rum ved load
-    Datalag ..> Stat : bruger
-
-    Game *-- Datalag : opretter
+    %% RunRepository.cs l. 53, 108, 121, 67
+    RunRepository ..> Context : bruger
+    RunRepository ..> World : bruger
+    RunRepository ..> Space : bruger
+    RunRepository ..> Stat : bruger
 ```

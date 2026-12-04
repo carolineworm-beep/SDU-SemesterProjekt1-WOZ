@@ -5,18 +5,24 @@ namespace cs.Environment;
 
 public class EndSpace : Space
 {
-    //Constructor
-    public EndSpace(string name) : base(name)
+    // Felter
+    readonly string journalistFile;
+    readonly NewsReport newsReport;
+
+    // Konstruktør
+    public EndSpace(string name, string journalistFile, NewsReport newsReport) : base(name)
     {
+        this.journalistFile = journalistFile;
+        this.newsReport = newsReport;
     }
 
-    //Metoder, visning
-    internal override void Welcome(Context context)
+    // Metoder, visning
+    public override void Welcome(Context context)
     {
+        newsReport.Show(context, journalistFile);
         Console.WriteLine("Spillet er nu slut");
         Console.WriteLine($"Du endte med en slutkapital på: {context.GetStat(Stat.Kapital)}");
         Console.WriteLine($"Virksomhedens omdømme er: {context.GetStat(Stat.Omdømme)}");
         Console.WriteLine($"Din ansvarlighedsscore: {context.GetStat(Stat.Ansvarlighed)}");
-        //TODO: Nyhedsreportage
     }
 }

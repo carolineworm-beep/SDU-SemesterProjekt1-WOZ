@@ -2,8 +2,7 @@ namespace cs.Utils;
 
 public static class ColorName
 {
-    //Felter
-    //TODO: Test: Virker farverne for alle?
+    // Felter
     public static readonly IReadOnlyDictionary<string, ConsoleColor> Danish = new Dictionary<string, ConsoleColor>()
     {
         { "blå", ConsoleColor.Blue },
