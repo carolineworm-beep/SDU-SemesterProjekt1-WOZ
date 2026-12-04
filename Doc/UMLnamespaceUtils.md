@@ -1,4 +1,5 @@
-##Utils
+## cs.Utils
+
 ```mermaid
 classDiagram
 direction TB
@@ -6,28 +7,18 @@ direction TB
     namespace cs.Utils {
         class ColorName {
             <<static>>
-            +IReadOnlyDictionary Danish$ readOnly
+            +IReadOnlyDictionary~string, ConsoleColor~ Danish$
         }
 
         class Reader {
             <<static>>
-            +LowReader()$ string
-            +PrintText(string file, int delay = 0)$ void
+            -string folder$
+            +LowReader()$ string?
+            -ClearKeys()$ void
+            -EnterPressed()$ bool
+            +PrintText(string file, int delay)$ void
+            +TypeWriter(string file, int delay)$ void
+            +TypeWriteLine(string text, int delay, ConsoleColor color, char cursive, char colorsign)$ void
         }
     }
-
-    class Game {
-        <<cs.Core>>
-    }
-    class Intro {
-        <<cs.Core>>
-    }
-    class Space {
-        <<cs.Environment>>
-    }
-
-    Game ..> Reader : læser input
-    Intro ..> ColorName : bruger
-    Intro ..> Reader : læser input og lore
-    Space ..> Reader : læser lore
 ```

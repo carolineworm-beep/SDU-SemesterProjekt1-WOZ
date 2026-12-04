@@ -1,33 +1,47 @@
-// Node class for modeling graphs
-
 namespace cs.Environment;
 
 public abstract class Node
 {
-    //Felter
-    // ínt number bruges til at give hver mulighed et fast tal, så route altid er korrekt
+    // Felter
+    readonly string name;
+    protected readonly List<Edge> edges = new();
 
-    string name;
-    protected Dictionary<string, (int Number, Node Neighbor)> edges = new();
-
-    //Constructor
-    public Node(string name)
+    // Konstruktør
+    protected Node(string name)
     {
         this.name = name;
     }
-    public override string ToString()
-    {
-        return name;
-    }
 
-    //Metoder, information
+    // Metoder, information
     public string GetName() => name;
 
-    //Metoder, opbygning af verden
-    public void AddEdge(int number, string direction, Node neighbor) => edges.Add(direction, (number, neighbor));
+    Edge? FindEdge(string direction)
+    {
+        foreach (Edge edge in edges)
+        {
+            if (edge.Direction == direction)
+            {
+                return edge;
+            }
+        }
 
-    //Metoder, bevægelse
-    //Kalderen skal sikre at retningen findes, fx ved at bruge en retning fra Space.GetExits()
-    //Findes retningen ikke, kaster edges[direction] en KeyNotFoundException
-    public virtual Node FollowEdge(string direction) => edges[direction].Neighbor;
+        return null;
+    }
+
+    // Metoder, opbygning af verden
+    public void AddEdge(string direction, Node neighbor, StatLevel requiredLevel = StatLevel.Low,
+        StatThresholds? thresholds = null)
+    {
+        if (FindEdge(direction) != null)
+        {
+            throw new ArgumentException($"{GetName()} har allerede udgangen: {direction}");
+        }
+
+        edges.Add(new Edge(direction, neighbor, requiredLevel, thresholds));
+    }
+
+    // Metoder, bevægelse
+    public virtual Node FollowEdge(string direction)
+        => FindEdge(direction)?.Neighbor
+           ?? throw new KeyNotFoundException($"Ingen udgang: {direction}");
 }

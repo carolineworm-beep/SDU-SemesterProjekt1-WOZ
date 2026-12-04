@@ -1,22 +1,17 @@
-// Main class for launching the game
-
 using cs.Environment;
 using cs.Utils;
 using cs.Data;
 
 namespace cs.Core;
 
-class Game
+static class Game
 {
-    //Felter
-    // Har gjort World world public til Transition
-    public static World world = new();
-    static Context context = new(world.GetEntry());
-    public static RunRepository RunRepository = new();
-	public static EventManager events = new EventManager();
-	public static StartupColorHandler startupColor = new StartupColorHandler();
+    // Felter
+    static readonly World world = new();
+    static readonly Context context = new(world.GetEntry());
+    static readonly RunRepository repository = new();
 
-    //Metoder, indhold
+    // Metoder, start
     static void Main(string[] args)
     {
         Console.InputEncoding = new System.Text.UTF8Encoding();
@@ -28,39 +23,41 @@ class Game
         PlayGame();
     }
 
-    //Metoder, nyt spil eller load
+    // Metoder, nyt spil eller load
     static bool ChooseGame()
     {
-        //Console.Clear();
-        Console.WriteLine("Skriv '1' for et nyt spil.");
+        Console.Clear();
+        Console.WriteLine("Velkommen til Startup Simulator!");
+        Console.WriteLine();
+        Console.WriteLine("Tryk 'Enter' for at starte et nyt spil.");
         Console.WriteLine("Skriv '2' for at loade et eksisterende spil.");
-        string? valg = Console.ReadLine();
-
-        var saves = RunRepository.GetUnfinishedRuns();
-
-        if (valg == "2" && saves.Count > 0)
+        string? valg = Reader.LowReader();
+        if (valg != "2")
         {
-            return LoadGame(saves);
+            Console.Clear();
+            return NewGame();
         }
 
-        if (valg == "2")
+        var saves = repository.GetUnfinishedRuns();
+        if (saves.Count == 0)
         {
+            Console.Clear();
             Console.WriteLine("Der er ingen gemte spil. Starter et nyt.");
+            return NewGame();
         }
 
-        return NewGame();
+        return LoadGame(saves);
     }
 
     static bool NewGame()
     {
-        bool fortsæt = Intro.Run(context);
-        if (!fortsæt)
+        if (!Intro.Run(context))
         {
             return false;
         }
 
-        context.RunId = RunRepository.StartRun(context.StartupName, context.NameColor);
-        RunRepository.SaveRun(context);
+        context.RunId = repository.StartRun(context.StartupName, context.NameColor);
+        repository.SaveRun(context);
         return true;
     }
 
@@ -68,7 +65,7 @@ class Game
     {
         foreach (var save in saves)
         {
-            Console.WriteLine(save.Id + ". " + save.Name + " (" + save.StartedAt + ")");
+            Console.WriteLine($"{save.Id}. {save.Name} ({save.StartedAt})");
         }
 
         long id;
@@ -79,22 +76,23 @@ class Game
 
             if (long.TryParse(input, out id) && saves.Any(s => s.Id == id))
             {
+                Console.Clear();
                 break;
             }
 
-            Console.WriteLine("Det valg findes ikke. Skriv fx 'vælg 1'.");
+            Console.WriteLine("Det id findes ikke. Prøv igen.");
         }
 
-        if (!RunRepository.LoadRun(id, context, world))
+        if (!repository.LoadRun(id, context, world))
         {
-            Console.WriteLine("Spil nr. " + id + " kan ikke indlæses. Starter et nyt.");
+            Console.WriteLine($"Spil nr. {id} kan ikke indlæses. Starter et nyt.");
             return NewGame();
         }
 
         return true;
     }
 
-    //Metoder, valg i spillet 
+    // Metoder, valg i spillet
     static void PlayGame()
     {
         context.GetCurrent().Welcome(context);
@@ -128,13 +126,13 @@ class Game
         }
         finally
         {
-            RunRepository.EndRun(context, ending);
+            repository.EndRun(context, ending);
         }
 
         if (ending == "quit")
         {
-            Console.WriteLine("Dit spil er gemt som nr. " + context.RunId);
-            Console.WriteLine("Skriv '2' og derefter '" + context.RunId + "', for at spille videre næste gang");
+            Console.WriteLine($"Dit spil er gemt som nr. {context.RunId}");
+            Console.WriteLine($"Skriv '2' og derefter '{context.RunId}', for at spille videre næste gang");
         }
     }
 
@@ -142,14 +140,20 @@ class Game
     {
         if (command == "")
         {
-            var exits = context.GetCurrent().GetExits();
-            if (exits.Count == 1)
+            if (context.GetCurrent().CanContinueWithEnter(context))
             {
-                ChooseExit(exits.Keys.First());
+                ChooseExit(1);
             }
+
             return;
         }
-        
+
+        if (parameters.Length == 0 && int.TryParse(command, out int choice))
+        {
+            ChooseExit(choice);
+            return;
+        }
+
         switch (command)
         {
             case "exit":
@@ -167,7 +171,8 @@ class Game
             case "ring":
                 if (context.CallInvestor())
                 {
-                    Console.WriteLine("Din investor vil heldigvis gerne hjælpe dig og øger din kapital med 20 mønter");
+                    Console.WriteLine(
+                        $"Din investor vil heldigvis gerne hjælpe dig og øger din kapital med {Context.CallBonus} mønter");
                 }
                 else
                 {
@@ -190,39 +195,40 @@ class Game
             case "help":
                 Console.WriteLine(" - 1/2/3 eller vælg [1/2/3]  Følg et valg");
                 Console.WriteLine(" - status                    Vis nuværende placering i spillet");
-                Console.WriteLine(" - ring                      Øg din kapital med 20 mønter (max. 3x)");
+                Console.WriteLine(
+                    $" - ring                      Øg din kapital med {Context.CallBonus} mønter (max. {Context.MaxCalls}x)");
                 Console.WriteLine(" - help/hjælp                Vis kommandoer");
                 Console.WriteLine(" - exit/quit/bye/luk         Luk programmet");
                 break;
 
             default:
-                Console.WriteLine("Oh nej, den kommando: '" + command +
-                                  "' er ikke registreret. Skriv help/hjælp for flere detaljer.");
+                Console.WriteLine(
+                    $"Oh nej, den kommando: '{command}' er ikke registreret. Skriv help/hjælp for flere detaljer.");
                 break;
         }
     }
-    
-    public static void ChooseExit(int number) {
-        Dictionary<int, string> exits = context.GetCurrent().GetExits();
-        if (exits.ContainsKey(number)) {
-            Console.Clear();
-            context.AddToRoute(number);
-            string currentRoute = context.Route;
-            
-            // Debug kode, hvis vi skal tjekke om route ser rigtig ud
-            // Console.WriteLine($"[DEBUG] ChooseExit -> Route: '{currentRoute}' (Length: {currentRoute.Length})");
-            if (currentRoute.Length == 7) {
-                if (startupColor.SetStartupColor(currentRoute))
-                {
-                    startupColor.StartupColorEdges(world);
-                }
-            }
-            context.Transition(exits[number]);
-        } 
-        else
+
+    static void ChooseExit(int number)
+    {
+        IReadOnlyList<Edge> choices = context.GetCurrent().GetChoices();
+        if (number < 1 || number > choices.Count)
         {
             Console.WriteLine("Det valg findes ikke. Prøv igen.");
+            return;
         }
+
+        Edge chosen = choices[number - 1];
+        if (!chosen.IsOpen(context))
+        {
+            Console.WriteLine("Det valg er låst. Vælg et andet.");
+            return;
+        }
+
+        Console.Clear();
+        context.Move(chosen.Direction);
+        ApplyRules();
+        context.GetCurrent().Welcome(context);
+        repository.SaveRun(context);
     }
 
     static string[] GetParameters(string[] input)
@@ -234,5 +240,30 @@ class Game
         }
 
         return output;
+    }
+
+    // Metoder, spillets regler
+    static void ApplyRules()
+    {
+        if (context.GetCurrent() == world.GetEntry())
+        {
+            context.Restart();
+        }
+
+        context.GetCurrent().ApplyEffect(context);
+
+        if (context.IsBankrupt())
+        {
+            context.JumpTo(world.GetBankruptcy());
+        }
+
+        if (context.GetCurrent() is EndSpace)
+        {
+            context.MakeDone();
+        }
+        else
+        {
+            context.CheckEvents();
+        }
     }
 }

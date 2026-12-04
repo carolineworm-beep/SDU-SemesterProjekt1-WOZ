@@ -3,9 +3,7 @@ Dag 5:
 
 Din telefonen ringer...
 
-Denne gang er det en journalist fra en stor avis. 
-Hun er ved at skrive en kritisk artikel om, hvor dansk chokolade egentlig kommer fra, 
-og din startup er med i den.
+Det er en journalist fra en stor nyhedskanal.
+Hun arbejder på en historie om, hvor dansk chokolade kommer fra.
 
-"Jeg har været i kontakt med folk, der kender jeres leverandørkæde. 
-Har I en kommentar?"
+"Har I en kommentar til jeres leverandørkæde?"

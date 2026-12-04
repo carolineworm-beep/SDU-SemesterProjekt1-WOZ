@@ -2,28 +2,27 @@ namespace cs.Entities;
 
 public class StatHandler
 {
-    //Felter
-    int kapital = 100;
+    // Felter
+    int kapital = 85;
     int omdømme = 0;
     int ansvarlighed = 0;
     const int minStat = -100;
     const int maxStat = 100;
 
-    //Metoder, læser stats
+    // Metoder, læser stats
     public int GetStat(Stat stat) => stat switch
     {
         Stat.Kapital => kapital,
         Stat.Omdømme => omdømme,
         Stat.Ansvarlighed => ansvarlighed,
-        _ => throw new ArgumentException("Ukendt stat: " + stat)
+        _ => throw new ArgumentException($"Ukendt stat: {stat}")
     };
 
-    //Metoder, ændrer stats
+    // Metoder, ændrer stats
     public void ChangeStat(Stat stat, int amount)
     {
         switch (stat)
         {
-            //TODO: Konkurs - hvad sker der, når man kommer under 0. 
             case Stat.Kapital:
                 kapital += amount;
                 break;
@@ -34,7 +33,7 @@ public class StatHandler
                 ansvarlighed = Math.Clamp(ansvarlighed + amount, minStat, maxStat);
                 break;
             default:
-                throw new ArgumentException("Ukendt stat: " + stat);
+                throw new ArgumentException($"Ukendt stat: {stat}");
         }
     }
 
