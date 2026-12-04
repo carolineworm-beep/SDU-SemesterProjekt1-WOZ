@@ -21,8 +21,8 @@ public class EndSpace : Space
     {
         newsReport.Show(context, journalistFile);
         Console.WriteLine("Spillet er nu slut");
-        Console.WriteLine($"Du endte med en slutkapital på: {context.GetStat(Stat.Kapital)}");
-        Console.WriteLine($"Virksomhedens omdømme er: {context.GetStat(Stat.Omdømme)}");
-        Console.WriteLine($"Din ansvarlighedsscore: {context.GetStat(Stat.Ansvarlighed)}");
+        Console.WriteLine($"Du endte med en slutkapital på: {context.GetStat(Stat.Kapital)} mønter");
+        Console.WriteLine($"Virksomhedens omdømme er: {context.GetStat(Stat.Omdømme)}/100");
+        Console.WriteLine($"Din ansvarlighedsscore: {context.GetStat(Stat.Ansvarlighed)}/100");
     }
 }

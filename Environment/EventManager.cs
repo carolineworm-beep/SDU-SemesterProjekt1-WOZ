@@ -12,16 +12,15 @@ public class EventManager
     // Konstruktør
     public EventManager()
     {
-        // TODO: Husk at tjekke at rumnavn matcher rumnavn i World.cs
         AddEvent("Høstsvigt",
-            ctx => ctx.GetCurrent().GetName() == "Konventionel kakao" && ctx.GetStat(Stat.Ansvarlighed) < 5);        
+            ctx => ctx.GetCurrent().GetName() == "Konventionel kakao" && ctx.GetStat(Stat.Ansvarlighed) < 0);
         AddEvent("Slaveri",
-            ctx => ctx.GetCurrent().GetName() == "Konventionel palmeolie" && ctx.GetStat(Stat.Ansvarlighed) < -10);
+            ctx => ctx.GetCurrent().GetName() == "Konventionel palmeolie" && ctx.GetStat(Stat.Ansvarlighed) < 15);
         AddEvent("Emballageskandale",
-            ctx => ctx.GetCurrent().GetName() == "Plastik emballage" && ctx.GetStat(Stat.Ansvarlighed) < 5 &&
-                   ctx.GetStat(Stat.Omdømme) < 5);
+            ctx => ctx.GetCurrent().GetName() == "Plastik emballage" && ctx.GetStat(Stat.Ansvarlighed) < 25 &&
+                   ctx.GetStat(Stat.Omdømme) < 25);
         AddEvent("Madspild",
-            ctx => ctx.GetCurrent().GetName() == "Supermarkedskæde" && ctx.GetStat(Stat.Ansvarlighed) < 15);
+            ctx => ctx.GetCurrent().GetName() == "Supermarkedskæde" && ctx.GetStat(Stat.Ansvarlighed) < 35);
         AddEvent("Viral Trend",
             ctx => ctx.GetCurrent().GetName() == "Sociale medier" && ctx.GetStat(Stat.Omdømme) > 25);
     }

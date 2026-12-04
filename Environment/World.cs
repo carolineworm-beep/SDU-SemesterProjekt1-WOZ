@@ -11,10 +11,10 @@ class World
     readonly Space bankruptcy;
     readonly StatThresholds day3Thresholds = new(Stat.Ansvarlighed, 50, 30);
     readonly StatThresholds day4Thresholds = new(Stat.Ansvarlighed, 55, 20);
-    readonly StatThresholds day5Thresholds = new(Stat.Ansvarlighed, 65, 35);
-    readonly StatThresholds endThresholdAnsvarlighed = new(Stat.Ansvarlighed, 75, 35);
-    readonly StatThresholds endThresholdOmdømme = new(Stat.Omdømme, 75, 35);
-    readonly StatThresholds endThresholdKapital = new(Stat.Kapital, 85, 30);
+    readonly StatThresholds day5Thresholds = new(Stat.Ansvarlighed, 50, 35);
+    readonly StatThresholds endThresholdAnsvarlighed = new(Stat.Ansvarlighed, 70, 30);
+    readonly StatThresholds endThresholdOmdømme = new(Stat.Omdømme, 70, 30);
+    readonly StatThresholds endThresholdKapital = new(Stat.Kapital, 75, 30);
 
     // Konstruktør
     public World()
@@ -22,7 +22,7 @@ class World
         // RUM DAG 1
         start = AddSpace("Start");
         Space investorConglomerate = AddSpace("Kapitalfond");
-        investorConglomerate.SetEffect(100, 5, -5);
+        investorConglomerate.SetEffect(100, 5, 0);
         investorConglomerate.SetLore(Path.Combine("1st-day", "investor-conglomerate.txt"));
         Space investorFamily = AddSpace("Mor og Far");
         investorFamily.SetEffect(50, -5, 0);
@@ -34,7 +34,7 @@ class World
         officeRundown.SetEffect(-20, 0, 0);
         officeRundown.SetLore(Path.Combine("1st-day", "office-rundown.txt"));
         Space officeGarage = AddSpace("Mors garage");
-        officeGarage.SetEffect(0, -5, -5);
+        officeGarage.SetEffect(0, -5, 0);
         officeGarage.SetLore(Path.Combine("1st-day", "office-garage.txt"));
         Space officeFancy = AddSpace("Fancy kontor");
         officeFancy.SetEffect(-40, 5, 0);
@@ -50,7 +50,7 @@ class World
         cacaoEthicallySourced.SetEffect(-50, 10, 20);
         cacaoEthicallySourced.SetLore(Path.Combine("2nd-day", "cacao-ethically-sourced.txt"));
         Space cacaoConventionallySourced = AddSpace("Konventionel kakao");
-        cacaoConventionallySourced.SetEffect(-20, 5, -15);
+        cacaoConventionallySourced.SetEffect(-20, 5, -5);
         cacaoConventionallySourced.SetLore(Path.Combine("2nd-day", "cacao-conventionally-sourced.txt"));
         Space palmOilFree = AddSpace("Fri for palmeolie");
         palmOilFree.SetEffect(-30, 15, 15);
@@ -59,10 +59,10 @@ class World
         palmOilCertified.SetEffect(-20, 10, 20);
         palmOilCertified.SetLore(Path.Combine("2nd-day", "palm-oil-certified.txt"));
         Space palmOilSourceUnknown = AddSpace("Konventionel palmeolie");
-        palmOilSourceUnknown.SetEffect(-10, -5, -20);
+        palmOilSourceUnknown.SetEffect(-10, -5, -5);
         palmOilSourceUnknown.SetLore(Path.Combine("2nd-day", "palm-oil-source-unknown.txt"));
         Space packagingPlastic = AddSpace("Plastik emballage");
-        packagingPlastic.SetEffect(-10, -10, -10);
+        packagingPlastic.SetEffect(-10, -5, -5);
         packagingPlastic.SetLore(Path.Combine("2nd-day", "packaging-plastic.txt"));
         Space packagingPaper = AddSpace("Papir emballage");
         packagingPaper.SetEffect(-20, 5, 15);
@@ -75,7 +75,7 @@ class World
 
         // RUM DAG 3
         Space distributionSupermarket = AddSpace("Supermarkedskæde");
-        distributionSupermarket.SetEffect(40, 10, -5);
+        distributionSupermarket.SetEffect(40, 10, 0);
         distributionSupermarket.SetLore(Path.Combine("3rd-day", "distribution-supermarket.txt"));
         Space distributionWebshop = AddSpace("Webshop");
         distributionWebshop.SetEffect(30, 0, 0);
@@ -101,7 +101,7 @@ class World
             Path.Combine("4th-day", "experience-mid.txt"),
             Path.Combine("4th-day", "experience-good.txt")));
         Space consequenceNon = AddSpace("Consequence non");
-        consequenceNon.SetEffect(0, -5, -5);
+        consequenceNon.SetEffect(0, -5, 0);
         consequenceNon.SetLore(Path.Combine("4th-day", "consequence-non.txt"));
         Space consequenceSocialInvestment = AddSpace("Consequence good");
         consequenceSocialInvestment.SetEffect(-20, 10, 20);
@@ -118,10 +118,10 @@ class World
         journalistFullTransparency.SetEffect(-10, 10, 10);
         journalistFullTransparency.SetLore(Path.Combine("5th-day", "journalist-full-transparency.txt"));
         Space journalistNoComment = AddSpace("Journalist no comment");
-        journalistNoComment.SetEffect(0, -10, -5);
+        journalistNoComment.SetEffect(0, -10, 0);
         journalistNoComment.SetLore(Path.Combine("5th-day", "journalist-no-comment.txt"));
         Space journalistPrSpin = AddSpace("Journalist PR spin");
-        journalistPrSpin.SetEffect(-20, 15, -10);
+        journalistPrSpin.SetEffect(-20, 15, -5);
         journalistPrSpin.SetLore(Path.Combine("5th-day", "journalist-pr-spin.txt"));
 
         // SLUTNINGER
