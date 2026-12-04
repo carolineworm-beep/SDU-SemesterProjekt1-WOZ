@@ -1,5 +1,5 @@
-    Palmeolien er certificeret af en organisation som fx RSPO, 
-    Det betyder at palmeolien sikrer et vist niveau af rettigheder til arbejderne i plantagerne.
-    RSPO hjælper også med at uddanne bønderne i, hvordan de kan dyrke mere effektivt, 
-    hvilket er med til at forebygge skovrydning, så der ikke bliver fældet skove for at gøre plads til palmetræer, 
-    og palmeolien påvirker derfor heller ikke truede dyrearter.
+    Palmeolien er RSPO-certificeret, så plantagerne må ikke
+    rydde ny regnskov, arbejdernes rettigheder skal respekteres
+    og bønderne bliver uddannet i at dyrke mere effektivt,
+    for at forebygge ny skovrydning.
+    Uafhængige revisorer tjekker det, men det koster lidt ekstra.

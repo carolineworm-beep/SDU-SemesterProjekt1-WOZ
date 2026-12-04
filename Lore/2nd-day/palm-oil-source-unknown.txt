@@ -1,6 +1,4 @@
-    Palmeolie er den billigste madolie at producere med,
-    og er derfor i mange fødevarer og meget populær i fødevareindustrien.
-    Når du vælge palmeolie, som ikke er certificeret, vil der ofte være 
-    dårlige arbejdsvilkår og børnearbejde forbundet med olien.
-    Palmeolieplantager bidrager også til skovrydning, hvor særligt regnskove er udsat.
-    Skovrydning er med til at skade dyreliv og føre til truede dyrearter.
+    Palmeolie uden certificering er den billigste madolie
+    på markedet, og er derfor meget populær i fødevareindustrien.
+    Uden certificering ved du ikke, om der er ryddet regnskov for olien,
+    eller om der har været involveret børnearbejde i produktionen.

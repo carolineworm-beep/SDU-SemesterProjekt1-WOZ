@@ -80,7 +80,6 @@ public class Space : Node
         {
             Space next = (Space)edges[0].Neighbor;
             next.ShowLore(context);
-            Console.WriteLine();
             Console.WriteLine("Tryk 'Enter' for at fortsætte.");
             return;
         }
@@ -100,9 +99,8 @@ public class Space : Node
             else
             {
                 Console.WriteLine($" {i + 1}. {choice.Direction} {choice.GetLockedText()}");
+                Console.WriteLine();
             }
-
-            Console.WriteLine();
         }
     }
 

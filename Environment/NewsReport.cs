@@ -37,9 +37,5 @@ public class NewsReport
         ShowText($"{statName}-{level.ToString().ToLower()}.txt");
     }
 
-    void ShowText(string file)
-    {
-        Reader.TypeWriter(Path.Combine(folder, file), 45);
-        Console.WriteLine();
-    }
+    void ShowText(string file) => Reader.TypeWriter(Path.Combine(folder, file), 45);
 }

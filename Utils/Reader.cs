@@ -61,7 +61,7 @@ static class Reader
         Console.WriteLine();
     }
 
-    public static void TypeWriteLine(string text, int delay = 0, ConsoleColor color = ConsoleColor.Cyan,
+    public static void TypeWriteLine(string text, int delay = 0, ConsoleColor color = ConsoleColor.Blue,
         char cursive = '"', char colorsign = '*')
     {
         bool italic = false;

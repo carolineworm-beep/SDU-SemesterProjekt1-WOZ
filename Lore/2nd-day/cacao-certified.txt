@@ -1,9 +1,4 @@
-    Din kakao er uafhængigt certificeret. 
-    Det betyder at eksterne organisationer, fx Fairtrade eller Rainforest Alliance,
-    fører kontrol med en række vilkår i produktionen. 
-    Det kan fx være mindsteløn til kakaobønderne, ingen børnearbejde eller
-    bevarelse af natur og dyreliv i og omkring kakaoplantagerne. 
-    
-    Hvis certificeringen var afhængig certificeret, kunne du selv lave
-    dit eget mærkaterne og derved formulere din certificering, som du vil, 
-    helt uden ekstern kontrol.
+    Din kakao er certificeret af fx Fairtrade eller Rainforest Alliance.
+    Uafhængige kontrollører tjekker bl.a. bøndernes betaling, børnearbejde
+    og bevarelse af natur og dyreliv. 
+    Det koster ekstra, og ingen kontrol er 100 % sikker.

@@ -1,5 +1,4 @@
-    Komposterbar emballage er lavet, så det kan nedbrydes,  
-    dog kræver det ofte industriel kompostering for at kunne nedbrydes ordentlig,
-    hvilket gør det mere besværligt at redegøre for dets bæredygtighed.
-    Derudover er det også lidt dyrere, da det ikke masseproduceres i samme omfang 
-    som fx papir eller plastik.
+    Komposterbar emballage lyder grønt og ansvarligt,
+    fordi det kan komposteres, men det kræver oftest
+    et industrielt anlæg med høj varme og fugtighed.
+    Det er den dyreste emballage.
