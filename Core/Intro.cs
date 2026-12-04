@@ -136,7 +136,7 @@ public static class Intro
                 return;
             }
 
-            Console.WriteLine("Navnet må højst være " + Context.MaxNameLength + " tegn. Prøv igen.");
+            Console.WriteLine($"Navnet må højst være {Context.MaxNameLength} tegn. Prøv igen.");
         }
     }
 

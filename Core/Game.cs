@@ -65,7 +65,7 @@ static class Game
     {
         foreach (var save in saves)
         {
-            Console.WriteLine(save.Id + ". " + save.Name + " (" + save.StartedAt + ")");
+            Console.WriteLine($"{save.Id}. {save.Name} ({save.StartedAt})");
         }
 
         long id;
@@ -85,7 +85,7 @@ static class Game
 
         if (!repository.LoadRun(id, context, world))
         {
-            Console.WriteLine("Spil nr. " + id + " kan ikke indlæses. Starter et nyt.");
+            Console.WriteLine($"Spil nr. {id} kan ikke indlæses. Starter et nyt.");
             return NewGame();
         }
 
@@ -131,8 +131,8 @@ static class Game
 
         if (ending == "quit")
         {
-            Console.WriteLine("Dit spil er gemt som nr. " + context.RunId);
-            Console.WriteLine("Skriv '2' og derefter '" + context.RunId + "', for at spille videre næste gang");
+            Console.WriteLine($"Dit spil er gemt som nr. {context.RunId}");
+            Console.WriteLine($"Skriv '2' og derefter '{context.RunId}', for at spille videre næste gang");
         }
     }
 
@@ -171,8 +171,8 @@ static class Game
             case "ring":
                 if (context.CallInvestor())
                 {
-                    Console.WriteLine("Din investor vil heldigvis gerne hjælpe dig og øger din kapital med " +
-                                      Context.CallBonus + " mønter");
+                    Console.WriteLine(
+                        $"Din investor vil heldigvis gerne hjælpe dig og øger din kapital med {Context.CallBonus} mønter");
                 }
                 else
                 {
@@ -195,15 +195,15 @@ static class Game
             case "help":
                 Console.WriteLine(" - 1/2/3 eller vælg [1/2/3]  Følg et valg");
                 Console.WriteLine(" - status                    Vis nuværende placering i spillet");
-                Console.WriteLine(" - ring                      Øg din kapital med " + Context.CallBonus +
-                                  " mønter (max. " + Context.MaxCalls + "x)");
+                Console.WriteLine(
+                    $" - ring                      Øg din kapital med {Context.CallBonus} mønter (max. {Context.MaxCalls}x)");
                 Console.WriteLine(" - help/hjælp                Vis kommandoer");
                 Console.WriteLine(" - exit/quit/bye/luk         Luk programmet");
                 break;
 
             default:
-                Console.WriteLine("Oh nej, den kommando: '" + command +
-                                  "' er ikke registreret. Skriv help/hjælp for flere detaljer.");
+                Console.WriteLine(
+                    $"Oh nej, den kommando: '{command}' er ikke registreret. Skriv help/hjælp for flere detaljer.");
                 break;
         }
     }

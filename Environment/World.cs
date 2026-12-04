@@ -9,29 +9,26 @@ class World
     readonly Dictionary<string, Space> spaces = new();
     readonly Space start;
     readonly Space bankruptcy;
-    readonly StatThresholds day3Thresholds = new(Stat.Ansvarlighed, 30, 0);
-
-    readonly StatThresholds day4Thresholds = new(Stat.Ansvarlighed, 45, 15);
-
-    readonly StatThresholds day5Thresholds = new(Stat.Ansvarlighed, 70, 35);
-
-    readonly StatThresholds endThresholdAnsvarlighed = new(Stat.Ansvarlighed, 70, 35);
-    readonly StatThresholds endThresholdOmdømme = new(Stat.Omdømme, 60, 40);
-    readonly StatThresholds endThresholdKapital = new(Stat.Kapital, 150, 50);
+    readonly StatThresholds day3Thresholds = new(Stat.Ansvarlighed, 50, 30);
+    readonly StatThresholds day4Thresholds = new(Stat.Ansvarlighed, 55, 20);
+    readonly StatThresholds day5Thresholds = new(Stat.Ansvarlighed, 65, 35);
+    readonly StatThresholds endThresholdAnsvarlighed = new(Stat.Ansvarlighed, 75, 35);
+    readonly StatThresholds endThresholdOmdømme = new(Stat.Omdømme, 75, 35);
+    readonly StatThresholds endThresholdKapital = new(Stat.Kapital, 85, 30);
 
     // Konstruktør
     public World()
     {
         // RUM DAG 1
         start = AddSpace("Start");
-        Space investorConglomerate = AddSpace("Investor");
-        investorConglomerate.SetEffect(100, 5, -10);
+        Space investorConglomerate = AddSpace("Kapitalfond");
+        investorConglomerate.SetEffect(100, 5, -5);
         investorConglomerate.SetLore(Path.Combine("1st-day", "investor-conglomerate.txt"));
         Space investorFamily = AddSpace("Mor og Far");
-        investorFamily.SetEffect(50, 0, 10);
+        investorFamily.SetEffect(50, -5, 0);
         investorFamily.SetLore(Path.Combine("1st-day", "investor-family.txt"));
         Space investorCrowdfunding = AddSpace("Crowdfunding");
-        investorCrowdfunding.SetEffect(70, 10, 5);
+        investorCrowdfunding.SetEffect(70, 5, 5);
         investorCrowdfunding.SetLore(Path.Combine("1st-day", "investor-crowdfunding.txt"));
         Space officeRundown = AddSpace("Slidt kontor");
         officeRundown.SetEffect(-20, 0, 0);
@@ -40,60 +37,60 @@ class World
         officeGarage.SetEffect(0, -5, -5);
         officeGarage.SetLore(Path.Combine("1st-day", "office-garage.txt"));
         Space officeFancy = AddSpace("Fancy kontor");
-        officeFancy.SetEffect(-40, 10, 5);
+        officeFancy.SetEffect(-40, 5, 0);
         officeFancy.SetLore(Path.Combine("1st-day", "office-fancy.txt"));
         Space office1 = AddSpace("Kontor (dag 1)");
         office1.SetLore(Path.Combine("1st-day", "1-office.txt"));
 
         // RUM DAG 2
         Space cacaoCertified = AddSpace("Certificeret kakao");
-        cacaoCertified.SetEffect(-40, 15, 10);
+        cacaoCertified.SetEffect(-40, 15, 15);
         cacaoCertified.SetLore(Path.Combine("2nd-day", "cacao-certified.txt"));
-        Space cacaoEthicallySourced = AddSpace("Direkte handel med producent");
-        cacaoEthicallySourced.SetEffect(-50, 5, 20);
+        Space cacaoEthicallySourced = AddSpace("Direkte handel med kakaobønderne");
+        cacaoEthicallySourced.SetEffect(-50, 10, 20);
         cacaoEthicallySourced.SetLore(Path.Combine("2nd-day", "cacao-ethically-sourced.txt"));
-        Space cacaoConventionallySourced = AddSpace("Multinational koncern");
-        cacaoConventionallySourced.SetEffect(-20, 0, -20);
+        Space cacaoConventionallySourced = AddSpace("Konventionel kakao");
+        cacaoConventionallySourced.SetEffect(-20, 5, -15);
         cacaoConventionallySourced.SetLore(Path.Combine("2nd-day", "cacao-conventionally-sourced.txt"));
         Space palmOilFree = AddSpace("Fri for palmeolie");
-        palmOilFree.SetEffect(-30, 10, 5);
+        palmOilFree.SetEffect(-30, 15, 15);
         palmOilFree.SetLore(Path.Combine("2nd-day", "palm-oil-free.txt"));
         Space palmOilCertified = AddSpace("Certificeret palmeolie");
-        palmOilCertified.SetEffect(-20, 5, 15);
+        palmOilCertified.SetEffect(-20, 10, 20);
         palmOilCertified.SetLore(Path.Combine("2nd-day", "palm-oil-certified.txt"));
-        Space palmOilSourceUnknown = AddSpace("Palmeolie med ukendt oprindelse");
-        palmOilSourceUnknown.SetEffect(-10, -5, -15);
+        Space palmOilSourceUnknown = AddSpace("Konventionel palmeolie");
+        palmOilSourceUnknown.SetEffect(-10, -5, -20);
         palmOilSourceUnknown.SetLore(Path.Combine("2nd-day", "palm-oil-source-unknown.txt"));
-        Space packagingPlastic = AddSpace("Emballage plastik");
+        Space packagingPlastic = AddSpace("Plastik emballage");
         packagingPlastic.SetEffect(-10, -10, -10);
         packagingPlastic.SetLore(Path.Combine("2nd-day", "packaging-plastic.txt"));
-        Space packagingPaper = AddSpace("Emballage papir");
-        packagingPaper.SetEffect(-20, 5, 10);
+        Space packagingPaper = AddSpace("Papir emballage");
+        packagingPaper.SetEffect(-20, 5, 15);
         packagingPaper.SetLore(Path.Combine("2nd-day", "packaging-paper.txt"));
-        Space packagingCompostable = AddSpace("Emballage komposterbar");
-        packagingCompostable.SetEffect(-30, 10, 5);
+        Space packagingCompostable = AddSpace("Komposterbar emballage");
+        packagingCompostable.SetEffect(-30, 10, 10);
         packagingCompostable.SetLore(Path.Combine("2nd-day", "packaging-compostable.txt"));
         Space office2 = AddSpace("Kontor (dag 2)");
         office2.SetLore(Path.Combine("2nd-day", "2-office.txt"));
 
         // RUM DAG 3
         Space distributionSupermarket = AddSpace("Supermarkedskæde");
-        distributionSupermarket.SetEffect(40, 5, -5);
+        distributionSupermarket.SetEffect(40, 10, -5);
         distributionSupermarket.SetLore(Path.Combine("3rd-day", "distribution-supermarket.txt"));
         Space distributionWebshop = AddSpace("Webshop");
         distributionWebshop.SetEffect(30, 0, 0);
         distributionWebshop.SetLore(Path.Combine("3rd-day", "distribution-webshop.txt"));
         Space distributionBoutique = AddSpace("Specialbutik");
-        distributionBoutique.SetEffect(20, 5, 10);
+        distributionBoutique.SetEffect(20, 5, 0);
         distributionBoutique.SetLore(Path.Combine("3rd-day", "distribution-boutique.txt"));
         Space marketingSome = AddSpace("Sociale medier");
-        marketingSome.SetEffect(-5, 5, 0);
+        marketingSome.SetEffect(-5, 15, 0);
         marketingSome.SetLore(Path.Combine("3rd-day", "marketing-some.txt"));
-        Space marketingCacao = AddSpace("Storytelling om kakaobønderne");
-        marketingCacao.SetEffect(-15, 15, 10);
+        Space marketingCacao = AddSpace("Stor kampagne om kakaobøndernes forhold");
+        marketingCacao.SetEffect(-15, 10, 10);
         marketingCacao.SetLore(Path.Combine("3rd-day", "marketing-cacao.txt"));
-        Space marketingResponsibility = AddSpace("Storytelling om ansvarlig handel");
-        marketingResponsibility.SetEffect(-10, 10, 10);
+        Space marketingResponsibility = AddSpace("Stor kampagne om ansvarlig handel");
+        marketingResponsibility.SetEffect(-10, 10, 5);
         marketingResponsibility.SetLore(Path.Combine("3rd-day", "marketing-responsibility.txt"));
         Space office3 = AddSpace("Kontor (dag 3)");
         office3.SetLore(Path.Combine("3rd-day", "3-office.txt"));
@@ -104,7 +101,7 @@ class World
             Path.Combine("4th-day", "experience-mid.txt"),
             Path.Combine("4th-day", "experience-good.txt")));
         Space consequenceNon = AddSpace("Consequence non");
-        consequenceNon.SetEffect(0, 0, -5);
+        consequenceNon.SetEffect(0, -5, -5);
         consequenceNon.SetLore(Path.Combine("4th-day", "consequence-non.txt"));
         Space consequenceSocialInvestment = AddSpace("Consequence good");
         consequenceSocialInvestment.SetEffect(-20, 10, 20);
@@ -118,13 +115,13 @@ class World
         Space office5 = AddSpace("Kontor (dag 5)");
         office5.SetLore(Path.Combine("5th-day", "5-office.txt"));
         Space journalistFullTransparency = AddSpace("Journalist full transparency");
-        journalistFullTransparency.SetEffect(-10, 10, 15);
+        journalistFullTransparency.SetEffect(-10, 10, 10);
         journalistFullTransparency.SetLore(Path.Combine("5th-day", "journalist-full-transparency.txt"));
         Space journalistNoComment = AddSpace("Journalist no comment");
-        journalistNoComment.SetEffect(0, -10, 0);
+        journalistNoComment.SetEffect(0, -10, -5);
         journalistNoComment.SetLore(Path.Combine("5th-day", "journalist-no-comment.txt"));
         Space journalistPrSpin = AddSpace("Journalist PR spin");
-        journalistPrSpin.SetEffect(-20, 20, -10);
+        journalistPrSpin.SetEffect(-20, 15, -10);
         journalistPrSpin.SetLore(Path.Combine("5th-day", "journalist-pr-spin.txt"));
 
         // SLUTNINGER
@@ -141,7 +138,7 @@ class World
 
         // UDGANGE DAG 1
         start.AddEdge("Penge og kontor", office1);
-        office1.AddEdge("Stor multinational investorgruppe", investorConglomerate);
+        office1.AddEdge("Stor kapitalfond", investorConglomerate);
         office1.AddEdge("Mor og far", investorFamily);
         office1.AddEdge("Crowdfunding", investorCrowdfunding);
         investorConglomerate.AddEdge("Slidt kontor", officeRundown);
@@ -158,21 +155,21 @@ class World
 
         // UDGANGE DAG 2
         office2.AddEdge("Certificeret kakao", cacaoCertified);
-        office2.AddEdge("Producent", cacaoEthicallySourced);
-        office2.AddEdge("Multinational leverandør", cacaoConventionallySourced);
+        office2.AddEdge("Direkte handel med kakaobønderne", cacaoEthicallySourced);
+        office2.AddEdge("Konventionel kakao", cacaoConventionallySourced);
         cacaoCertified.AddEdge("Ingen palmeolie", palmOilFree);
         cacaoCertified.AddEdge("Certificeret palmeolie", palmOilCertified);
         cacaoEthicallySourced.AddEdge("Ingen palmeolie", palmOilFree);
         cacaoEthicallySourced.AddEdge("Certificeret palmeolie", palmOilCertified);
-        cacaoEthicallySourced.AddEdge("Palmeolie", palmOilSourceUnknown);
-        cacaoConventionallySourced.AddEdge("Palmeolie", palmOilSourceUnknown);
+        cacaoEthicallySourced.AddEdge("Konventionel palmeolie", palmOilSourceUnknown);
+        cacaoConventionallySourced.AddEdge("Konventionel palmeolie", palmOilSourceUnknown);
         cacaoConventionallySourced.AddEdge("Certificeret palmeolie", palmOilCertified);
-        palmOilFree.AddEdge("Emballage papir", packagingPaper);
-        palmOilFree.AddEdge("Emballage komposterbar", packagingCompostable);
-        palmOilCertified.AddEdge("Emballage papir", packagingPaper);
-        palmOilCertified.AddEdge("Emballage komposterbar", packagingCompostable);
-        palmOilSourceUnknown.AddEdge("Emballage plastik", packagingPlastic);
-        palmOilSourceUnknown.AddEdge("Emballage papir", packagingPaper);
+        palmOilFree.AddEdge("Papir emballage", packagingPaper);
+        palmOilFree.AddEdge("Komposterbar emballage", packagingCompostable);
+        palmOilCertified.AddEdge("Papir emballage", packagingPaper);
+        palmOilCertified.AddEdge("Komposterbar emballage", packagingCompostable);
+        palmOilSourceUnknown.AddEdge("Plastik emballage", packagingPlastic);
+        palmOilSourceUnknown.AddEdge("Papir emballage", packagingPaper);
         packagingPlastic.AddEdge("Salg og markedsføring", office3);
         packagingPaper.AddEdge("Salg og markedsføring", office3);
         packagingCompostable.AddEdge("Salg og markedsføring", office3);
@@ -182,20 +179,20 @@ class World
         office3.AddEdge("Webshop", distributionWebshop);
         office3.AddEdge("Specialbutik", distributionBoutique);
         distributionSupermarket.AddEdge("Sociale medier", marketingSome);
-        distributionSupermarket.AddEdge("Kakaobønder storytelling", marketingCacao,
-            StatLevel.Medium, day3Thresholds);
-        distributionSupermarket.AddEdge("Ansvarlig handel storytelling", marketingResponsibility,
+        distributionSupermarket.AddEdge("Stor kampagne om kakaobøndernes forhold", marketingCacao,
             StatLevel.High, day3Thresholds);
+        distributionSupermarket.AddEdge("Stor kampagne om ansvarlig handel", marketingResponsibility,
+            StatLevel.Medium, day3Thresholds);
         distributionWebshop.AddEdge("Sociale medier", marketingSome);
-        distributionWebshop.AddEdge("Kakaobønder storytelling", marketingCacao,
-            StatLevel.Medium, day3Thresholds);
-        distributionWebshop.AddEdge("Ansvarlig handel storytelling", marketingResponsibility,
+        distributionWebshop.AddEdge("Stor kampagne om kakaobøndernes forhold", marketingCacao,
             StatLevel.High, day3Thresholds);
+        distributionWebshop.AddEdge("Stor kampagne om ansvarlig handel", marketingResponsibility,
+            StatLevel.Medium, day3Thresholds);
         distributionBoutique.AddEdge("Sociale medier", marketingSome);
-        distributionBoutique.AddEdge("Kakaobønder storytelling", marketingCacao,
-            StatLevel.Medium, day3Thresholds);
-        distributionBoutique.AddEdge("Ansvarlig handel storytelling", marketingResponsibility,
+        distributionBoutique.AddEdge("Stor kampagne om kakaobøndernes forhold", marketingCacao,
             StatLevel.High, day3Thresholds);
+        distributionBoutique.AddEdge("Stor kampagne om ansvarlig handel", marketingResponsibility,
+            StatLevel.Medium, day3Thresholds);
         marketingSome.AddEdge("Besøg din kakaoplantage", office4);
         marketingCacao.AddEdge("Besøg din kakaoplantage", office4);
         marketingResponsibility.AddEdge("Besøg din kakaoplantage", office4);

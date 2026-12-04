@@ -114,7 +114,7 @@ class RunRepository
         using var reader = command.ExecuteReader();
         if (!reader.Read())
         {
-            throw new Exception("Run " + id + " findes ikke");
+            throw new Exception($"Run {id} findes ikke");
         }
 
         string roomName = (string)reader["current_room"];

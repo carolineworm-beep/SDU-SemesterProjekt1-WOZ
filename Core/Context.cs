@@ -10,8 +10,8 @@ public class Context
     bool done = false;
     StatHandler stats = new();
     EventManager events = new();
-    public const int MaxCalls = 3;
-    public const int CallBonus = 20;
+    public const int MaxCalls = 2;
+    public const int CallBonus = 10;
     public const int MaxNameLength = 34;
     string startupName = "";
 
@@ -78,7 +78,7 @@ public class Context
         }
         else
         {
-            Route += " > " + choice;
+            Route += $" > {choice}";
         }
     }
 

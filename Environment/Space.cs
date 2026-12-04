@@ -46,7 +46,7 @@ public class Space : Node
 
     void WriteStatLine(string label, int value, int change)
     {
-        Console.Write($"| {label + ": " + value,-24}");
+        Console.Write($"| {label}: {value}".PadRight(26));
         if (change < 0)
         {
             Console.ForegroundColor = ConsoleColor.Red;
@@ -57,7 +57,7 @@ public class Space : Node
             Console.ForegroundColor = ConsoleColor.Green;
         }
 
-        Console.Write($"{"(" + change.ToString("+0;-0;0") + ")",-24}");
+        Console.Write($"({change:+0;-0;0})".PadRight(24));
         Console.ResetColor();
         Console.WriteLine(" |");
     }
@@ -94,12 +94,12 @@ public class Space : Node
             Edge choice = choices[i];
             if (choice.IsOpen(context))
             {
-                Console.WriteLine(" " + (i + 1) + ". " + choice.Direction);
+                Console.WriteLine($" {i + 1}. {choice.Direction}");
                 ((Space)choice.Neighbor).ShowLore(context);
             }
             else
             {
-                Console.WriteLine(" " + (i + 1) + ". " + choice.Direction + " " + choice.GetLockedText());
+                Console.WriteLine($" {i + 1}. {choice.Direction} {choice.GetLockedText()}");
             }
 
             Console.WriteLine();

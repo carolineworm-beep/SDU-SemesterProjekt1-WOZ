@@ -3,7 +3,7 @@ namespace cs.Entities;
 public class StatHandler
 {
     // Felter
-    int kapital = 75;
+    int kapital = 85;
     int omdømme = 0;
     int ansvarlighed = 0;
     const int minStat = -100;
@@ -15,7 +15,7 @@ public class StatHandler
         Stat.Kapital => kapital,
         Stat.Omdømme => omdømme,
         Stat.Ansvarlighed => ansvarlighed,
-        _ => throw new ArgumentException("Ukendt stat: " + stat)
+        _ => throw new ArgumentException($"Ukendt stat: {stat}")
     };
 
     // Metoder, ændrer stats
@@ -33,7 +33,7 @@ public class StatHandler
                 ansvarlighed = Math.Clamp(ansvarlighed + amount, minStat, maxStat);
                 break;
             default:
-                throw new ArgumentException("Ukendt stat: " + stat);
+                throw new ArgumentException($"Ukendt stat: {stat}");
         }
     }
 

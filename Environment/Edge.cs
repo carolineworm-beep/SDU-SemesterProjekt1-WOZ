@@ -41,6 +41,6 @@ public class Edge
             return "";
         }
 
-        return "(låst – for lav " + thresholds.GetStat().ToString().ToLower() + ")";
+        return $"(låst – for lav {thresholds.GetStat().ToString().ToLower()})";
     }
 }

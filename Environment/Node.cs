@@ -34,7 +34,7 @@ public abstract class Node
     {
         if (FindEdge(direction) != null)
         {
-            throw new ArgumentException(GetName() + " har allerede udgangen: " + direction);
+            throw new ArgumentException($"{GetName()} har allerede udgangen: {direction}");
         }
 
         edges.Add(new Edge(direction, neighbor, requiredLevel, thresholds));
@@ -43,5 +43,5 @@ public abstract class Node
     // Metoder, bevægelse
     public virtual Node FollowEdge(string direction)
         => FindEdge(direction)?.Neighbor
-           ?? throw new KeyNotFoundException("Ingen udgang: " + direction);
+           ?? throw new KeyNotFoundException($"Ingen udgang: {direction}");
 }

@@ -26,7 +26,7 @@ static class Reader
         string path = Path.Combine(folder, file);
         if (!File.Exists(path))
         {
-            Console.WriteLine(path + " findes ikke");
+            Console.WriteLine($"{path} findes ikke");
             return;
         }
 
@@ -52,7 +52,7 @@ static class Reader
         string path = Path.Combine(folder, file);
         if (!File.Exists(path))
         {
-            Console.WriteLine(path + " findes ikke");
+            Console.WriteLine($"{path} findes ikke");
             return;
         }
 

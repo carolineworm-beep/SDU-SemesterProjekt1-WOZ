@@ -28,7 +28,7 @@ public class SpecialEvent
         Console.Clear();
         Reader.TypeWriteLine($"*SPECIAL EVENT: {name}!!!*", 45, ConsoleColor.Red);
         Console.WriteLine();
-        Reader.TypeWriter(Path.Combine(folder, name + ".txt"), 45);
+        Reader.TypeWriter(Path.Combine(folder, $"{name}.txt"), 45);
         Console.WriteLine();
         Console.WriteLine("Tryk 'Enter' for at vende retur.");
         Console.ReadLine();

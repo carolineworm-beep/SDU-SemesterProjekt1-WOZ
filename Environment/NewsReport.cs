@@ -34,7 +34,7 @@ public class NewsReport
     void ShowStatText(Context context, StatThresholds thresholds, string statName)
     {
         StatLevel level = thresholds.GetLevel(context);
-        ShowText(statName + "-" + level.ToString().ToLower() + ".txt");
+        ShowText($"{statName}-{level.ToString().ToLower()}.txt");
     }
 
     void ShowText(string file)
