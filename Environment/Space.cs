@@ -94,7 +94,10 @@ public class Space : Node
             if (choice.IsOpen(context))
             {
                 Console.WriteLine($" {i + 1}. {choice.Direction}");
-                ((Space)choice.Neighbor).ShowLore(context);
+                Space next = (Space)choice.Neighbor;
+                next.ShowLore(context);
+                Console.WriteLine($"    {next.effect}");
+                Console.WriteLine();
             }
             else
             {
@@ -119,5 +122,9 @@ public class Space : Node
             OmdømmeÆndring = omdømme;
             AnsvarlighedÆndring = ansvarlighed;
         }
+
+        // Metoder, visning
+        public override string ToString() =>
+            $"Kapital: {KapitalÆndring:+0;-0;0} | Omdømme: {OmdømmeÆndring:+0;-0;0} | Ansvarlighed: {AnsvarlighedÆndring:+0;-0;0}";
     }
 }

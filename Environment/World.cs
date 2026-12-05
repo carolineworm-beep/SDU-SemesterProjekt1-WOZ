@@ -10,7 +10,7 @@ class World
     readonly Space start;
     readonly Space bankruptcy;
     readonly StatThresholds day3Thresholds = new(Stat.Ansvarlighed, 50, 30);
-    readonly StatThresholds day4Thresholds = new(Stat.Ansvarlighed, 55, 20);
+    readonly StatThresholds day4Thresholds = new(Stat.Ansvarlighed, 50, 20);
     readonly StatThresholds day5Thresholds = new(Stat.Ansvarlighed, 50, 35);
     readonly StatThresholds endThresholdAnsvarlighed = new(Stat.Ansvarlighed, 70, 30);
     readonly StatThresholds endThresholdOmdømme = new(Stat.Omdømme, 70, 30);
