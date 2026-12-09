@@ -7,10 +7,10 @@ namespace cs.Data;
 
 class RunRepository
 {
-    //Felter
+    // Felter
     const string connectionString = "Data Source=database.db";
 
-    //Constructor
+    // Konstruktør
     public RunRepository()
     {
         using var connection = OpenConnection();
@@ -23,17 +23,17 @@ class RunRepository
           ended_at TEXT,
           ending TEXT,
           kapital INTEGER,
-          omdoemme INTEGER,          
+          omdoemme INTEGER,
           ansvarlighed INTEGER,
           current_room TEXT,
           route TEXT,
-          callAmount INTEGER,
+          call_amount INTEGER,
           name_color TEXT
         );";
         command.ExecuteNonQuery();
     }
 
-    //Metoder, gem spillet
+    // Metoder, gem spillet
     public long StartRun(string startupName, ConsoleColor nameColor)
     {
         using var connection = OpenConnection();
@@ -42,7 +42,7 @@ class RunRepository
         INSERT INTO runs (startup_name, name_color, started_at) VALUES ($name, $color, $time);
         SELECT last_insert_rowid();";
 
-        //AddWithValue og parameteren beskytter mod SQL-injection
+        // AddWithValue og parameteren beskytter mod SQL-injection
         command.Parameters.AddWithValue("$name", startupName);
         command.Parameters.AddWithValue("$color", nameColor.ToString());
         command.Parameters.AddWithValue("$time", DateTime.Now.ToString("s"));
@@ -61,7 +61,7 @@ class RunRepository
           omdoemme = $omdoemme,
           current_room = $room,
           route = $route,
-          callAmount = $callAmount
+          call_amount = $callAmount
         WHERE id = $id;";
 
         command.Parameters.AddWithValue("$kapital", context.GetStat(Stat.Kapital));
@@ -87,7 +87,7 @@ class RunRepository
         command.ExecuteNonQuery();
     }
 
-    //Metoder, load
+    // Metoder, load
     public List<(long Id, string Name, string StartedAt)> GetUnfinishedRuns()
     {
         var runs = new List<(long, string, string)>();
@@ -114,7 +114,7 @@ class RunRepository
         using var reader = command.ExecuteReader();
         if (!reader.Read())
         {
-            throw new Exception("Run " + id + " findes ikke");
+            throw new Exception($"Run {id} findes ikke");
         }
 
         string roomName = (string)reader["current_room"];
@@ -125,21 +125,16 @@ class RunRepository
 
         context.RunId = id;
         context.StartupName = (string)reader["startup_name"];
-        context.NameColor = Enum.Parse<ConsoleColor>((string)reader["startup_color"]);
+        context.NameColor = Enum.Parse<ConsoleColor>((string)reader["name_color"]);
         context.SetStat(Stat.Kapital, Convert.ToInt32(reader["kapital"]));
         context.SetStat(Stat.Ansvarlighed, Convert.ToInt32(reader["ansvarlighed"]));
         context.SetStat(Stat.Omdømme, Convert.ToInt32(reader["omdoemme"]));
-        context.LoadCallAmount(Convert.ToInt32(reader["callAmount"]));
+        context.LoadCallAmount(Convert.ToInt32(reader["call_amount"]));
         context.LoadPosition(room, (string)reader["route"]);
-        // For at load dag 3 edges
-        if (Game.startupColor.SetStartupColor(context.Route))
-            {
-                Game.startupColor.StartupColorEdges(world);
-            }
         return true;
     }
 
-    //Metoder, forbindelse
+    // Metoder, forbindelse
     SqliteConnection OpenConnection()
     {
         var connection = new SqliteConnection(connectionString);

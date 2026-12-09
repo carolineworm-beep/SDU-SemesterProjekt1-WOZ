@@ -1,27 +1,33 @@
-##cs.Core
+## cs.Core
 ```mermaid
 classDiagram
 direction TB
 
     namespace cs.Core {
         class Game {
+            <<static>>
             -World world$
             -Context context$
-            +Datalag datalag$
+            -RunRepository repository$
             -Main(string[] args)$ void
             -ChooseGame()$ bool
             -NewGame()$ bool
             -LoadGame(List~tuple~ saves)$ bool
             -PlayGame()$ void
             -HandleCommand(string command, string[] parameters)$ void
+            -ChooseExit(int number)$ void
             -GetParameters(string[] input)$ string[]
+            -ApplyRules()$ void
         }
 
         class Context {
             -Space current
             -bool done
             -StatHandler stats
-            -int maxCalls$
+            -EventManager events
+            +int MaxCalls$
+            +int CallBonus$
+            +int MaxNameLength$
             -string startupName
             +long RunId
             +string Route
@@ -36,17 +42,23 @@ direction TB
             +LoadCallAmount(int amount) void
             +GetCurrent() Space
             +LoadPosition(Space room, string route) void
-            +AddToRoute(int number) void
-            +Transition(string direction) void
-            +MakeDone() void
+            +Move(string direction) void
+            +JumpTo(Space room) void
+            -AddToRoute(string choice) void
+            +CheckEvents() void
+            +IsBankrupt() bool
             +IsDone() bool
+            +MakeDone() void
+            +Restart() void
         }
 
         class Intro {
             <<static>>
+            -string folder$
             +Run(Context context)$ bool
             -ShowIntro()$ void
             -AnswerPhone()$ bool
+            -AskIdea()$ bool
             -ChooseName(Context context)$ void
             -ChooseColor(Context context)$ void
         }
@@ -61,9 +73,15 @@ direction TB
     class EndSpace {
         <<cs.Environment>>
     }
-    class Datalag {
-        <<cs.Data>>
+    class Edge {
+        <<cs.Environment>>
+ }
+    class EventManager {
+        <<cs.Environment>>
     }
+    class RunRepository {
+        <<cs.Data>>
+ }
     class StatHandler {
         <<cs.Entities>>
     }
@@ -77,23 +95,25 @@ direction TB
         <<cs.Utils>>
     }
 
+    %% Game.cs l. 10-12 (felter med new)
     Game *-- World : opretter
     Game *-- Context : opretter
-    Game *-- Datalag : opretter
-    Game ..> Intro : kører
-    Game ..> Reader : læser input
-    Game ..> EndSpace : tjekker slutrum
+    Game *-- RunRepository : opretter
+    %% Game.cs l. 54, 34, 98, 117, 213
+    Game ..> Intro : bruger
+    Game ..> Reader : bruger
+    Game ..> Space : bruger
+    Game ..> EndSpace : bruger
+    Game ..> Edge : bruger
 
-    Context --> Space : nuværende rum
-    Context *-- StatHandler : ejer
+    %% Context.cs l. 9, 11, 12, 37
+    Context --> Space : kender
+    Context *-- StatHandler : opretter
+    Context *-- EventManager : opretter
     Context ..> Stat : bruger
-    Context ..> EndSpace : tjekker slutrum
-    Context ..> Game : gemmer via datalag
 
-    Intro ..> Context : sætter navn og farve
+    %% Intro.cs l. 11, 33, 146
+    Intro ..> Context : bruger
+    Intro ..> Reader : bruger
     Intro ..> ColorName : bruger
-    Intro ..> Reader : læser input og lore
-
-    Datalag ..> Context : gemmer og indlæser
-    Space ..> Context : ApplyEffect og Welcome
 ```

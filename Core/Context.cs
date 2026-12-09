@@ -1,6 +1,3 @@
-/* Context class to hold all context relevant to a session.
- */
-
 using cs.Entities;
 using cs.Environment;
 
@@ -8,24 +5,27 @@ namespace cs.Core;
 
 public class Context
 {
-    //Felter
+    // Felter
     Space current;
     bool done = false;
-    StatHandler stats = new StatHandler();
-    const int maxCalls = 3;
+    StatHandler stats = new();
+    EventManager events = new();
+    public const int MaxCalls = 2;
+    public const int CallBonus = 10;
+    public const int MaxNameLength = 34;
     string startupName = "";
 
-    //Constructor
+    // Konstruktør
     public Context(Space node)
     {
         current = node;
     }
 
-    //Properties
+    // Egenskaber
     public long RunId { get; set; }
     public string Route { get; private set; } = "";
     public int CallAmount { get; private set; }
-    public ConsoleColor NameColor { get; set; } = ConsoleColor.White;
+    public ConsoleColor NameColor { get; set; } = ConsoleColor.Blue;
 
     public string StartupName
     {
@@ -33,27 +33,27 @@ public class Context
         set => startupName = value ?? throw new ArgumentNullException(nameof(value));
     }
 
-    //Metoder, Stats
+    // Metoder, Stats
     public int GetStat(Stat stat) => stats.GetStat(stat);
     public void ChangeStat(Stat stat, int amount) => stats.ChangeStat(stat, amount);
     public void SetStat(Stat stat, int value) => stats.SetStat(stat, value);
 
-    //Metoder, opkald
+    // Metoder, opkald
     public bool CallInvestor()
     {
-        if (CallAmount >= maxCalls)
+        if (CallAmount >= MaxCalls)
         {
             return false;
         }
 
         CallAmount++;
-        ChangeStat(Stat.Kapital, 20);
+        ChangeStat(Stat.Kapital, CallBonus);
         return true;
     }
 
     public void LoadCallAmount(int amount) => CallAmount = amount;
 
-    //Metoder, Position og bevægelse
+    // Metoder, Position og bevægelse
     public Space GetCurrent() => current;
 
     public void LoadPosition(Space room, string route)
@@ -62,36 +62,39 @@ public class Context
         Route = route;
     }
 
-    public void AddToRoute(int number) => Route += number;
-
-    public void Transition(string direction)
+    public void Move(string direction)
     {
-        Space next = current.FollowEdge(direction);
-        current = next;
-
-        if (current.GetName() == "Start") 
-        {
-            Route = "";
-            SetStat(Stat.Kapital, 100);
-            SetStat(Stat.Omdømme, 0);
-            SetStat(Stat.Ansvarlighed, 0);
-            Game.world = new World();
-            current = Game.world.GetEntry();
-            Game.startupColor = new StartupColorHandler();
-        }
-        
-        current.ApplyEffect(this);
-        current.Welcome(this);
-        Game.events.CheckEvents(this);
-        if (current is EndSpace)
-        {
-            MakeDone();
-        }
-
-        Game.RunRepository.SaveRun(this);
+        current = current.FollowEdge(direction);
+        AddToRoute(direction);
     }
 
-    //Metoder, Spillets tilstand
-    public void MakeDone() => done = true;
+    public void JumpTo(Space room) => current = room;
+
+    void AddToRoute(string choice)
+    {
+        if (Route == "")
+        {
+            Route = choice;
+        }
+        else
+        {
+            Route += $" > {choice}";
+        }
+    }
+
+    // Metoder, event
+    public void CheckEvents() => events.CheckEvents(this);
+
+    // Metoder, Spillets tilstand
+    public bool IsBankrupt() => GetStat(Stat.Kapital) <= 0;
     public bool IsDone() => done;
+    public void MakeDone() => done = true;
+
+    public void Restart()
+    {
+        Route = "";
+        stats = new();
+        CallAmount = 0;
+        events = new();
+    }
 }
